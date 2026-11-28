@@ -136,7 +136,8 @@ export function NumberField({ label, unit, value, onCommit, placeholder, hint }:
       <span className="flex items-baseline text-lg">
         <span className="inline-grid min-w-0">
           <span aria-hidden className="invisible col-start-1 row-start-1 whitespace-pre">
-            {draft.value || placeholder || ""}
+            {/* A zero-width space keeps a line when empty, so the unit stays on the number's baseline. */}
+            {draft.value || placeholder || "​"}
           </span>
           <input {...draft} ref={input} id={`${id}-input`} aria-label={label} placeholder={placeholder} aria-describedby={hint ? id : undefined} className="col-start-1 row-start-1 w-0 min-w-full bg-transparent outline-none placeholder:text-muted/50" />
         </span>
