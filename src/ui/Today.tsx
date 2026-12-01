@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { dayOf, entriesOn, intake, listedEntries, localDate, missingStaples, ratesOn, shiftDate, targets, toggleDone, trendWeight } from "../domain/day";
+import { countedFood, dayOf, entriesOn, intake, listedEntries, localDate, missingStaples, ratesOn, shiftDate, targets, toggleDone, trendWeight } from "../domain/day";
 import { allFoods, entryFood, parseAmount, pickableFoods, scale, toggleFav, usedName } from "../domain/nutrition";
 import { recentFoodIds } from "../domain/search";
 import { newId, type State } from "../domain/state";
@@ -27,6 +27,10 @@ export function Today({ state, commit, date, onDate }: Props) {
   const foods = useMemo(() => allFoods(state), [state]);
   const pickable = useMemo(() => pickableFoods(state), [state]);
   const day = dayOf(state, date);
+  const rowFood = (entry: Entry) => {
+    const food = entryFood(entry, foods);
+    return food && countedFood(state, food);
+  };
   const entries = listedEntries(state, date);
   const planned = useReorder(
     entries.filter((entry) => !entry.done),
@@ -123,10 +127,10 @@ export function Today({ state, commit, date, onDate }: Props) {
 
       <ul ref={planned.holdList} className="flow overflow-hidden rounded-2xl border border-line bg-surface">
         {planned.shown.map((entry) => (
-          <EntryRow key={entry.id} entry={entry} food={entryFood(entry, foods)} shown={shown} onChange={putEntry} onTick={tick} hold={planned.hold(entry)} dragging={planned.dragging === entry.id} />
+          <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onChange={putEntry} onTick={tick} hold={planned.hold(entry)} dragging={planned.dragging === entry.id} />
         ))}
         {entries.filter((entry) => entry.done).map((entry) => (
-          <EntryRow key={entry.id} entry={entry} food={entryFood(entry, foods)} shown={shown} onChange={putEntry} onTick={tick} />
+          <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onChange={putEntry} onTick={tick} />
         ))}
         {onlyStaples && (entries.length === 0 || yesterday.length > 0) && (
           <li className="flex items-center justify-between px-4 py-3 text-sm text-muted">

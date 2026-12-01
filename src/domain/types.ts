@@ -116,6 +116,8 @@ export type Settings = {
   /** Energy in a kg gained or lost, which real maintenance reads weight change at. */
   kcalPerKg: number;
   limits: Record<Limited, Range>;
+  /** Count only free sugars toward the sugar limit, leaving out those in fruit, vegetables and milk. */
+  freeSugarsOnly?: boolean;
   containers: Container[];
   staples: Staple[];
   theme: Theme;

@@ -114,6 +114,26 @@ describe("intake", () => {
     expect(recipeAsFood(s.recipes.get("r")!, s.foods).prot).toBe(0);
     expect(intake(s, "2026-10-31")).toMatchObject({ prot: 0, incomplete: [] });
   });
+
+  it("counts only free sugars when set: not whole fruit, but juices, and recipes by ingredient", () => {
+    const apple: Food = { ...food("apple", "100g", 52), group: "fruit", sugar: 10 };
+    const juice: Food = { ...food("orange juice", "100g", 45), group: "fruit", sugar: 8 };
+    const honey: Food = { ...food("honey", "100g", 304), group: "sweets", sugar: 80 };
+    const s = state(
+      { type: "food.upsert", food: apple },
+      { type: "food.upsert", food: juice },
+      { type: "food.upsert", food: honey },
+      { type: "recipe.upsert", recipe: { id: "r", name: "baked apple", ingredients: [{ foodId: "apple", amount: 200 }, { foodId: "honey", amount: 25 }], totalG: 200, containerG: 0 } },
+      { type: "entry.upsert", entry: { id: "1", date: "2026-10-31", foodId: "apple", amount: 100, done: true } },
+      { type: "entry.upsert", entry: { id: "2", date: "2026-10-31", foodId: "orange juice", amount: 100, done: true } },
+      { type: "entry.upsert", entry: { id: "3", date: "2026-10-31", foodId: "r", amount: 100, done: true } },
+    );
+    expect(intake(s, "2026-10-31").sugar).toBeCloseTo(10 + 8 + 20);
+    s.settings = { ...s.settings, freeSugarsOnly: true };
+    expect(intake(s, "2026-10-31").sugar).toBeCloseTo(8 + 10);
+    s.foods.set("apple", { ...apple, name: "nectarine" });
+    expect(intake(s, "2026-10-31").sugar).toBeCloseTo(8 + 10);
+  });
 });
 
 describe("recipeAsFood", () => {
