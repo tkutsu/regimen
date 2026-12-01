@@ -149,13 +149,48 @@ export function intake(state: State, date: string, done?: boolean): Intake {
   const foods = allFoods(state);
   const counted = entries.filter((entry) => entry.amount * (entry.factor ?? 1) > 0).map((entry) => entryFood(entry, foods));
   const incomplete = LIMITED.filter((key) => counted.some((food) => food?.[key] === undefined));
-  return { ...sum(entries, foods), incomplete };
+  return { ...sum(entries, foods, (food) => countedFood(state, food)), incomplete };
 }
 
-/** What the entries add up to; one whose food is gone counts as nothing. */
-export function sum(entries: Entry[], foods: Map<string, Food>): Nutrients {
+/** What the entries add up to; one whose food is gone counts as nothing. `count` adjusts each food first. */
+export function sum(entries: Entry[], foods: Map<string, Food>, count = (food: Food) => food): Nutrients {
   return entries.reduce((total, entry) => {
     const food = entryFood(entry, foods);
-    return food ? add(total, scale(food, entry.amount, entry.factor)) : total;
+    return food ? add(total, scale(count(food), entry.amount, entry.factor)) : total;
   }, zero());
+}
+
+/**
+ * Groups whose sugars aren't free sugars (WHO 2015, EFSA 2022, SACN 2026): those inside the cells of
+ * fruit and vegetables, whole, chopped, cooked or dried, and the lactose in milk and dairy.
+ */
+const INTRINSIC = /fruit|veg|dairy|milk/i;
+
+/**
+ * Names that make a fruit, vegetable or dairy food's sugars free all the same: blending or pressing
+ * breaks the cells open (juices, smoothies, purées, pastes), and sweetening adds sugar.
+ */
+const FREED = /juice|smoothie|pur[eé]e|paste|nectar\b|concentrate|syrup|sweetened|flavou?r|chocolat|cocoa|jam|candied|ice cream|χυμ|πουρ|πελτ|σοκολ/i;
+
+/** The share of a food's sugar that counts toward the sugar limit; a recipe counts as its ingredients do. */
+export function freeSugarShare(state: State, food: Food): number {
+  if (!state.settings.freeSugarsOnly) return 1;
+  const recipe = state.recipes.get(food.id);
+  if (!recipe) return INTRINSIC.test(food.group) && !FREED.test(food.name) ? 0 : 1;
+  let all = 0;
+  let free = 0;
+  for (const { foodId, amount, factor } of recipe.ingredients) {
+    const ingredient = state.foods.get(foodId);
+    if (!ingredient) continue;
+    const sugar = scale(ingredient, amount, factor).sugar;
+    all += sugar;
+    free += sugar * freeSugarShare(state, ingredient);
+  }
+  return all > 0 ? free / all : 1;
+}
+
+/** A food as it counts toward the limits: its sugar is only the free sugar. */
+export function countedFood(state: State, food: Food): Food {
+  const share = food.sugar === undefined ? 1 : freeSugarShare(state, food);
+  return share === 1 ? food : { ...food, sugar: food.sugar! * share };
 }

@@ -6,7 +6,7 @@ import { newId, type State } from "../domain/state";
 import type { Change, Container, Limited, Phase, Range, Settings as SettingsT, SettingsPatch, Staple } from "../domain/types";
 import type { Commit, Config, Peers } from "../store";
 import { useBack } from "./Dialog";
-import { NumberInput, OptionalNumberInput, Remove, Section, TextInput } from "./fields";
+import { NumberInput, OptionalNumberInput, Remove, Section, Switch, TextInput } from "./fields";
 import { FoodPicker } from "./FoodPicker";
 import { Header } from "./Header";
 import { transition } from "./motion";
@@ -42,7 +42,7 @@ export function Settings({ state, commit, config, peers, onSaveConfig, onDone }:
     return (
       <Subpage title={PAGES[page]} done={done} onBack={() => open()}>
         {page === "targets" && <Targets settings={settings} set={set} />}
-        {page === "limits" && <Limits limits={settings.limits} set={set} />}
+        {page === "limits" && <Limits settings={settings} set={set} />}
         {page === "staples" && <Staples state={state} commit={commit} />}
         {page === "containers" && <Containers containers={settings.containers} set={set} />}
         {page === "look" && <Appearance theme={settings.theme} set={set} />}
@@ -131,28 +131,41 @@ function Targets({ settings, set }: { settings: SettingsT; set: Set }) {
 }
 
 /** A lower and an upper bound per nutrient; either can be blank. */
-function Limits({ limits, set }: { limits: SettingsT["limits"]; set: Set }) {
+function Limits({ settings, set }: { settings: SettingsT; set: Set }) {
+  const { limits } = settings;
   const setRange = (key: Limited, patch: Range) => set({ limits: { [key]: { ...limits[key], ...patch } } });
   return (
-    <Section
-      title="Per day"
-      aside={
-        <span className="flex pr-3 text-xs text-muted normal-case">
-          <span className="w-16 text-right">min</span>
-          <span className="w-16 text-right">max</span>
-          <span className="w-20" />
-        </span>
-      }
-    >
-      {LIMITED.map((key) => (
-        <label key={key} className="flex items-center px-4 py-2.5">
-          <span className="flex-1 first-letter:uppercase">{LABELS[key]}</span>
-          <OptionalNumberInput value={limits[key].min} onCommit={(min) => setRange(key, { min })} aria-label={`${LABELS[key]} min`} placeholder="–" className="w-16 text-right placeholder:text-muted/50" />
-          <OptionalNumberInput value={limits[key].max} onCommit={(max) => setRange(key, { max })} aria-label={`${LABELS[key]} max`} placeholder="–" className="w-16 text-right placeholder:text-muted/50" />
-          <span className="w-20 text-xs text-muted">{LIMIT_UNITS[key]}</span>
+    <>
+      <Section
+        title="Per day"
+        aside={
+          <span className="flex pr-3 text-xs text-muted normal-case">
+            <span className="w-16 text-right">min</span>
+            <span className="w-16 text-right">max</span>
+            <span className="w-20" />
+          </span>
+        }
+      >
+        {LIMITED.map((key) => (
+          <label key={key} className="flex items-center px-4 py-2.5">
+            <span className="flex-1 first-letter:uppercase">{LABELS[key]}</span>
+            <OptionalNumberInput value={limits[key].min} onCommit={(min) => setRange(key, { min })} aria-label={`${LABELS[key]} min`} placeholder="–" className="w-16 text-right placeholder:text-muted/50" />
+            <OptionalNumberInput value={limits[key].max} onCommit={(max) => setRange(key, { max })} aria-label={`${LABELS[key]} max`} placeholder="–" className="w-16 text-right placeholder:text-muted/50" />
+            <span className="w-20 text-xs text-muted">{LIMIT_UNITS[key]}</span>
+          </label>
+        ))}
+      </Section>
+      <section>
+        <label className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-2.5">
+          <span className="min-w-0 flex-1">Free sugars only</span>
+          <Switch checked={!!settings.freeSugarsOnly} label="Free sugars only" onChange={(freeSugarsOnly) => set({ freeSugarsOnly })} />
         </label>
-      ))}
-    </Section>
+        <p className="mt-2 px-1 text-xs text-muted">
+          Sugar limits are about free sugars, so this leaves out the sugar in whole, chopped, cooked or dried fruit and
+          vegetables, and the lactose in milk and dairy. Juices, purées, pastes and anything sweetened still count.
+        </p>
+      </section>
+    </>
   );
 }
 
