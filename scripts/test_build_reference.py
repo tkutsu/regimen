@@ -77,6 +77,13 @@ class ReferenceImportTests(unittest.TestCase):
             self.assertEqual(data['keywords']['off-1'], ['γιαούρτι'])
             self.assertEqual(data['foods'][0][4:], row[4:])
 
+    def test_off_groups_name_tags_and_keep_sweetened_dairy_and_juice_apart_from_whole_foods(self):
+        self.assertEqual(build.off_group('en:fruits-and-vegetables,en:fruits', ''), 'fruits')
+        self.assertEqual(build.off_group('en:beverages,en:fruit-juices', ''), 'juices')
+        self.assertEqual(build.off_group('en:milk-and-dairy-products,en:milk-and-yogurt', 'en:dairies,en:yogurts'), 'milk and yogurt')
+        self.assertEqual(build.off_group('en:milk-and-dairy-products,en:milk-and-yogurt', 'en:yogurts,en:fruit-yogurts'), 'desserts')
+        self.assertEqual(build.off_group('', 'en:snacks'), 'packaged (Greece)')
+
     def test_keywords_remove_repeated_english_and_brand_translations(self):
         self.assertEqual(build.clean_keywords('Mini pick crackers (Papadopoulou)',
                                              ['Mini pick crackers (Παπαδοπούλου)', 'κράκερ',
