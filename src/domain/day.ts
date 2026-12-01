@@ -169,8 +169,9 @@ const INTRINSIC = /fruit|veg|dairy|milk/i;
 /**
  * Names that make a fruit, vegetable or dairy food's sugars free all the same: blending or pressing
  * breaks the cells open (juices, smoothies, purées, pastes), and sweetening adds sugar.
+ * Greek: juice, purée, paste, chocolate, sugared, syrup, compote.
  */
-const FREED = /juice|smoothie|pur[eé]e|paste|nectar\b|concentrate|syrup|sweetened|flavou?r|chocolat|cocoa|jam|candied|ice cream|χυμ|πουρ|πελτ|σοκολ/i;
+const FREED = /juice|smoothie|pur[eé]e|paste|nectar\b|concentrate|syrup|sweetened|flavou?r|chocolat|cocoa|jam|candied|ice cream|compote|χυμ|πουρ|πελτ|πολτ|σοκολ|ζαχαρ|σιρόπ|κομπόστ/i;
 
 /** The share of a food's sugar that counts toward the sugar limit; a recipe counts as its ingredients do. */
 export function freeSugarShare(state: State, food: Food): number {

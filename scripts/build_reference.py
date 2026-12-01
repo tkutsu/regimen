@@ -218,13 +218,32 @@ SWEETENED_DAIRY = {"en:fruit-yogurts", "en:flavoured-yogurts", "en:sweetened-yog
 
 
 def off_group(food_groups, categories):
-    """A product's group: its most specific food group, or "packaged (Greece)" when it has none."""
+    """A product's group: its most specific food group, or None when it has none."""
     tag = food_groups.split(",")[-1]
     if not tag:
-        return "packaged (Greece)"
+        return None
     if tag == "en:milk-and-yogurt" and SWEETENED_DAIRY & set(categories.split(",")):
         return "desserts"
     return OFF_GROUPS.get(tag, tag.removeprefix("en:").replace("-", " "))
+
+
+def merged_members(corrections):
+    """Every reviewed merge as the kept row's id and the ids merged into it."""
+    members = {}
+    for removed, kept in {**corrections.get("duplicates", {}), **corrections.get("compatibleDuplicates", {})}.items():
+        members.setdefault(kept, []).append(removed)
+    for merge in [*corrections.get("identityDuplicates", []), *corrections.get("profileDuplicates", [])]:
+        members.setdefault(merge["canonical"], []).extend(key for key in merge["expectedRows"] if key != merge["canonical"])
+    for generic in corrections.get("generics", []):
+        members.setdefault(generic["canonical"], []).extend(generic["members"])
+    return members
+
+
+def product_group(key, source_groups, members, reviewed, default="packaged (Greece)"):
+    """An Open Food Facts product's group: its own food group, else that of a product merged into it,
+    else the one reviewed by name (scripts/food_groups.json), else `default`."""
+    found = [source_groups[k] for k in [key, *members.get(key, [])] if k in source_groups]
+    return found[0] if found else reviewed.get(key.removeprefix("off-"), default)
 
 
 def off(path, estimates=None, identities=None, display_brands=None, nutrition_identities=None, groups=None):
@@ -283,8 +302,8 @@ def off(path, estimates=None, identities=None, display_brands=None, nutrition_id
             products[row[at["code"]]] = normalize("off", row[at["code"]], label, "packaged (Greece)", v, estimates)
             if display_brands is not None:
                 display_brands[f"off-{row[at['code']]}"] = brand
-            if groups is not None:
-                groups[f"off-{row[at['code']]}"] = off_group(row[at["food_groups_tags"]], row[at["categories_tags"]])
+            if groups is not None and (group := off_group(row[at["food_groups_tags"]], row[at["categories_tags"]])):
+                groups[f"off-{row[at['code']]}"] = group
             if identities is not None:
                 identities[f"off-{row[at['code']]}"] = row_fingerprint([
                     row[at[field]] if field in at else "" for field in
@@ -603,6 +622,8 @@ def main(usda_zip, ciqual_zip, off_csv, out):
             source_rows.setdefault((food[0], clean_name(food[2]).casefold(), *food[3:]), food)
     foods = curate(source_rows.values(), corrections, product_identities, nutrition_identities)
     kept_ids = {f"{food[0]}-{food[1]}" for food in foods}
+    members = merged_members(corrections)
+    reviewed_groups = json.loads(Path(__file__).with_name("food_groups.json").read_text())["off"]
     aliases = json.loads(Path(__file__).with_name("food_keywords.el.json").read_text())
     translations = aliases["foods"]
     # Translate before display normalization: reviewed translations use source titles.
@@ -614,7 +635,8 @@ def main(usda_zip, ciqual_zip, off_csv, out):
             row[2] = profiles[key]["name"]
             keywords[key] = clean_keywords(row[2], [*keywords.get(key, []), *profiles[key]["aliases"]])
         row[2] = normalize_title(row[2], row[0], display_brands.get(key, ""))
-        row[3] = off_groups.get(key, row[3])
+        if row[0] == "off":
+            row[3] = product_group(key, off_groups, members, reviewed_groups, row[3])
     data = {
         "sources": {
             "usda": "USDA FoodData Central, SR Legacy 2018-04 (public domain)",
