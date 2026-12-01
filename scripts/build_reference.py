@@ -207,7 +207,27 @@ def ciqual(path, estimates=None):
         yield normalize("ciqual", code, name, groups.get(group, ""), v, estimates)
 
 
-def off(path, estimates=None, identities=None, display_brands=None, nutrition_identities=None):
+# Open Food Facts food groups by their tag's words, renamed where those would read as whole fruit,
+# vegetables or milk, whose sugars the app can leave out of the sugar limit.
+OFF_GROUPS = {"en:dairy-desserts": "desserts", "en:fruit-juices": "juices", "en:fruit-nectars": "juices",
+              "en:plant-based-milk-substitutes": "plant drinks", "en:vegetable-margarines": "margarines",
+              "en:baby-milks": "baby foods"}
+# Open Food Facts files most yogurts as dairy desserts too, so sweetened dairy is told apart by these.
+SWEETENED_DAIRY = {"en:fruit-yogurts", "en:flavoured-yogurts", "en:sweetened-yogurts", "en:flavoured-milks",
+                   "en:chocolate-milks", "en:fermented-dairy-desserts-with-fruits"}
+
+
+def off_group(food_groups, categories):
+    """A product's group: its most specific food group, or "packaged (Greece)" when it has none."""
+    tag = food_groups.split(",")[-1]
+    if not tag:
+        return "packaged (Greece)"
+    if tag == "en:milk-and-yogurt" and SWEETENED_DAIRY & set(categories.split(",")):
+        return "desserts"
+    return OFF_GROUPS.get(tag, tag.removeprefix("en:").replace("-", " "))
+
+
+def off(path, estimates=None, identities=None, display_brands=None, nutrition_identities=None, groups=None):
     """Products tagged as sold in Greece. The export is tab-separated and unquoted."""
     columns = {"energy-kcal_100g": "kcal", "proteins_100g": "prot", "fiber_100g": "fiber", "saturated-fat_100g": "sat",
                "monounsaturated-fat_100g": "mufa", "polyunsaturated-fat_100g": "pufa", "unsaturated-fat_100g": "unsat",
@@ -263,6 +283,8 @@ def off(path, estimates=None, identities=None, display_brands=None, nutrition_id
             products[row[at["code"]]] = normalize("off", row[at["code"]], label, "packaged (Greece)", v, estimates)
             if display_brands is not None:
                 display_brands[f"off-{row[at['code']]}"] = brand
+            if groups is not None:
+                groups[f"off-{row[at['code']]}"] = off_group(row[at["food_groups_tags"]], row[at["categories_tags"]])
             if identities is not None:
                 identities[f"off-{row[at['code']]}"] = row_fingerprint([
                     row[at[field]] if field in at else "" for field in
@@ -570,11 +592,13 @@ def main(usda_zip, ciqual_zip, off_csv, out):
     product_identities = {}
     nutrition_identities = {}
     display_brands = {}
+    # Set after curation, which matches and merges products by the group they were reviewed under.
+    off_groups = {}
     corrections = json.loads(Path(__file__).with_name("food_cleanup.json").read_text())
     # Collapse exact source-export copies first, so a reviewed removal cannot uncover one.
     source_rows = {}
     for food in (*usda(usda_zip, estimates), *ciqual(ciqual_zip, estimates),
-                 *off(off_csv, estimates, product_identities, display_brands, nutrition_identities)):
+                 *off(off_csv, estimates, product_identities, display_brands, nutrition_identities, off_groups)):
         if food:
             source_rows.setdefault((food[0], clean_name(food[2]).casefold(), *food[3:]), food)
     foods = curate(source_rows.values(), corrections, product_identities, nutrition_identities)
@@ -590,6 +614,7 @@ def main(usda_zip, ciqual_zip, off_csv, out):
             row[2] = profiles[key]["name"]
             keywords[key] = clean_keywords(row[2], [*keywords.get(key, []), *profiles[key]["aliases"]])
         row[2] = normalize_title(row[2], row[0], display_brands.get(key, ""))
+        row[3] = off_groups.get(key, row[3])
     data = {
         "sources": {
             "usda": "USDA FoodData Central, SR Legacy 2018-04 (public domain)",
