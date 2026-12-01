@@ -82,7 +82,15 @@ class ReferenceImportTests(unittest.TestCase):
         self.assertEqual(build.off_group('en:beverages,en:fruit-juices', ''), 'juices')
         self.assertEqual(build.off_group('en:milk-and-dairy-products,en:milk-and-yogurt', 'en:dairies,en:yogurts'), 'milk and yogurt')
         self.assertEqual(build.off_group('en:milk-and-dairy-products,en:milk-and-yogurt', 'en:yogurts,en:fruit-yogurts'), 'desserts')
-        self.assertEqual(build.off_group('', 'en:snacks'), 'packaged (Greece)')
+        self.assertIsNone(build.off_group('', 'en:snacks'))
+
+    def test_products_without_a_food_group_take_a_merged_product_s_then_the_reviewed_one(self):
+        members = build.merged_members({'duplicates': {'off-2': 'off-1'}, 'generics': [{'canonical': 'off-3', 'members': ['off-4']}]})
+        self.assertEqual(build.product_group('off-1', {'off-1': 'cheese', 'off-2': 'nuts'}, members, {}), 'cheese')
+        self.assertEqual(build.product_group('off-1', {'off-2': 'nuts'}, members, {'1': 'sweets'}), 'nuts')
+        self.assertEqual(build.product_group('off-3', {'off-4': 'bread'}, members, {}), 'bread')
+        self.assertEqual(build.product_group('off-5', {}, members, {'5': 'sweets'}), 'sweets')
+        self.assertEqual(build.product_group('off-6', {}, members, {}), 'packaged (Greece)')
 
     def test_keywords_remove_repeated_english_and_brand_translations(self):
         self.assertEqual(build.clean_keywords('Mini pick crackers (Papadopoulou)',
@@ -264,6 +272,7 @@ class ReferenceImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'food_cleanup.json').write_text(json.dumps(rules))
+            (root / 'food_groups.json').write_text(json.dumps({'off': {}}))
             (root / 'food_keywords.el.json').write_text(json.dumps({'foods': {}, 'reviewedFoods': {
                 'usda-1': {'name': canonical[2], 'keywords': ['τυρί γκούντα']}}}))
             with patch.object(build, '__file__', str(root / 'build_reference.py')), \
