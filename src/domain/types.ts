@@ -99,6 +99,8 @@ export type Recipe = {
   note?: string;
   /** A frozen old version: kept for the days that ate it, left out of the picker. */
   archived?: boolean;
+  /** On a frozen old version, the recipe its edit was saved as. */
+  replacedBy?: string;
   /** Deleted while in use: an archived placeholder holding the recipe's last values. */
   deleted?: true;
   /** Recipes are favourites unless unstarred. */

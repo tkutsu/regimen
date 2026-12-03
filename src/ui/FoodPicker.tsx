@@ -4,7 +4,7 @@ import { searchFoods } from "../domain/search";
 import type { Container, Food, Variant } from "../domain/types";
 import { copiedFrom, genericIds, sourceOf, useReference } from "../reference";
 import { Dialog, useBack } from "./Dialog";
-import { SearchInput, Star } from "./fields";
+import { SearchInput, Star, useSaving } from "./fields";
 import { transition } from "./motion";
 
 type Props = {
@@ -12,7 +12,8 @@ type Props = {
   /** Most recently used first. */
   recentIds: string[];
   containers: Container[];
-  onAdd: (food: Food, amount: number, done: boolean, variant?: Variant) => void;
+  /** Plan and Eaten stay disabled until what it returns settles, so a double tap adds once. */
+  onAdd: (food: Food, amount: number, done: boolean, variant?: Variant) => Promise<unknown> | void;
   onToggleFav: (food: Food) => void;
   onClose: () => void;
   /** One button with this label instead of Plan and Eaten. */
@@ -144,7 +145,7 @@ type AmountProps = {
   containers: Container[];
   addLabel?: string;
   onBack: () => void;
-  onAdd: (amount: number, done: boolean, variant?: Variant) => void;
+  onAdd: (amount: number, done: boolean, variant?: Variant) => Promise<unknown> | void;
 };
 
 function Amount({ food, containers, addLabel, onBack, onAdd }: AmountProps) {
@@ -157,7 +158,9 @@ function Amount({ food, containers, addLabel, onBack, onAdd }: AmountProps) {
   const weighed = parseAmount(text);
   const amount = weighed === undefined ? 0 : Math.max(0, weighed - (container?.grams ?? 0));
   const kcal = scale(food, amount, variant?.factor).kcal;
-  const submit = (done: boolean) => amount > 0 && onAdd(amount, done, variant);
+  const [saving, whileSaving] = useSaving();
+  const submit = (done: boolean) => amount > 0 && whileSaving(async () => onAdd(amount, done, variant));
+  const off = !amount || saving;
   useBack(onBack);
 
   return (
@@ -222,15 +225,15 @@ function Amount({ food, containers, addLabel, onBack, onAdd }: AmountProps) {
       )}
 
       {addLabel ? (
-        <button disabled={!amount} onClick={() => submit(false)} className="rounded-xl bg-accent py-3 font-medium text-bg disabled:opacity-40">
+        <button disabled={off} onClick={() => submit(false)} className="rounded-xl bg-accent py-3 font-medium text-bg disabled:opacity-40">
           {addLabel}
         </button>
       ) : (
         <div className="grid grid-cols-2 gap-2">
-          <button disabled={!amount} onClick={() => submit(false)} className="rounded-xl border border-line py-3 disabled:opacity-40">
+          <button disabled={off} onClick={() => submit(false)} className="rounded-xl border border-line py-3 disabled:opacity-40">
             Plan
           </button>
-          <button disabled={!amount} onClick={() => submit(true)} className="rounded-xl bg-accent py-3 font-medium text-bg disabled:opacity-40">
+          <button disabled={off} onClick={() => submit(true)} className="rounded-xl bg-accent py-3 font-medium text-bg disabled:opacity-40">
             Eaten
           </button>
         </div>
