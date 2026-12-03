@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { countedFood, dayOf, entriesOn, intake, listedEntries, localDate, missingStaples, ratesOn, shiftDate, targets, toggleDone, trendWeight } from "../domain/day";
 import { allFoods, entryFood, parseAmount, pickableFoods, scale, toggleFav, usedName } from "../domain/nutrition";
 import { recentFoodIds } from "../domain/search";
@@ -32,10 +32,17 @@ export function Today({ state, commit, date, onDate }: Props) {
     return food && countedFood(state, food);
   };
   const entries = listedEntries(state, date);
-  const planned = useReorder(
-    entries.filter((entry) => !entry.done),
-    (entry) => entry.id,
-    (next) => commit(...next.flatMap((entry, order): Change[] => (entry.order === order ? [] : [{ type: "entry.upsert", entry: { ...entry, order } }]))),
+  // Planned and eaten foods each reorder among themselves; ticking moves one between them.
+  const saveOrder = (next: Entry[]) =>
+    commit(...next.flatMap((entry, order): Change[] => (entry.order === order ? [] : [{ type: "entry.upsert", entry: { ...entry, order } }])));
+  const planned = useReorder(entries.filter((entry) => !entry.done), (entry) => entry.id, saveOrder);
+  const eaten = useReorder(entries.filter((entry) => entry.done), (entry) => entry.id, saveOrder);
+  const holdList = useCallback(
+    (list: HTMLElement | null) => {
+      const stops = [planned.holdList(list), eaten.holdList(list)];
+      return () => stops.forEach((stop) => stop?.());
+    },
+    [planned.holdList, eaten.holdList],
   );
   // Staples are planned anyway, so "Plan yesterday's" copies the rest.
   const yesterday = entriesOn(state, shiftDate(date, -1)).filter((entry) => !entry.staple);
@@ -125,13 +132,10 @@ export function Today({ state, commit, date, onDate }: Props) {
         </button>
       )}
 
-      <ul ref={planned.holdList} className="flow overflow-hidden rounded-2xl border border-line bg-surface">
-        {planned.shown.map((entry) => (
-          <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onChange={putEntry} onTick={tick} hold={planned.hold(entry)} dragging={planned.dragging === entry.id} />
-        ))}
-        {entries.filter((entry) => entry.done).map((entry) => (
-          <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onChange={putEntry} onTick={tick} />
-        ))}
+      <ul ref={holdList} className="flow overflow-hidden rounded-2xl border border-line bg-surface">
+        {[planned, eaten].flatMap((group) =>
+          group.shown.map((entry) => <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onChange={putEntry} onTick={tick} reorder={group} />),
+        )}
         {onlyStaples && (entries.length === 0 || yesterday.length > 0) && (
           <li className="flex items-center justify-between px-4 py-3 text-sm text-muted">
             {entries.length === 0 ? "Nothing logged" : "Only staples so far"}
@@ -171,20 +175,20 @@ type RowProps = {
   shown?: keyof Nutrients;
   onChange: (entry: Entry) => void;
   onTick: (entry: Entry) => void;
-  /** Given to planned rows, which can be held and dragged. */
-  hold?: ReturnType<ReturnType<typeof useReorder<Entry>>["hold"]>;
-  dragging?: boolean;
+  /** The row's group, which it's dragged within by its handle or by holding its name. */
+  reorder: ReturnType<typeof useReorder<Entry>>;
 };
 
 /** An entry's food and amount, or with `shown`, its share of that total. */
-function EntryRow({ entry, food, shown, onChange, onTick, hold, dragging }: RowProps) {
+function EntryRow({ entry, food, shown, onChange, onTick, reorder }: RowProps) {
   const [open, setOpen] = useState(false);
   const unit = food?.basis === "item" ? "×" : "g";
   return (
-    <li data-row={hold && entry.id} data-glide className={`border-b border-line last:border-b-0 ${dragging ? "relative z-10 bg-surface shadow-lg" : ""}`}>
-      <div className={`flex items-center gap-3 px-3 py-2.5 ${entry.done ? "" : "text-muted"}`}>
+    <li data-row={entry.id} data-glide className={`border-b border-line last:border-b-0 ${reorder.dragging === entry.id ? "relative z-10 bg-surface shadow-lg" : ""}`}>
+      <div className={`flex items-center gap-3 py-2.5 pr-3 pl-1 ${entry.done ? "" : "text-muted"}`}>
+        <button {...reorder.handle(entry, usedName(food))} />
         <Tick done={entry.done} onClick={() => onTick(entry)} label={`${entry.done ? "Unmark" : "Mark"} ${food?.name ?? "food"} eaten`} />
-        <button {...hold} onClick={() => setOpen(!open)} className="flex min-w-0 flex-1 items-baseline gap-2 text-left select-none">
+        <button {...reorder.hold(entry)} onClick={() => setOpen(!open)} className="flex min-w-0 flex-1 items-baseline gap-2 text-left select-none">
           <span className="truncate">
             {usedName(food)}
             {entry.variant && <span className="text-muted"> · {entry.variant}</span>}
