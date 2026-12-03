@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { countedFood, dayOf, entriesOn, intake, listedEntries, localDate, missingStaples, ratesOn, shiftDate, targets, toggleDone, trendWeight } from "../domain/day";
 import { allFoods, entryFood, parseAmount, pickableFoods, scale, toggleFav, usedName } from "../domain/nutrition";
+import { currentVersion } from "../domain/recipes";
 import { recentFoodIds } from "../domain/search";
 import { newId, type State } from "../domain/state";
 import type { Change, Day, Entry, Food, Nutrients, Phase, Variant } from "../domain/types";
@@ -49,10 +50,11 @@ export function Today({ state, commit, date, onDate }: Props) {
   useEffect(() => {
     if (date < localDate()) return;
     const missing = missingStaples(state, date);
-    if (missing.length) commit(...missing.map((entry): Change => ({ type: "entry.upsert", entry })));
+    if (missing.length) commit((state) => missingStaples(state, date).map((entry): Change => ({ type: "entry.upsert", entry })));
   }, [state, date, commit]);
 
-  const setDay = (patch: Partial<Day>) => commit({ type: "day.upsert", day: { ...day, ...patch } });
+  // Built on the newest day, so a field committed by tapping another control isn't lost to it.
+  const setDay = (patch: Partial<Day>) => commit((state) => [{ type: "day.upsert", day: { ...dayOf(state, date), ...patch } }]);
   const putEntry = async (entry: Entry) => {
     if (entry.amount > 0) return commit({ type: "entry.upsert", entry });
     const before = state.entries.get(entry.id);
@@ -66,10 +68,15 @@ export function Today({ state, commit, date, onDate }: Props) {
     const save: Change[] = foods.has(food.id) ? [] : [{ type: "food.upsert", food }];
     if (await commit(...save, { type: "entry.upsert", entry })) setPicking(false);
   };
-  const tick = (entry: Entry) => commit(...toggleDone(state, entry).map((entry): Change => ({ type: "entry.upsert", entry })));
+  const tick = (entry: Entry) =>
+    commit((state) => toggleDone(state, state.entries.get(entry.id) ?? entry).map((entry): Change => ({ type: "entry.upsert", entry })));
   const show = (key: keyof Nutrients) => transition(() => setShown(shown === key ? undefined : key));
+  // Planned by what the food counts now: no frozen values, and an edited recipe's newest version.
   const copyYesterday = () =>
-    commit(...yesterday.map((entry): Change => ({ type: "entry.upsert", entry: { ...entry, id: newId(), date, done: false } })));
+    commit(...yesterday.map(({ frozen: _, ...entry }): Change => ({
+      type: "entry.upsert",
+      entry: { ...entry, id: newId(), date, done: false, foodId: currentVersion(state, entry.foodId) },
+    })));
 
   return (
     <div className="flex flex-col gap-4 pb-24">
@@ -157,7 +164,7 @@ export function Today({ state, commit, date, onDate }: Props) {
           recentIds={recentFoodIds(state)}
           containers={state.settings.containers}
           onAdd={add}
-          onToggleFav={(food) => commit(...toggleFav(state, food.id))}
+          onToggleFav={(food) => commit((state) => toggleFav(state, food.id))}
           onClose={() => setPicking(false)}
         />
       )}

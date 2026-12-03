@@ -31,6 +31,13 @@ describe("parseLogs", () => {
     expect(parseLogs([desktop, phone]).map((e) => e.id)).toEqual(["b", "a"]);
   });
 
+  it("skips a line whose id, time or type isn't text, and loads the rest", () => {
+    const good = line({ id: "a", t: "2026-10-31T08:00:00Z", dev: "phone", type: "weight", date: "2026-10-31", kg: 68 });
+    const bad = [{ id: "b", t: 5, dev: "phone", type: "weight" }, { id: 7, t: "2026-10-31T09:00:00Z", dev: "phone", type: "weight" }].map(line);
+    const noDevice = line({ id: "c", t: "2026-10-31T08:00:00Z", type: "weight", date: "2026-10-30", kg: 67 });
+    expect(parseLogs([[good, ...bad, noDevice].join("\n")]).map((e) => e.id)).toEqual(["c", "a"]);
+  });
+
   it("collapses Syncthing conflict copies by id", () => {
     const event = line({ id: "a", t: "2026-10-31T08:00:00Z", dev: "phone", type: "food.delete", foodId: "x" });
     expect(parseLogs([event, event])).toHaveLength(1);

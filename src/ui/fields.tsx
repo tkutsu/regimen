@@ -323,7 +323,7 @@ export function Cycle<T extends string | number>({ options, value, onChange, lab
  */
 export function useSaving() {
   const [saving, setSaving] = useState(false);
-  const run = async (save: () => Promise<void>) => {
+  const run = async (save: () => Promise<unknown>) => {
     if (saving) return;
     setSaving(true);
     try {

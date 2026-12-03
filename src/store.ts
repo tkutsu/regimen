@@ -13,8 +13,12 @@ export type Device = { name: string; platform: "desktop" | "mobile"; dir: string
 /** Who syncs this folder, and whether Syncthing shares it here (null when unknown, on Android). */
 export type Peers = { devices: Device[]; synced: boolean | null };
 
-/** Writes changes to this device's log; false when the write failed, so an editor can stay open. */
-export type Commit = (...changes: Change[]) => Promise<boolean>;
+/**
+ * Writes changes to this device's log; false when the write failed, so an editor can stay open.
+ * A function builds its changes from the newest state, edits still being saved included, so a
+ * quick second edit builds on the first instead of undoing it.
+ */
+export type Commit = (...changes: (Change | ((state: State) => Change[]))[]) => Promise<boolean>;
 
 /** A write that failed, kept to try again. */
 export type SaveError = { message: string; changes: Change[] };
@@ -45,33 +49,52 @@ export function useRegimen() {
   const checkedIn = useRef(0);
   /** Counts reloads, so only the latest one started shows what it read. */
   const generation = useRef(0);
+  /** The newest state, ahead of what's shown while a change animates in. */
+  const current = useRef<State>(undefined);
+  /** The logs as the latest reload read them. */
+  const logs = useRef<string[]>([]);
   /**
    * Events written since the latest reload began. Its read may have missed them, so
    * they're merged into what it read; ids keep them from counting twice.
    */
   const written = useRef<Event[]>([]);
+  /** Events shown but still being written. */
+  const pending = useRef<Event[]>([]);
+  /** The latest write. Each waits for the one before, so they land in the order they were made. */
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
 
-  const reload = useCallback(async (checkIn = true) => {
-    const run = ++generation.current;
-    const before = written.current.length;
-    try {
-      const config = await invoke<Config | null>("load_config");
-      if (run !== generation.current) return;
-      setConfig(config);
-      if (!config) return;
-      const { logs, fingerprint, ...peers } = await invoke<Loaded>("load_folder", { dir: config.dir, device: config.device, checkIn });
-      if (run !== generation.current) return;
-      // Written before this read began, so they're in the logs already.
-      written.current = written.current.slice(before);
-      loaded.current = { dir: config.dir, fingerprint };
-      if (checkIn) checkedIn.current = Date.now();
-      setState(fold(parseLogs(logs, written.current)));
-      setPeers(peers);
-      setError(undefined);
-    } catch (e) {
-      if (run === generation.current) setError(String(e));
-    }
+  const show = useCallback((next: State | undefined) => {
+    current.current = next;
+    setState(next);
   }, []);
+  /** What was read, with everything written since and what's still being written. */
+  const refold = useCallback(() => show(fold(parseLogs(logs.current, [...written.current, ...pending.current]))), [show]);
+
+  const reload = useCallback(
+    async (checkIn = true) => {
+      const run = ++generation.current;
+      const before = written.current.length;
+      try {
+        const config = await invoke<Config | null>("load_config");
+        if (run !== generation.current) return;
+        setConfig(config);
+        if (!config) return;
+        const { logs: read, fingerprint, ...peers } = await invoke<Loaded>("load_folder", { dir: config.dir, device: config.device, checkIn });
+        if (run !== generation.current) return;
+        // Written before this read began, so they're in the logs already.
+        written.current = written.current.slice(before);
+        logs.current = read;
+        loaded.current = { dir: config.dir, fingerprint };
+        if (checkIn) checkedIn.current = Date.now();
+        refold();
+        setPeers(peers);
+        setError(undefined);
+      } catch (e) {
+        if (run === generation.current) setError(String(e));
+      }
+    },
+    [refold],
+  );
 
   /** Checks in when it is due, and otherwise reads the folder again only if something in it changed. */
   const refresh = useCallback(async () => {
@@ -100,24 +123,40 @@ export function useRegimen() {
   }, [reload, refresh]);
 
   /**
-   * Applies to the newest state, so a reload that lands while writing isn't undone. The
-   * change animates in, and the promise resolves once it's on screen.
+   * Shows the change at once, animating it in, and writes it after any write still going.
+   * A write that fails comes back off the screen. Resolves once it's saved and shown.
    */
   const commit: Commit = useCallback(
-    async (...changes) => {
-      if (!config) return false;
+    async (...parts) => {
+      const base = current.current;
+      if (!config || !base) return false;
+      const changes = parts.flatMap((part) => (typeof part === "function" ? part(base) : [part]));
+      if (!changes.length) return true;
       const events = changes.map((change) => stamp(change, config.device));
-      try {
-        await invoke("append_events", { dir: config.dir, device: config.device, lines: events.map((event) => JSON.stringify(event)) });
-      } catch (e) {
-        setSaveError({ message: String(e), changes });
+      current.current = applyEvents(base, events);
+      pending.current.push(...events);
+      const shown = transition(() => setState(current.current));
+      const write = queue.current.then(() =>
+        invoke("append_events", { dir: config.dir, device: config.device, lines: events.map((event) => JSON.stringify(event)) }),
+      );
+      queue.current = write.catch(() => {});
+      const saved = await write.then(
+        () => true,
+        (e) => {
+          setSaveError({ message: String(e), changes });
+          return false;
+        },
+      );
+      pending.current = pending.current.filter((event) => !events.includes(event));
+      if (!saved) {
+        refold();
         return false;
       }
       written.current.push(...events);
-      await transition(() => setState((state) => state && applyEvents(state, events)));
+      await shown;
       return true;
     },
-    [config],
+    [config, refold],
   );
 
   const retrySave = useCallback(async () => {
@@ -132,13 +171,17 @@ export function useRegimen() {
    */
   const saveConfig = useCallback(
     async (next: Config) => {
+      // Writes still going land in the old folder, under the old name, before the log moves.
+      await queue.current;
       if (config && config.device !== next.device) await invoke("rename_device", { dir: config.dir, from: config.device, to: next.device });
       await invoke("save_config", { config: next });
+      // A failed write was meant for the old folder.
+      setSaveError(undefined);
       written.current = [];
-      setState(undefined);
+      show(undefined);
       await reload();
     },
-    [config, reload],
+    [config, reload, show],
   );
 
   return { config, state, peers, error, saveError, reload, commit, retrySave, dismissSaveError: () => setSaveError(undefined), saveConfig };
