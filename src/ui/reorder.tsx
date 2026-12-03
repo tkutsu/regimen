@@ -14,7 +14,8 @@ const GLIDE = `transform ${GLIDE_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1)`;
  * a row is dragged it follows the pointer and the rows it passes slide out of its way; the
  * list itself is reordered once, on release, after the row settles into its place. The order
  * dropped stays shown until `onReorder` is done saving it. Each row is an element with
- * `data-row={id}`, its siblings the other rows.
+ * `data-row={id}`, its siblings the other rows; a list can hold rows of several hooks, each
+ * reordered among its own.
  */
 export function useReorder<T>(items: T[], idOf: (item: T) => string, onReorder: (items: T[]) => unknown) {
   const [dragging, setDragging] = useState<string>();
@@ -34,7 +35,8 @@ export function useReorder<T>(items: T[], idOf: (item: T) => string, onReorder: 
 
   /** Follows the pointer on the window, moving rows by transform alone until the drop. */
   const follow = (id: string, list: HTMLElement, pointer: number, startY: number, onEnd?: () => void) => {
-    const rows = [...list.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el.dataset.row !== undefined);
+    const ids = new Set(items.map(idOf));
+    const rows = [...list.children].filter((el): el is HTMLElement => el instanceof HTMLElement && ids.has(el.dataset.row!));
     const from = rows.findIndex((el) => el.dataset.row === id);
     if (from < 0 || settling.current) return;
     // Measured once, against the list, so scrolling mid-drag doesn't throw them off.
