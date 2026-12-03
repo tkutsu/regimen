@@ -38,7 +38,7 @@ export function Foods({ state, commit }: Props) {
     return found.map((food) => state.recipes.get(food.id)!);
   }, [state.recipes, state.foods, query, recent]);
 
-  const star = (id: string) => commit(...toggleFav(state, id));
+  const star = (id: string) => commit((state) => toggleFav(state, id));
   const close = () => setEditing(undefined);
   const food = editing === "new" ? undefined : editing;
   const emptyRecipe = (): Recipe => ({ id: newId(), name: "", ingredients: [], totalG: 0, containerG: 0 });

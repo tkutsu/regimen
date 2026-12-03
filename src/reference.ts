@@ -29,6 +29,11 @@ function loadReference(): Promise<Food[]> {
         NUTRIENTS.slice(1).forEach((key, i) => values[i] != null && (food[key] = values[i]!));
         return food;
       });
+    })
+    .catch((error) => {
+      // The next search tries again.
+      loading = undefined;
+      throw error;
     });
   return loading;
 }

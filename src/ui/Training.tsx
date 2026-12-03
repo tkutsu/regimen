@@ -29,7 +29,8 @@ export function Training({ state, commit, date, onDate: go }: Props) {
   const day = workoutOn(sessions, date);
 
   const offerUndo = useOfferUndo();
-  const put = (session: Session) => commit({ type: "session.upsert", session });
+  const put = (change: (session: Session) => Session) =>
+    commit((state) => [{ type: "session.upsert", session: change(state.sessions.get(day.id) ?? day) }]);
   const clear = async () => {
     if (await commit({ type: "session.delete", sessionId: day.id })) offerUndo(`Cleared ${dayLabel(date, today)}'s workout`, { type: "session.upsert", session: day });
   };
@@ -62,7 +63,7 @@ export function Training({ state, commit, date, onDate: go }: Props) {
                 </span>
               </button>
               <button
-                onClick={() => put(merge(day, startSession(workout, sessions, date, day.id)))}
+                onClick={() => put((day) => merge(day, startSession(workout, sessions, date, day.id)))}
                 aria-label={`Add ${workout.name} to ${dayLabel(date, today)}`}
                 className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-bg"
               >
