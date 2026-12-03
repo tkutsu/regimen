@@ -109,8 +109,9 @@ export function DateNav({ date, onChange }: { date: string; onChange: (date: str
         e.stopPropagation();
       }}
     >
-      <h1 className="min-w-0 flex-1 truncate text-2xl font-semibold">
-        <button onClick={() => onChange(today)} aria-live="polite" aria-atomic="true">
+      {/* The button truncates, not the heading, which would clip its focus ring. */}
+      <h1 className="min-w-0 flex-1 text-2xl font-semibold">
+        <button onClick={() => onChange(today)} aria-live="polite" aria-atomic="true" className="max-w-full truncate">
           {label}
         </button>
       </h1>

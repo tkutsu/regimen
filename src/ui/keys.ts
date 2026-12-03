@@ -4,11 +4,13 @@ import { useEffect } from "react";
  * Keyboard use, the same on every screen: Tab and Shift+Tab switch screens, the arrows
  * move between the controls on the screen by where they are. Up and Down go to the
  * nearest row above or below, staying in the same column; Left and Right move along
- * the row, and leave a text field only from its start or end; in a note, so do Up and
- * Down. Down from the bottom reaches the screen tabs, where Left and Right switch screens
- * and Up goes back to the screen's last control. A
- * select passes the arrows on too, and opens with Space or Enter to change its value. An
- * open dialog keeps the arrows inside it and Tab to itself. Enter with nothing selected
+ * the row and on past its ends to the next or previous row, and leave a text field only
+ * from its start or end; in a note, so do Up and Down. Down past the last control comes
+ * to the screen's tab, where Left and Right switch screens, then to the first control
+ * again; Up goes round the other way. Left and Right past the ends go straight to the
+ * other end. A select passes the arrows on too, and opens with Space or
+ * Enter to change its value. An open dialog keeps the arrows looping inside it and Tab to
+ * itself. Enter with nothing selected
  * presses the screen's [data-enter] control.
  */
 
@@ -46,28 +48,36 @@ function unselected(el: EventTarget | null) {
   return el === document.body || (el instanceof HTMLButtonElement && !document.documentElement.hasAttribute("data-keys"));
 }
 
-/** The control the arrow points at, from `from`'s box. */
+type Box = { el: HTMLElement; r: DOMRect };
+const midX = (r: DOMRect) => r.left + r.width / 2;
+/** The box closest to column `x`. */
+const nearest = (boxes: Box[], x: number) => boxes.sort((p, q) => Math.abs(midX(p.r) - x) - Math.abs(midX(q.r) - x))[0]?.el;
+
+/** The nearest row of boxes below `a`, or above it. */
+function rowBeyond(boxes: Box[], a: DOMRect, down: boolean) {
+  const beyond = boxes.filter(({ r }) => (down ? r.top >= a.bottom - 4 : r.bottom <= a.top + 4));
+  if (!beyond.length) return [];
+  const edge = down ? Math.min(...beyond.map(({ r }) => r.top)) : Math.max(...beyond.map(({ r }) => r.bottom));
+  return beyond.filter(({ r }) => (down ? r.top <= edge + 12 : r.bottom >= edge - 12));
+}
+
+/** The control the arrow points at from `from`'s box, or the first or last without one. */
 function target(items: HTMLElement[], from: Element | undefined, key: string) {
   const boxes = items.map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width > 0 && r.height > 0);
-  if (!from) return (key === "ArrowUp" ? boxes.at(-1) : boxes[0])?.el;
+  const forward = key === "ArrowDown" || key === "ArrowRight";
+  if (!from) return (forward ? boxes[0] : boxes.at(-1))?.el;
   const a = from.getBoundingClientRect();
-  const midX = (r: DOMRect) => r.left + r.width / 2;
   const others = boxes.filter(({ el }) => el !== from);
 
   if (key === "ArrowLeft" || key === "ArrowRight") {
     // Same row: boxes that overlap this one vertically.
     const row = others.filter(({ r }) => r.top < a.bottom - 2 && r.bottom > a.top + 2);
-    const side = key === "ArrowLeft" ? row.filter(({ r }) => midX(r) < midX(a)) : row.filter(({ r }) => midX(r) > midX(a));
-    return side.sort((p, q) => Math.abs(midX(p.r) - midX(a)) - Math.abs(midX(q.r) - midX(a)))[0]?.el;
+    const side = row.filter(({ r }) => (forward ? midX(r) > midX(a) : midX(r) < midX(a)));
+    if (side.length) return nearest(side, midX(a));
+    // Past the row's end, on to the next row's start; before its start, back to the previous row's end.
+    return nearest(rowBeyond(others, a, forward), forward ? -Infinity : Infinity);
   }
-
-  const down = key === "ArrowDown";
-  const beyond = others.filter(({ r }) => (down ? r.top >= a.bottom - 4 : r.bottom <= a.top + 4));
-  if (!beyond.length) return undefined;
-  // The nearest row, then the box in it closest to this one's column.
-  const edge = down ? Math.min(...beyond.map(({ r }) => r.top)) : Math.max(...beyond.map(({ r }) => r.bottom));
-  const row = beyond.filter(({ r }) => (down ? r.top <= edge + 12 : r.bottom >= edge - 12));
-  return row.sort((p, q) => Math.abs(midX(p.r) - midX(a)) - Math.abs(midX(q.r) - midX(a)))[0]?.el;
+  return nearest(rowBeyond(others, a, forward), midX(a));
 }
 
 export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (tab: T) => void) {
@@ -124,9 +134,12 @@ export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (t
       // scrolled out of view below: the arrows reach them only past the screen's end.
       const items = [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest("[data-tabs]"));
       const onTab = Boolean(focused?.dataset.tab);
-      if (onTab && e.key === "ArrowDown") return;
       const from = !onTab && focused && root.contains(focused) ? focused : !onTab && last?.isConnected && root.contains(last) && !last.dataset.tab ? last : undefined;
-      const next = (from ? target(items, from, e.key) : target(items, undefined, e.key)) ?? (e.key === "ArrowDown" && !dialog ? document.querySelector<HTMLElement>(`[data-tab="${tab}"]`) : undefined);
+      // The controls loop: past either end, Up and Down pass the screen's tab, below them all,
+      // on the way round; Left and Right go straight to the other end. A dialog has no tab.
+      const vertical = e.key === "ArrowUp" || e.key === "ArrowDown";
+      const tabButton = dialog || !vertical ? undefined : document.querySelector<HTMLElement>(`[data-tab="${tab}"]`);
+      const next = !from ? target(items, undefined, e.key) : (target(items, from, e.key) ?? tabButton ?? target(items, undefined, e.key));
       if (!next) return;
       e.preventDefault();
       document.documentElement.setAttribute("data-keys", "");
