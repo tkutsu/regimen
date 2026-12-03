@@ -40,6 +40,14 @@
   color-scheme: dark;
 }
 
+/* Every element holds the focus ring's colour already, so a control that eases its colours
+   (transition-colors) doesn't fade its ring in from the text colour. */
+@layer base {
+  * {
+    outline-color: var(--color-accent);
+  }
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-fg);
@@ -164,8 +172,18 @@ html {
 }
 
 /* The focus ring shows while the keyboard moves around (src/ui/keys.ts), and goes away
-   on the next tap or click. Inset, so a row inside a rounded card isn't clipped. */
+   on the next tap or click. It stands off the control with rounded corners, which an
+   outline takes from the control's own radius. In a card or list that clips, a control with
+   room of its own (padding, or a box sized around its glyph) takes it inside, round enough
+   to clear a card's corners. */
 [data-keys] :focus {
   outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+[data-keys] :focus:not([class*="rounded"]) {
+  border-radius: 0.5rem;
+}
+[data-keys] :is(.overflow-hidden, .overflow-y-auto) :focus:not([class*="rounded"]):is([class*="px-"], [class*="py-"], [class*="pl-"], [class*="pr-"], [class*="size-"]) {
   outline-offset: -2px;
+  border-radius: 0.75rem;
 }

@@ -110,8 +110,8 @@ function FoodRow({ food, onPick, onToggleFav }: { food: Food; onPick: () => void
   const source = sourceOf(food);
   return (
     <div className="flex items-baseline border-b border-line">
-      {onToggleFav && <Star fav={food.fav} name={food.name} onToggle={onToggleFav} className="py-3 pr-2 pl-4" />}
-      <button onClick={onPick} className={`flex min-w-0 flex-1 items-baseline gap-2 py-3 pr-4 text-left ${onToggleFav ? "" : "pl-4"}`}>
+      {onToggleFav && <Star fav={food.fav} name={food.name} onToggle={onToggleFav} className="py-3 pr-1.5 pl-4" />}
+      <button onClick={onPick} className={`flex min-w-0 flex-1 items-baseline gap-2 py-3 pr-4 text-left ${onToggleFav ? "pl-1.5" : "pl-4"}`}>
         <span className="flex-1">
           {food.name}
         </span>
