@@ -144,8 +144,8 @@ function FoodRow({ food, onPick, onToggleFav }: { food: Food; onPick: () => void
   const unknown = unknownNutrients(food);
   return (
     <div className="flex items-baseline">
-      {onToggleFav && <Star fav={food.fav} name={food.name} onToggle={onToggleFav} className="py-2.5 pr-2 pl-4" />}
-      <button onClick={onPick} className={`flex min-w-0 flex-1 items-baseline gap-2 py-2.5 pr-4 text-left ${onToggleFav ? "" : "pl-4"}`}>
+      {onToggleFav && <Star fav={food.fav} name={food.name} onToggle={onToggleFav} className="py-2.5 pr-1.5 pl-4" />}
+      <button onClick={onPick} className={`flex min-w-0 flex-1 items-baseline gap-2 py-2.5 pr-4 text-left ${onToggleFav ? "pl-1.5" : "pl-4"}`}>
         <span className="min-w-0 flex-1">
           <span className="block truncate">{food.name}</span>
         </span>
