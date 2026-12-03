@@ -15,8 +15,11 @@ import { Appearance, SyncDevices } from "./System";
 
 type Props = { state: State; commit: Commit; config: Config; peers: Peers; onSaveConfig: (config: Config) => Promise<void>; onDone: () => void };
 
-/** Writes only what changed, so another device's edit to the rest stays. */
-type Set = (patch: SettingsPatch) => Promise<boolean>;
+/**
+ * Writes only what changed, so another device's edit to the rest stays. A function builds the
+ * patch from the newest settings, so a list edited twice in quick succession keeps both edits.
+ */
+type Set = (patch: SettingsPatch | ((settings: SettingsT) => SettingsPatch)) => Promise<boolean>;
 
 const PAGES = { targets: "Targets", limits: "Limits", staples: "Staples", containers: "Containers", look: "Appearance", sync: "Sync & devices" };
 type Page = keyof typeof PAGES;
@@ -26,7 +29,7 @@ export function Settings({ state, commit, config, peers, onSaveConfig, onDone }:
   const [page, setPage] = useState<Page>();
   useBack(onDone);
   const settings = state.settings;
-  const set: Set = (patch) => commit({ type: "settings", settings: patch });
+  const set: Set = (patch) => commit((state) => [{ type: "settings", settings: typeof patch === "function" ? patch(state.settings) : patch }]);
   const open = (next?: Page) =>
     transition(() => {
       setPage(next);
@@ -96,7 +99,7 @@ function Subpage({ title, done, onBack, children }: { title: string; done: React
 
 /** Calories per phase, and what the maintenance reading leaves out and assumes. */
 function Targets({ settings, set }: { settings: SettingsT; set: Set }) {
-  const setOffset = (phase: Phase, offset: number) => set({ phaseOffsets: { ...settings.phaseOffsets, [phase]: offset } });
+  const setOffset = (phase: Phase, offset: number) => set((settings) => ({ phaseOffsets: { ...settings.phaseOffsets, [phase]: offset } }));
   return (
     <>
       <Section title="Calories">
@@ -133,7 +136,7 @@ function Targets({ settings, set }: { settings: SettingsT; set: Set }) {
 /** A lower and an upper bound per nutrient; either can be blank. */
 function Limits({ settings, set }: { settings: SettingsT; set: Set }) {
   const { limits } = settings;
-  const setRange = (key: Limited, patch: Range) => set({ limits: { [key]: { ...limits[key], ...patch } } });
+  const setRange = (key: Limited, patch: Range) => set(({ limits }) => ({ limits: { [key]: { ...limits[key], ...patch } } }));
   return (
     <>
       <Section
@@ -175,7 +178,8 @@ function Staples({ state, commit }: { state: State; commit: Commit }) {
   const foods = useMemo(() => allFoods(state), [state]);
   const pickable = useMemo(() => pickableFoods(state), [state]);
   const { staples, containers } = state.settings;
-  const save = (next: Staple[], ...also: Change[]) => commit(...also, { type: "settings", settings: { staples: next } });
+  const save = (change: (staples: Staple[]) => Staple[], ...also: Change[]) =>
+    commit(...also, (state) => [{ type: "settings", settings: { staples: change(state.settings.staples) } }]);
 
   return (
     <Section title="Planned every day">
@@ -190,12 +194,12 @@ function Staples({ state, commit }: { state: State; commit: Commit }) {
             <span className="inline-flex items-baseline">
               <NumberInput
                 value={staple.amount}
-                onCommit={(amount) => amount > 0 && save(staples.map((s) => (s.id === staple.id ? { ...s, amount } : s)))}
+                onCommit={(amount) => amount > 0 && save((staples) => staples.map((s) => (s.id === staple.id ? { ...s, amount } : s)))}
                 className="w-16 text-right"
               />
               <span className="w-4 text-sm text-muted">{food?.basis === "item" ? "×" : "g"}</span>
             </span>
-            <Remove label={food?.name ?? "staple"} onClick={() => save(staples.filter((s) => s.id !== staple.id))} />
+            <Remove label={food?.name ?? "staple"} onClick={() => save((staples) => staples.filter((s) => s.id !== staple.id))} />
           </div>
         );
       })}
@@ -211,9 +215,9 @@ function Staples({ state, commit }: { state: State; commit: Commit }) {
           onAdd={async (food, amount, _, variant) => {
             const staple = { id: newId(), foodId: food.id, amount, variant: variant?.name, factor: variant?.factor, from: localDate() };
             // A reference-table food becomes one of yours, as on Today.
-            if (await save([...staples, staple], ...(foods.has(food.id) ? [] : [{ type: "food.upsert", food } as Change]))) setPicking(false);
+            if (await save((staples) => [...staples, staple], ...(foods.has(food.id) ? [] : [{ type: "food.upsert", food } as Change]))) setPicking(false);
           }}
-          onToggleFav={(food) => commit(...toggleFav(state, food.id))}
+          onToggleFav={(food) => commit((state) => toggleFav(state, food.id))}
           onClose={() => setPicking(false)}
         />
       )}
@@ -226,11 +230,11 @@ function Containers({ containers, set }: { containers: Container[]; set: Set }) 
   const [grams, setGrams] = useState("");
   const weight = Number(grams.replace(",", "."));
   const valid = name.trim() !== "" && weight > 0;
-  const edit = (id: string, patch: Partial<Container>) => set({ containers: containers.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
+  const edit = (id: string, patch: Partial<Container>) => set(({ containers }) => ({ containers: containers.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
   const { shown, dragging, handle } = useReorder(containers, (c) => c.id, (next) => set({ containers: next }));
 
   const add = async () => {
-    if (!valid || !(await set({ containers: [...containers, { id: newId(), name: name.trim(), grams: weight }] }))) return;
+    if (!valid || !(await set(({ containers }) => ({ containers: [...containers, { id: newId(), name: name.trim(), grams: weight }] })))) return;
     setName("");
     setGrams("");
   };
@@ -245,7 +249,7 @@ function Containers({ containers, set }: { containers: Container[]; set: Set }) 
             <NumberInput value={c.grams} onCommit={(grams) => grams > 0 && edit(c.id, { grams })} className="w-16 text-right" />
             <span className="w-4 text-sm text-muted">g</span>
           </span>
-          <Remove label={c.name} onClick={() => set({ containers: containers.filter((other) => other.id !== c.id) })} />
+          <Remove label={c.name} onClick={() => set(({ containers }) => ({ containers: containers.filter((other) => other.id !== c.id) }))} />
         </div>
       ))}
       <div className="flex items-center gap-2 px-4 py-2">

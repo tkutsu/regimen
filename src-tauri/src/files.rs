@@ -33,7 +33,9 @@ pub async fn read(app: &AppHandle, dir: &str, sub: &str, suffix: &str) -> Result
     names
         .into_iter()
         .filter(|name| name.ends_with(suffix))
-        .map(|name| Ok(File { text: fs::read_to_string(path.join(&name)).map_err(err)?, name }))
+        // Lossy, like Android: a write cut short mid-character leaves one bad line, which
+        // the frontend skips, rather than a whole log that can't be read.
+        .map(|name| Ok(File { text: String::from_utf8_lossy(&fs::read(path.join(&name)).map_err(err)?).into_owned(), name }))
         .collect()
 }
 

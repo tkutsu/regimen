@@ -29,7 +29,7 @@ export function saveRecipe(state: State, edited: Recipe, added: Food[], today: s
   if (!saved || !eatenBefore || counts(saved) === counts(recipe)) return [...changes, { type: "recipe.upsert", recipe }];
 
   const id = newId();
-  changes.push({ type: "recipe.upsert", recipe: freeze(saved, foods) }, { type: "recipe.upsert", recipe: { ...recipe, id } });
+  changes.push({ type: "recipe.upsert", recipe: { ...freeze(saved, foods), replacedBy: id } }, { type: "recipe.upsert", recipe: { ...recipe, id } });
   for (const entry of state.entries.values()) {
     if (entry.foodId === edited.id && entry.date >= today) changes.push({ type: "entry.upsert", entry: { ...entry, foodId: id } });
   }
@@ -38,6 +38,22 @@ export function saveRecipe(state: State, edited: Recipe, added: Food[], today: s
     changes.push({ type: "settings", settings: { staples: staples.map((staple) => (staple.foodId === edited.id ? { ...staple, foodId: id } : staple)) } });
   }
   return changes;
+}
+
+/**
+ * What a food eaten on an earlier day is planned as now: an edited recipe's newest version.
+ * Versions frozen before `replacedBy` existed don't know their edit, so they stay as they are.
+ */
+export function currentVersion(state: State, foodId: string): string {
+  const seen = new Set<string>();
+  let id = foodId;
+  while (!seen.has(id)) {
+    seen.add(id);
+    const next = state.recipes.get(id)?.replacedBy;
+    if (!next || !state.recipes.has(next)) break;
+    id = next;
+  }
+  return id;
 }
 
 /** Removes an unused recipe; a used one leaves a placeholder with its values frozen. */

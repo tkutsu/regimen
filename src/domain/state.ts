@@ -61,13 +61,16 @@ export function parseLogs(texts: string[], extra: Event[] = []): Event[] {
 /**
  * A line's event. A write cut short leaves a torn line that the next write appends to,
  * as in `{"type":"wei{"type":"food.upsert",…}`, so the event is read from the last
- * place where one starts.
+ * place where one starts. One whose id, time or type isn't text (a hand edit) is skipped,
+ * since sorting it would stop the whole history loading; a missing device sorts first.
  */
 function readLine(line: string): Event | undefined {
   for (let at = 0; at !== -1; at = line.indexOf("{", at + 1)) {
     try {
-      const event = JSON.parse(line.slice(at)) as Event;
-      if (event.id && event.t && event.type) return event;
+      const event = JSON.parse(line.slice(at));
+      if (![event?.id, event?.t, event?.type].every((field) => typeof field === "string" && field)) continue;
+      if (typeof event.dev !== "string") event.dev = "";
+      return event as Event;
     } catch {
       // incomplete, or torn: try from the next brace
     }
@@ -195,7 +198,8 @@ function apply(state: State, event: Event): void {
       if (sugarPct !== undefined) limits.sugar = { ...limits.sugar, max: sugarPct };
       state.settings = { ...state.settings, ...patch, limits };
       const date = localDate(new Date(event.t));
-      if (patch.tdee !== undefined) state.tdeeHistory.push({ date, tdee: patch.tdee });      if (patch.phaseOffsets !== undefined || patch.kcalPer1kSteps !== undefined) {
+      if (patch.tdee !== undefined) state.tdeeHistory.push({ date, tdee: patch.tdee });
+      if (patch.phaseOffsets !== undefined || patch.kcalPer1kSteps !== undefined) {
         const { phaseOffsets, kcalPer1kSteps } = state.settings;
         state.rateHistory.push({ date, phaseOffsets, kcalPer1kSteps });
       }

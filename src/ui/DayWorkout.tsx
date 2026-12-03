@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { addDrop, addSet, lastSets, planExercise, summarize, supersets } from "../domain/training";
 import type { Exercise, Session, SetLog } from "../domain/types";
 import { AmountFields, ExerciseDetails, ExercisePicker, LinkToggle } from "./exercises";
@@ -10,42 +10,22 @@ type Props = {
   /** Every session, newest first, for what each exercise was last time. */
   sessions: Session[];
   exercises: Map<string, Exercise>;
-  /** Every edit is written as it's made, like Today; resolves once it's saved and shown. */
-  onChange: (session: Session) => Promise<unknown>;
+  /**
+   * Every edit is written as it's made, like Today, built on the newest session so two quick
+   * ticks don't each save their own copy of the one on screen.
+   */
+  onChange: (change: (session: Session) => Session) => Promise<boolean>;
   /** Missing while the day has nothing saved. The caller offers Undo. */
   onDelete?: () => void;
 };
 
 /** A day's workout, grouped by exercise and superset: tick each set as it's done. */
-export function DayWorkout({ session, sessions, exercises, onChange, onDelete }: Props) {
+export function DayWorkout({ session, sessions, exercises, onChange: edit, onDelete }: Props) {
   const [picking, setPicking] = useState(false);
   const [note, setNote] = useState(session.note ?? "");
   const offerUndo = useOfferUndo();
 
-  // Each edit builds on the newest session, including one still being written, so two
-  // quick ticks don't each save their own copy of the session on screen.
-  const latest = useRef(session);
-  const writing = useRef(0);
-  useEffect(() => {
-    if (!writing.current) latest.current = session;
-  }, [session]);
-  const edit = async (change: (session: Session) => Session) => {
-    latest.current = change(latest.current);
-    writing.current++;
-    try {
-      await onChange(latest.current);
-    } finally {
-      writing.current--;
-    }
-  };
-
-  // An exercise taken out of the session leaves its superset too.
-  const editSets = (change: (sets: SetLog[]) => SetLog[]) =>
-    edit((session) => {
-      const sets = change(session.sets);
-      const linked = (session.linked ?? []).filter((id) => sets.some((set) => set.exerciseId === id));
-      return { ...session, sets, linked: only(linked) };
-    });
+  const editSets = (change: (sets: SetLog[]) => SetLog[]) => edit((session) => withSets(session, change(session.sets)));
   const editLinked = (change: (linked: string[]) => string[]) => edit((session) => ({ ...session, linked: only(change(session.linked ?? [])) }));
   const editSet = (i: number, changes: Partial<SetLog>) => editSets((sets) => sets.map((set, j) => (i === j ? { ...set, ...changes } : set)));
   const add = (exerciseId: string) =>
@@ -82,10 +62,13 @@ export function DayWorkout({ session, sessions, exercises, onChange, onDelete }:
                   linked={first ? undefined : linked}
                   onToggleLink={() => editLinked((ids) => (linked ? ids.filter((id) => id !== exerciseId) : [...ids, exerciseId]))}
                   onEditSet={editSet}
-                  onRemoveSet={(i) => {
-                    const before = latest.current;
-                    editSets((sets) => sets.filter((_, j) => j !== i));
-                    offerUndo(`Removed a ${exercises.get(exerciseId)?.name ?? "deleted exercise"} set`, { type: "session.upsert", session: before });
+                  onRemoveSet={async (i) => {
+                    let before = session;
+                    const removed = await edit((session) => {
+                      before = session;
+                      return withSets(session, session.sets.filter((_, j) => j !== i));
+                    });
+                    if (removed) offerUndo(`Removed a ${exercises.get(exerciseId)?.name ?? "deleted exercise"} set`, { type: "session.upsert", session: before });
                   }}
                   onAddSet={() => editSets((sets) => addSet(sets, exerciseId))}
                   onAddDrop={() => editSets((sets) => addDrop(sets, exerciseId))}
@@ -113,7 +96,7 @@ export function DayWorkout({ session, sessions, exercises, onChange, onDelete }:
       <textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        onBlur={() => note.trim() !== (latest.current.note ?? "") && edit((session) => ({ ...session, note: note.trim() || undefined }))}
+        onBlur={() => note.trim() !== (session.note ?? "") && edit((session) => ({ ...session, note: note.trim() || undefined }))}
         placeholder="Note"
         className={`${box} w-full border-line text-sm`}
       />
@@ -186,3 +169,9 @@ function ExerciseSets({ session, sessions, exercise, at, linked, onToggleLink, o
 
 /** An empty list is left out of the session. */
 const only = (ids: string[]) => (ids.length ? ids : undefined);
+
+/** The session with these sets; an exercise taken out of it leaves its superset too. */
+function withSets(session: Session, sets: SetLog[]): Session {
+  const linked = (session.linked ?? []).filter((id) => sets.some((set) => set.exerciseId === id));
+  return { ...session, sets, linked: only(linked) };
+}

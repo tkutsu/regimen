@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { intake, missingStaples } from "./day";
 import { pickableFoods } from "./nutrition";
-import { saveRecipe } from "./recipes";
+import { currentVersion, saveRecipe } from "./recipes";
 import { applyEvents, fold, stamp, type State } from "./state";
 import type { Change, Food, Recipe } from "./types";
 
@@ -20,6 +20,15 @@ const apply = (from: State, changes: Change[]) => applyEvents(from, changes.map(
 const more: Recipe = { ...porridge, ingredients: [{ foodId: oats.id, amount: 100 }] };
 
 describe("saving a recipe", () => {
+  it("points the frozen version to each later edit, so a past day planned again plans the newest", () => {
+    const once = apply(state, saveRecipe(state, more, [], today));
+    const edited = [...once.recipes.values()].find((recipe) => !recipe.archived)!;
+    const twice = apply(once, saveRecipe(once, { ...edited, ingredients: [{ foodId: oats.id, amount: 150 }] }, [], "2026-11-08"));
+    const newest = [...twice.recipes.values()].find((recipe) => !recipe.archived)!;
+    expect(currentVersion(twice, porridge.id)).toBe(newest.id);
+    expect(currentVersion(twice, oats.id)).toBe(oats.id);
+  });
+
   it("keeps days before today as they were, while today, staples and the list follow the edit", () => {
     const next = apply(state, saveRecipe(state, more, [], today));
     expect(intake(next, "2026-11-06").kcal).toBe(200);
