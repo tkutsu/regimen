@@ -87,9 +87,10 @@ export function Training({ state, commit, date, onDate: go }: Props) {
           cell={(d) => doneOn.get(d) || undefined}
           onPick={(d) => {
             go(d);
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            document.querySelector("main")?.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          label={(d) => `${dayLabel(d, today)}, ${doneOn.get(d) ?? 0} sets done`}
+          // The full date always holds the day's number, the text on the cell.
+          label={(d) => `${fullDate(d)}, ${doneOn.get(d) ?? 0} sets done`}
         />
       </section>
 
@@ -121,5 +122,9 @@ function ago(date: string, today: string) {
 function dayLabel(date: string, today: string) {
   if (date === today) return "today";
   if (date === shiftDate(today, -1)) return "yesterday";
+  return fullDate(date);
+}
+
+function fullDate(date: string) {
   return new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
 }

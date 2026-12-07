@@ -54,14 +54,19 @@ export default function App() {
     <Library state={state} commit={commit} />
   );
   return (
-    <div data-app className="mx-auto min-h-dvh max-w-md px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(var(--tabs)+2rem)]">
-      <main>
-        <OpenSettings.Provider value={settings ? undefined : openSettings}>
-          <OfferUndo.Provider value={offerUndo}>{screen}</OfferUndo.Provider>
-        </OpenSettings.Provider>
+    // The page scrolls inside <main>, which ends above the tabs and any floating actions.
+    // Nothing scrolls behind them, so tools that read the accessibility tree (screen readers,
+    // wayhint) never mistake a covered row for a reachable one.
+    <div data-app className="flex h-dvh flex-col">
+      <main className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-md px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-8">
+          <OpenSettings.Provider value={settings ? undefined : openSettings}>
+            <OfferUndo.Provider value={offerUndo}>{screen}</OfferUndo.Provider>
+          </OpenSettings.Provider>
+        </div>
       </main>
       {/* At the bottom, in reach of a thumb. Each tab takes an equal share of the row. */}
-      <nav aria-label="Screens" data-tabs className="fixed inset-x-0 bottom-0 z-[2] border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Screens" data-tabs className="z-[2] shrink-0 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex h-14 max-w-md px-2">
           {TABS.map((name) => {
             const current = !settings && tab === name;

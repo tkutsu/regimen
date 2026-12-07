@@ -40,7 +40,7 @@ export function Calendar({ today, picked, cell, onPick, label }: Props) {
       </div>
       <div className="grid grid-cols-7 gap-1 text-center">
         {WEEKDAYS.map((day, i) => (
-          <span key={i} aria-hidden className="text-xs text-muted">
+          <span key={i} className="text-xs text-muted">
             {day}
           </span>
         ))}

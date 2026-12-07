@@ -130,8 +130,8 @@ export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (t
         document.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.focus();
         return;
       }
-      // The tabs are pinned over the page's bottom edge, so they'd sit nearer than rows
-      // scrolled out of view below: the arrows reach them only past the screen's end.
+      // The tabs sit at the page's bottom edge, so they'd be nearer than rows scrolled out
+      // of view below: the arrows reach them only past the screen's end.
       const items = [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest("[data-tabs]"));
       const onTab = Boolean(focused?.dataset.tab);
       const from = !onTab && focused && root.contains(focused) ? focused : !onTab && last?.isConnected && root.contains(last) && !last.dataset.tab ? last : undefined;

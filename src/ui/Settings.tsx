@@ -33,7 +33,7 @@ export function Settings({ state, commit, config, peers, onSaveConfig, onDone }:
   const open = (next?: Page) =>
     transition(() => {
       setPage(next);
-      window.scrollTo(0, 0);
+      document.querySelector("main")?.scrollTo(0, 0);
     });
   const done = (
     <button onClick={onDone} className="-mr-2 min-h-11 px-2 font-medium text-accent">

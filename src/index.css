@@ -21,13 +21,19 @@
 
 :root {
   color-scheme: light dark;
-  /* The screen tabs pinned to the bottom; floating actions and the fade sit above them. */
+  /* The screen tabs at the bottom; floating actions and the fade sit above them. */
   --tabs: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  /* The band a screen's floating actions take; the page ends above it. */
+  --actions: 0px;
+}
+:root:has(.page-actions) {
+  --actions: 4.75rem;
 }
 /* While the on-screen keyboard is up (src/ui/keyboard.ts), the tabs and floating actions
    give their room to what's being typed. */
 :root[data-keyboard] {
   --tabs: 0px;
+  --actions: 0px;
 }
 :root[data-keyboard] [data-tabs],
 :root[data-keyboard] .page-actions {
@@ -77,19 +83,20 @@ body::before {
   background: var(--color-bg);
 }
 
-/* Content fades out above the tabs, beneath floating actions and dialogs. */
+[data-app] > main {
+  margin-bottom: var(--actions);
+  scroll-padding-top: calc(1rem + env(safe-area-inset-top));
+  scroll-padding-bottom: 3rem;
+}
+/* Content fades out at the page's end, beneath floating actions and dialogs. */
 [data-app]::after {
   content: "";
   pointer-events: none;
   position: fixed;
-  inset: auto 0 var(--tabs);
+  inset: auto 0 calc(var(--tabs) + var(--actions));
   z-index: 1;
   height: 2rem;
   background: linear-gradient(transparent, var(--color-bg));
-}
-html {
-  scroll-padding-top: calc(1rem + env(safe-area-inset-top));
-  scroll-padding-bottom: calc(var(--tabs) + 5rem);
 }
 
 /*

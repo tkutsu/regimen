@@ -147,7 +147,7 @@ function ExerciseSets({ session, sessions, exercise, at, linked, onToggleLink, o
           const name = set.drop ? `${label} drop set` : `${label} set ${number}`;
           return (
             <li key={i} className={`flex items-center gap-2 py-1.5 pr-4 pl-4 ${set.done ? "" : "text-muted"}`}>
-              <span aria-hidden className={`w-7 shrink-0 text-xs ${set.drop ? "font-medium text-accent" : "text-muted"}`}>
+              <span className={`w-7 shrink-0 text-xs ${set.drop ? "font-medium text-accent" : "text-muted"}`}>
                 {set.drop ? "drop" : number}
               </span>
               <Tick done={set.done} onClick={() => onEditSet(i, { done: !set.done })} label={`${set.done ? "Unmark" : "Mark"} ${name} done`} className="size-6" />

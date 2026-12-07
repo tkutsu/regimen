@@ -133,68 +133,74 @@ export function TrendChart({ points, bands, averageLabel, valueLabel, format, vo
       </p>
       {read.note && <p className="mb-1 text-xs text-muted">{read.note}</p>}
       {width > 0 && (
-        <svg width={width} height={H} onPointerMove={onPointerMove} onPointerDown={onPointerDown} onPointerUp={onPointerUp}
-          onPointerCancel={() => { press.current = undefined; }} onPointerLeave={() => setHover(undefined)}
-          tabIndex={0} role="slider" aria-label={`${valueLabel} history; use arrow keys to read values${onEdges ? ", with Shift to select a stretch" : ""}`}
-          aria-valuemin={0} aria-valuemax={points.length - 1} aria-valuenow={Math.min(hover ?? points.length - 1, points.length - 1)}
-          aria-valuetext={`${short(read.date)}: ${format(read.kg)}${read.avg === undefined ? "" : `, ${averageLabel} ${format(read.avg)}`}`}
-          onKeyDown={(e) => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-            e.preventDefault();
-            const at = hover ?? points.length - 1;
-            const next = e.key === "Home" ? 0 : e.key === "End" ? points.length - 1 : Math.max(0, Math.min(points.length - 1, at + (e.key === "ArrowLeft" ? -1 : 1)));
-            setHover(next);
-            keyAnchor.current = e.shiftKey ? (keyAnchor.current ?? at) : undefined;
-            if (keyAnchor.current !== undefined) onEdges?.([points[keyAnchor.current].date, points[next].date]);
-          }}
-          className={`touch-pan-y outline-none select-none ${nearEdge ? "cursor-ew-resize" : ""}`}>
-          {region && (
-            <rect x={x(region.from)} width={x(region.to) - x(region.from)} y={PAD.top} height={H - PAD.top - PAD.bottom} className="fill-accent" opacity={0.14} />
-          )}
-          {bands
-            .filter((band) => PHASE_FILL[band.phase])
-            .map((band) => {
-              const x1 = clampX(x(band.from) - halfDay);
-              return (
-                <rect
-                  key={band.from}
-                  x={x1}
-                  width={clampX(x(band.to) + halfDay) - x1}
-                  y={H - PAD.bottom + STRIP.gap}
-                  height={STRIP.height}
-                  className={PHASE_FILL[band.phase]}
-                />
-              );
-            })}
-          {yTicks.map((v) => (
-            <g key={v}>
-              <line x1={left} x2={width - PAD.right} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth={1} />
-              <text x={left - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-muted text-[11px]">
+        <div className="relative">
+          <svg width={width} height={H} onPointerMove={onPointerMove} onPointerDown={onPointerDown} onPointerUp={onPointerUp}
+            onPointerCancel={() => { press.current = undefined; }} onPointerLeave={() => setHover(undefined)}
+            tabIndex={0} role="slider" aria-label={`${valueLabel} history; use arrow keys to read values${onEdges ? ", with Shift to select a stretch" : ""}`}
+            aria-valuemin={0} aria-valuemax={points.length - 1} aria-valuenow={Math.min(hover ?? points.length - 1, points.length - 1)}
+            aria-valuetext={`${short(read.date)}: ${format(read.kg)}${read.avg === undefined ? "" : `, ${averageLabel} ${format(read.avg)}`}`}
+            onKeyDown={(e) => {
+              if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+              e.preventDefault();
+              const at = hover ?? points.length - 1;
+              const next = e.key === "Home" ? 0 : e.key === "End" ? points.length - 1 : Math.max(0, Math.min(points.length - 1, at + (e.key === "ArrowLeft" ? -1 : 1)));
+              setHover(next);
+              keyAnchor.current = e.shiftKey ? (keyAnchor.current ?? at) : undefined;
+              if (keyAnchor.current !== undefined) onEdges?.([points[keyAnchor.current].date, points[next].date]);
+            }}
+            className={`touch-pan-y outline-none select-none ${nearEdge ? "cursor-ew-resize" : ""}`}>
+            {region && (
+              <rect x={x(region.from)} width={x(region.to) - x(region.from)} y={PAD.top} height={H - PAD.top - PAD.bottom} className="fill-accent" opacity={0.14} />
+            )}
+            {bands
+              .filter((band) => PHASE_FILL[band.phase])
+              .map((band) => {
+                const x1 = clampX(x(band.from) - halfDay);
+                return (
+                  <rect
+                    key={band.from}
+                    x={x1}
+                    width={clampX(x(band.to) + halfDay) - x1}
+                    y={H - PAD.bottom + STRIP.gap}
+                    height={STRIP.height}
+                    className={PHASE_FILL[band.phase]}
+                  />
+                );
+              })}
+            {yTicks.map((v) => (
+              <line key={v} x1={left} x2={width - PAD.right} y1={y(v)} y2={y(v)} className="stroke-line" strokeWidth={1} />
+            ))}
+            {hover !== undefined && <line x1={x(read.date)} x2={x(read.date)} y1={PAD.top} y2={H - PAD.bottom} className="stroke-muted" strokeWidth={1} />}
+            {points.map((p) => (
+              <circle key={p.date} cx={x(p.date)} cy={y(p.kg)} r={2} className="fill-muted" opacity={0.45} />
+            ))}
+            {line && <path d={line} fill="none" className="stroke-accent" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />}
+            {region && (
+              <line x1={x(region.from)} x2={x(region.to)} y1={y(region.fromKg)} y2={y(region.toKg)} className="stroke-fg" strokeWidth={2} strokeDasharray="5 3" strokeLinecap="round" />
+            )}
+            {edges.map((date, i) => (
+              <g key={i} className="fill-accent stroke-accent">
+                <line x1={x(date)} x2={x(date)} y1={PAD.top} y2={H - PAD.bottom} strokeWidth={1.5} />
+                <rect x={x(date) - 3} y={(PAD.top + H - PAD.bottom) / 2 - 10} width={6} height={20} rx={3} stroke="none" />
+              </g>
+            ))}
+            {read.avg !== undefined && <circle cx={x(read.date)} cy={y(read.avg)} r={4} className="fill-accent stroke-surface" strokeWidth={2} />}
+          </svg>
+          {/* The axis labels are a layer of their own over the chart: a slider's contents are
+              left out of the accessibility tree, and these are text people read. */}
+          <svg width={width} height={H} className="pointer-events-none absolute top-0 left-0 select-none">
+            {yTicks.map((v) => (
+              <text key={v} x={left - 6} y={y(v)} dy="0.32em" textAnchor="end" className="fill-muted text-[11px]">
                 {volume && v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : v % 1 ? v.toFixed(1) : v}
               </text>
-            </g>
-          ))}
-          {xTicks.map((date, i) => (
-            <text key={i} x={x(date)} y={H - 6} textAnchor={i === 0 ? "start" : i === xTicks.length - 1 ? "end" : "middle"} className="fill-muted text-[11px]">
-              {short(date)}
-            </text>
-          ))}
-          {hover !== undefined && <line x1={x(read.date)} x2={x(read.date)} y1={PAD.top} y2={H - PAD.bottom} className="stroke-muted" strokeWidth={1} />}
-          {points.map((p) => (
-            <circle key={p.date} cx={x(p.date)} cy={y(p.kg)} r={2} className="fill-muted" opacity={0.45} />
-          ))}
-          {line && <path d={line} fill="none" className="stroke-accent" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />}
-          {region && (
-            <line x1={x(region.from)} x2={x(region.to)} y1={y(region.fromKg)} y2={y(region.toKg)} className="stroke-fg" strokeWidth={2} strokeDasharray="5 3" strokeLinecap="round" />
-          )}
-          {edges.map((date, i) => (
-            <g key={i} className="fill-accent stroke-accent">
-              <line x1={x(date)} x2={x(date)} y1={PAD.top} y2={H - PAD.bottom} strokeWidth={1.5} />
-              <rect x={x(date) - 3} y={(PAD.top + H - PAD.bottom) / 2 - 10} width={6} height={20} rx={3} stroke="none" />
-            </g>
-          ))}
-          {read.avg !== undefined && <circle cx={x(read.date)} cy={y(read.avg)} r={4} className="fill-accent stroke-surface" strokeWidth={2} />}
-        </svg>
+            ))}
+            {xTicks.map((date, i) => (
+              <text key={i} x={x(date)} y={H - 6} textAnchor={i === 0 ? "start" : i === xTicks.length - 1 ? "end" : "middle"} className="fill-muted text-[11px]">
+                {short(date)}
+              </text>
+            ))}
+          </svg>
+        </div>
       )}
       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         <span className="flex items-center gap-1.5">
