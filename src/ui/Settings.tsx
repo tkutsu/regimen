@@ -180,13 +180,15 @@ function Staples({ state, commit }: { state: State; commit: Commit }) {
   const { staples, containers } = state.settings;
   const save = (change: (staples: Staple[]) => Staple[], ...also: Change[]) =>
     commit(...also, (state) => [{ type: "settings", settings: { staples: change(state.settings.staples) } }]);
+  const { shown, dragging, handle } = useReorder(staples, (s) => s.id, (next) => save(() => next));
 
   return (
     <Section title="Planned every day">
-      {staples.map((staple) => {
+      {shown.map((staple) => {
         const food = foods.get(staple.foodId);
         return (
-          <div key={staple.id} className="flex items-center gap-2 px-4 py-2.5">
+          <div key={staple.id} data-row={staple.id} className={`flex items-center gap-2 py-2 pr-4 pl-2 ${dragging === staple.id ? "relative z-10 bg-surface shadow-lg" : ""}`}>
+            <button {...handle(staple, usedName(food))} />
             <span className="min-w-0 flex-1 truncate">
               {usedName(food)}
               {staple.variant && <span className="text-muted"> · {staple.variant}</span>}
