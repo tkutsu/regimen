@@ -125,7 +125,7 @@ export function NumberField({ label, unit, value, onCommit, placeholder, hint }:
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   return (
-    <div onClick={() => input.current?.focus()} className="relative cursor-text rounded-xl border border-line bg-surface px-3 py-2">
+    <div onClick={() => input.current?.focus()} className="field relative cursor-text rounded-xl border border-line bg-surface px-3 py-2">
       <label htmlFor={`${id}-input`} className="block text-xs text-muted">{label}</label>
       {/* Only the corner icon opens help, so taps meant for the number reach it. */}
       {hint && (
@@ -275,7 +275,7 @@ export function Section({ title, aside, children }: { title: string; aside?: Rea
 }
 
 /** A bordered input or text area in a form. */
-export const box = "rounded-xl border bg-surface px-3 py-2 outline-none focus:border-accent";
+export const box = "field rounded-xl border bg-surface px-3 py-2 outline-none focus:border-accent";
 
 /** A form section's title, with an optional hint across from it. */
 export function Heading({ hint, children }: { hint?: string; children: React.ReactNode }) {

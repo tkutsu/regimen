@@ -227,7 +227,7 @@ export function SyncForm({ saved, initial, action, onSave }: Props) {
 function Field({ label, value, onChange, children }: { label: string; value: string; onChange: (value: string) => void; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="rounded-xl border border-line bg-surface px-3 py-2 focus-within:border-accent">
+      <span className="field rounded-xl border border-line bg-surface px-3 py-2 focus-within:border-accent">
         <span className="block text-xs text-muted">{label}</span>
         <input
           value={value}

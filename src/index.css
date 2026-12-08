@@ -195,3 +195,11 @@ body::before {
   outline-offset: -2px;
   border-radius: 0.75rem;
 }
+/* A box around a bare input (with its label or unit) takes the input's ring around all of it. */
+[data-keys] .field:has(input:focus) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+[data-keys] .field input:focus {
+  outline: none;
+}

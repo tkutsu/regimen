@@ -189,7 +189,7 @@ function Amount({ food, containers, addLabel, onBack, onAdd }: AmountProps) {
       )}
 
       <label className="flex items-center gap-2">
-        <span className="inline-flex items-baseline rounded-xl border border-line bg-surface focus-within:border-accent">
+        <span className="field inline-flex items-baseline rounded-xl border border-line bg-surface focus-within:border-accent">
           <input
             autoFocus
             inputMode="text"
