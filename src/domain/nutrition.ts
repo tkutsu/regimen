@@ -111,10 +111,23 @@ export function toggleFav(state: State, id: string): Change[] {
   return food ? [{ type: "food.upsert", food: { ...food, fav: !food.fav } }] : [];
 }
 
-/** Foods plus recipes, which can be eaten like any other food. */
-export function allFoods(state: State): Map<string, Food> {
+/**
+ * Foods plus recipes, which can be eaten like any other food or go into other recipes.
+ * Each recipe counts its ingredient recipes first; one that loops back to itself counts as gone.
+ */
+export function allFoods(state: Pick<State, "foods" | "recipes">): Map<string, Food> {
   const foods = new Map(state.foods);
-  for (const recipe of state.recipes.values()) foods.set(recipe.id, recipeAsFood(recipe, state.foods));
+  const visiting = new Set<string>();
+  const resolve = (recipe: Recipe) => {
+    if (foods.has(recipe.id) || visiting.has(recipe.id)) return;
+    visiting.add(recipe.id);
+    for (const { foodId } of recipe.ingredients) {
+      const inner = state.recipes.get(foodId);
+      if (inner) resolve(inner);
+    }
+    foods.set(recipe.id, recipeAsFood(recipe, foods));
+  };
+  for (const recipe of state.recipes.values()) resolve(recipe);
   return foods;
 }
 

@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { localDate } from "../domain/day";
 import { deleteFood } from "../domain/foodDeletion";
 import { saveFood } from "../domain/foodSave";
-import { recipeAsFood, toggleFav, unknownNutrients } from "../domain/nutrition";
-import { deleteRecipe, saveRecipe } from "../domain/recipes";
+import { allFoods, pickableFoods, toggleFav, unknownNutrients } from "../domain/nutrition";
+import { deleteRecipe, madeWith, saveRecipe } from "../domain/recipes";
 import { recentFoodIds, searchFoods } from "../domain/search";
 import { newId, type State } from "../domain/state";
 import type { Food, Recipe } from "../domain/types";
@@ -31,12 +31,19 @@ export function Foods({ state, commit }: Props) {
     return query.trim() ? [["", searchFoods(shown, query, 200, recent)]] : byGroup(shown);
   }, [foods, incomplete, onlyUnknown, query, recent]);
 
+  const all = useMemo(() => allFoods(state), [state]);
   const recipes = useMemo(() => {
     const current = [...state.recipes.values()].filter((recipe) => !recipe.archived);
     if (!query.trim()) return current.sort((a, b) => a.name.localeCompare(b.name));
-    const found = searchFoods(current.map((recipe) => recipeAsFood(recipe, state.foods)), query, 200, recent);
+    const found = searchFoods(current.map((recipe) => all.get(recipe.id)!), query, 200, recent);
     return found.map((food) => state.recipes.get(food.id)!);
-  }, [state.recipes, state.foods, query, recent]);
+  }, [state.recipes, all, query, recent]);
+  // Ingredients for the recipe being edited: anything pickable but recipes that would loop back to it.
+  const ingredients = useMemo(() => {
+    const choices = pickableFoods(state);
+    if (cooking) for (const id of madeWith(state.recipes, cooking.id)) choices.delete(id);
+    return choices;
+  }, [state, cooking]);
 
   const star = (id: string) => commit((state) => toggleFav(state, id));
   const close = () => setEditing(undefined);
@@ -72,7 +79,7 @@ export function Foods({ state, commit }: Props) {
           <ul className="flow divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
             {recipes.map((recipe) => (
               <li key={recipe.id}>
-                <FoodRow food={recipeAsFood(recipe, state.foods)} onPick={() => setCooking(recipe)} onToggleFav={() => star(recipe.id)} />
+                <FoodRow food={all.get(recipe.id)!} onPick={() => setCooking(recipe)} onToggleFav={() => star(recipe.id)} />
               </li>
             ))}
           </ul>
@@ -122,7 +129,8 @@ export function Foods({ state, commit }: Props) {
           key={cooking.id}
           recipe={cooking}
           saved={state.recipes.has(cooking.id)}
-          foods={state.foods}
+          foods={all}
+          choices={ingredients}
           recentIds={recent}
           containers={state.settings.containers}
           uses={uses.get(cooking.id) ?? 0}

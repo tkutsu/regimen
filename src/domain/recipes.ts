@@ -1,4 +1,4 @@
-import { countsOf, recipeAsFood, recipeValues } from "./nutrition";
+import { allFoods, countsOf, recipeAsFood, recipeValues } from "./nutrition";
 import { newId, type State } from "./state";
 import type { Change, Food, Recipe } from "./types";
 
@@ -11,13 +11,14 @@ const freeze = (recipe: Recipe, foods: Map<string, Food>): Recipe => ({
 });
 
 /**
- * Saves an edited recipe without changing days before today. Once what it counts by changes and it was
- * eaten before today, the saved version stays frozen under its id for those days, and the edit
- * takes a new id that today's and later entries and the staples follow.
+ * Saves an edited recipe without changing days before today or recipes made with it. Once what it
+ * counts by changes and it was eaten before today or goes into another recipe, the saved version
+ * stays frozen under its id for those, and the edit takes a new id that today's and later entries
+ * and the staples follow.
  * `added` are reference foods picked as ingredients.
  */
 export function saveRecipe(state: State, edited: Recipe, added: Food[], today: string): Change[] {
-  const foods = new Map([...state.foods, ...added.map((food): [string, Food] => [food.id, food])]);
+  const foods = new Map([...allFoods(state), ...added.map((food): [string, Food] => [food.id, food])]);
   const saved = state.recipes.get(edited.id);
   // The editor doesn't show the star, so an unstarred recipe stays unstarred.
   const fav = saved?.fav;
@@ -26,7 +27,7 @@ export function saveRecipe(state: State, edited: Recipe, added: Food[], today: s
 
   const eatenBefore = [...state.entries.values()].some((entry) => entry.foodId === edited.id && entry.date < today);
   const counts = (version: Recipe) => JSON.stringify(countsOf(recipeAsFood(version, foods)));
-  if (!saved || !eatenBefore || counts(saved) === counts(recipe)) return [...changes, { type: "recipe.upsert", recipe }];
+  if (!saved || !(eatenBefore || inRecipe(state, edited.id)) || counts(saved) === counts(recipe)) return [...changes, { type: "recipe.upsert", recipe }];
 
   const id = newId();
   changes.push({ type: "recipe.upsert", recipe: { ...freeze(saved, foods), replacedBy: id } }, { type: "recipe.upsert", recipe: { ...recipe, id } });
@@ -60,7 +61,24 @@ export function currentVersion(state: State, foodId: string): string {
 export function deleteRecipe(state: State, recipeId: string): Change[] {
   const recipe = state.recipes.get(recipeId);
   if (!recipe) return [];
-  const used = [...state.entries.values(), ...state.settings.staples].some(({ foodId }) => foodId === recipeId);
+  const used = inRecipe(state, recipeId) || [...state.entries.values(), ...state.settings.staples].some(({ foodId }) => foodId === recipeId);
   if (!used) return [{ type: "recipe.delete", recipeId }];
-  return [{ type: "recipe.upsert", recipe: { ...freeze(recipe, state.foods), deleted: true } }];
+  return [{ type: "recipe.upsert", recipe: { ...freeze(recipe, allFoods(state)), deleted: true } }];
+}
+
+const inRecipe = (state: State, recipeId: string) =>
+  [...state.recipes.values()].some((recipe) => recipe.ingredients.some(({ foodId }) => foodId === recipeId));
+
+/** Recipes that can't go into this one, as they'd loop back to it: itself and those made with it. */
+export function madeWith(recipes: Map<string, Recipe>, recipeId: string): Set<string> {
+  const found = new Set([recipeId]);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const recipe of recipes.values()) {
+      if (found.has(recipe.id) || !recipe.ingredients.some(({ foodId }) => found.has(foodId))) continue;
+      found.add(recipe.id);
+      grew = true;
+    }
+  }
+  return found;
 }

@@ -75,7 +75,7 @@ describe("deleting a recipe", () => {
   });
 
   it("offers deletion when the recipe is used", () => {
-    const html = renderToStaticMarkup(<RecipeEditor recipe={recipe} saved foods={state.foods} recentIds={[]} containers={[]} uses={2}
+    const html = renderToStaticMarkup(<RecipeEditor recipe={recipe} saved foods={state.foods} choices={state.foods} recentIds={[]} containers={[]} uses={2}
       onSave={async () => {}} onDelete={async () => {}} onToggleFav={() => {}} onClose={() => {}} />);
     expect(html).toContain(">Delete recipe</button>");
   });

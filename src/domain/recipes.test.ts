@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { intake, missingStaples } from "./day";
-import { pickableFoods } from "./nutrition";
-import { currentVersion, saveRecipe } from "./recipes";
+import { allFoods, pickableFoods } from "./nutrition";
+import { currentVersion, deleteRecipe, madeWith, saveRecipe } from "./recipes";
 import { applyEvents, fold, stamp, type State } from "./state";
 import type { Change, Food, Recipe } from "./types";
 
@@ -64,5 +64,31 @@ describe("saving a recipe", () => {
     expect(saveRecipe(state, renamed, [], today)).toEqual([{ type: "recipe.upsert", recipe: renamed }]);
     const tagged = { ...porridge, keywords: ["βρώμη"] };
     expect(saveRecipe(state, tagged, [], today)).toEqual([{ type: "recipe.upsert", recipe: tagged }]);
+  });
+});
+
+describe("a recipe inside another", () => {
+  // Two portions of porridge (200 kcal each) and nothing else, per item.
+  const breakfast: Recipe = { id: "breakfast", name: "Breakfast", basis: "item", items: 1, ingredients: [{ foodId: porridge.id, amount: 2 }], totalG: 0, containerG: 0 };
+  const fresh = apply(state, [{ type: "entry.delete", entryId: "past" }, { type: "recipe.upsert", recipe: breakfast }]);
+
+  it("counts by the inner recipe's values", () => {
+    expect(allFoods(fresh).get(breakfast.id)?.kcal).toBe(400);
+  });
+
+  it("keeps the version it was made with when the inner recipe's values change", () => {
+    const next = apply(fresh, saveRecipe(fresh, more, [], today));
+    expect(next.recipes.get(porridge.id)).toMatchObject({ archived: true, values: { kcal: 200 } });
+    expect(allFoods(next).get(breakfast.id)?.kcal).toBe(400);
+  });
+
+  it("leaves a frozen placeholder when the inner recipe is deleted", () => {
+    const next = apply(fresh, deleteRecipe(fresh, porridge.id));
+    expect(allFoods(next).get(breakfast.id)?.kcal).toBe(400);
+  });
+
+  it("can't take a recipe that already contains it", () => {
+    expect(madeWith(fresh.recipes, porridge.id)).toEqual(new Set([porridge.id, breakfast.id]));
+    expect(madeWith(fresh.recipes, breakfast.id)).toEqual(new Set([breakfast.id]));
   });
 });

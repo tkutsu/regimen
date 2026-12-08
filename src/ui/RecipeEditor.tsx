@@ -12,11 +12,14 @@ type Props = {
   recipe: Recipe;
   /** The recipe is already saved, not a draft. */
   saved: boolean;
+  /** Your foods and recipes, frozen versions included, to count the ingredients by. */
   foods: Map<string, Food>;
+  /** What can be added as an ingredient: your foods and the recipes that don't contain this one. */
+  choices: Map<string, Food>;
   /** Most recently used first. */
   recentIds: string[];
   containers: Container[];
-  /** Entries and staples that use this recipe. */
+  /** Entries, staples and recipes that use this recipe. */
   uses: number;
   /** `added` are reference foods picked as ingredients, to become yours with the recipe. */
   onSave: (recipe: Recipe, added: Food[]) => Promise<void>;
@@ -241,7 +244,7 @@ export function RecipeEditor(props: Props) {
 
           {saved && (
             <section className="flex flex-col gap-2">
-              {uses > 0 && <p className="text-center text-sm text-muted">Days and staples that use it keep its values, marked as deleted.</p>}
+              {uses > 0 && <p className="text-center text-sm text-muted">Days, staples and recipes that use it keep its values, marked as deleted.</p>}
               <button onClick={() => (confirming ? onDelete() : setConfirming(true))} className="rounded-xl border border-line py-3 text-bad">
                 {confirming ? "Tap again to delete" : "Delete recipe"}
               </button>
@@ -251,7 +254,7 @@ export function RecipeEditor(props: Props) {
       </div>
       {picking && (
         <FoodPicker
-          foods={props.foods}
+          foods={props.choices}
           recentIds={recentIds}
           containers={containers}
           addLabel="Add ingredient"

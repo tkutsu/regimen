@@ -9,7 +9,7 @@ vi.mock("./Dialog", () => ({ Dialog: ({ children }: { children: ReactNode }) => 
 const egg: Food = { id: "egg", name: "Egg", basis: "item", group: "", fav: false, note: "", kcal: 70 };
 const recipe: Recipe = { id: "r", name: "Egg bites", ingredients: [{ foodId: "egg", amount: 4 }], totalG: 200, containerG: 0 };
 const render = (recipe: Recipe, saved = true) => renderToStaticMarkup(
-  <RecipeEditor recipe={recipe} saved={saved} foods={new Map([[egg.id, egg]])} recentIds={[]} containers={[]} uses={0}
+  <RecipeEditor recipe={recipe} saved={saved} foods={new Map([[egg.id, egg]])} choices={new Map([[egg.id, egg]])} recentIds={[]} containers={[]} uses={0}
     onSave={async () => {}} onDelete={async () => {}} onToggleFav={() => {}} onClose={() => {}} />,
 );
 

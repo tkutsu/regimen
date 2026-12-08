@@ -173,19 +173,22 @@ const INTRINSIC = /fruit|veg|dairy|milk/i;
  */
 const FREED = /juice|smoothie|pur[eé]e|paste|nectar\b|concentrate|syrup|sweetened|flavou?r|chocolat|cocoa|jam|candied|ice cream|compote|χυμ|πουρ|πελτ|πολτ|σοκολ|ζαχαρ|σιρόπ|κομπόστ/i;
 
-/** The share of a food's sugar that counts toward the sugar limit; a recipe counts as its ingredients do. */
-export function freeSugarShare(state: State, food: Food): number {
+/**
+ * The share of a food's sugar that counts toward the sugar limit; a recipe counts as its ingredients do.
+ * `foods` resolves ingredients that are recipes themselves, built only once one turns up.
+ */
+export function freeSugarShare(state: State, food: Food, foods?: Map<string, Food>): number {
   if (!state.settings.freeSugarsOnly) return 1;
   const recipe = state.recipes.get(food.id);
   if (!recipe) return INTRINSIC.test(food.group) && !FREED.test(food.name) ? 0 : 1;
   let all = 0;
   let free = 0;
   for (const { foodId, amount, factor } of recipe.ingredients) {
-    const ingredient = state.foods.get(foodId);
+    const ingredient = state.foods.get(foodId) ?? (state.recipes.has(foodId) ? (foods ??= allFoods(state)).get(foodId) : undefined);
     if (!ingredient) continue;
     const sugar = scale(ingredient, amount, factor).sugar;
     all += sugar;
-    free += sugar * freeSugarShare(state, ingredient);
+    free += sugar * freeSugarShare(state, ingredient, foods);
   }
   return all > 0 ? free / all : 1;
 }
