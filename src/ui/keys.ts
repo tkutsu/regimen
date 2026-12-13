@@ -11,7 +11,7 @@ import { useEffect } from "react";
  * other end. A select passes the arrows on too, and opens with Space or
  * Enter to change its value. An open dialog keeps the arrows looping inside it and Tab to
  * itself. Enter with nothing selected
- * presses the screen's [data-enter] control.
+ * presses the screen's [data-enter] control. Page Up and Down scroll the screen or dialog.
  */
 
 const FOCUSABLE = "button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])";
@@ -46,6 +46,15 @@ function control(el: EventTarget | null): el is HTMLElement | SVGElement {
 /** Enter landed on nothing the arrows selected: no focus, or a button the mouse left it on. */
 function unselected(el: EventTarget | null) {
   return el === document.body || (el instanceof HTMLButtonElement && !document.documentElement.hasAttribute("data-keys"));
+}
+
+/** What Page Up and Down scroll: the scrolling area holding the focus, or else the screen's tallest. */
+function scroller(root: HTMLElement) {
+  const boxes = [...root.querySelectorAll<HTMLElement>("*")].filter((el) => {
+    const { overflowY } = getComputedStyle(el);
+    return (overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight && !el.closest("[role='listbox']");
+  });
+  return boxes.findLast((el) => el.contains(document.activeElement)) ?? boxes.sort((a, b) => b.clientHeight - a.clientHeight)[0];
 }
 
 type Box = { el: HTMLElement; r: DOMRect };
@@ -109,6 +118,13 @@ export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (t
         const i = tabs.indexOf(tab);
         (document.activeElement as HTMLElement | null)?.blur();
         setTab(tabs[(i + (e.shiftKey ? tabs.length - 1 : 1)) % tabs.length]);
+        return;
+      }
+      if ((e.key === "PageUp" || e.key === "PageDown") && !(e.target instanceof HTMLTextAreaElement)) {
+        const box = scroller(root);
+        if (!box) return;
+        e.preventDefault();
+        box.scrollBy({ top: (e.key === "PageUp" ? -0.9 : 0.9) * box.clientHeight, behavior: e.repeat ? "instant" : "smooth" });
         return;
       }
       // Home and End step to the previous and next screen, but stay a text field's or select's own.
