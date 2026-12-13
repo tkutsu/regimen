@@ -11,7 +11,8 @@ import { useEffect } from "react";
  * other end. A select passes the arrows on too, and opens with Space or
  * Enter to change its value. An open dialog keeps the arrows looping inside it and Tab to
  * itself. Enter with nothing selected
- * presses the screen's [data-enter] control. Page Up and Down scroll the screen or dialog.
+ * presses the screen's [data-enter] control. Page Up and Down scroll the screen or dialog
+ * by half its height and select the first control wholly in view.
  */
 
 const FOCUSABLE = "button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])";
@@ -124,7 +125,19 @@ export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (t
         const box = scroller(root);
         if (!box) return;
         e.preventDefault();
-        box.scrollBy({ top: (e.key === "PageUp" ? -0.9 : 0.9) * box.clientHeight, behavior: e.repeat ? "instant" : "smooth" });
+        // Where the half-page scroll will end, and the first control wholly in view there.
+        const top = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + (e.key === "PageUp" ? -0.5 : 0.5) * box.clientHeight));
+        const shift = top - box.scrollTop;
+        const view = box.getBoundingClientRect();
+        const first = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)]
+          .map((el) => ({ el, r: el.getBoundingClientRect() }))
+          .filter(({ r }) => r.width > 0 && r.height > 0 && r.top - shift >= view.top && r.bottom - shift <= view.bottom)
+          .sort((p, q) => p.r.top - q.r.top || p.r.left - q.r.left)[0]?.el;
+        if (first) {
+          document.documentElement.setAttribute("data-keys", "");
+          first.focus({ preventScroll: true });
+        }
+        box.scrollTo({ top, behavior: e.repeat ? "instant" : "smooth" });
         return;
       }
       // Home and End step to the previous and next screen, but stay a text field's or select's own.
