@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 /**
- * Keyboard use, the same on every screen: Tab and Shift+Tab switch screens, the arrows
+ * Keyboard use, the same on every screen: Tab and Shift+Tab, or End and Home, switch screens, the arrows
  * move between the controls on the screen by where they are. Up and Down go to the
  * nearest row above or below, staying in the same column; Left and Right move along
  * the row and on past its ends to the next or previous row, and leave a text field only
@@ -109,6 +109,17 @@ export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (t
         const i = tabs.indexOf(tab);
         (document.activeElement as HTMLElement | null)?.blur();
         setTab(tabs[(i + (e.shiftKey ? tabs.length - 1 : 1)) % tabs.length]);
+        return;
+      }
+      // Home and End step to the previous and next screen, but stay a text field's or select's own.
+      const field = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement;
+      if ((e.key === "Home" || e.key === "End") && !dialog && !field && !e.shiftKey) {
+        e.preventDefault();
+        const next = tabs[(tabs.indexOf(tab) + (e.key === "Home" ? tabs.length - 1 : 1)) % tabs.length];
+        const onTab = Boolean((document.activeElement as HTMLElement | null)?.dataset?.tab);
+        if (!onTab) (document.activeElement as HTMLElement | null)?.blur();
+        setTab(next);
+        if (onTab) document.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.focus();
         return;
       }
       if (e.key === "Enter" && !dialog && !e.repeat && unselected(e.target)) {

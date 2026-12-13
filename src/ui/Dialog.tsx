@@ -3,7 +3,7 @@ import { transition } from "./motion";
 
 /**
  * Back closes what's open on top, innermost first, before it leaves the app (Android's
- * back button, a mouse's back button). Each open layer holds one history entry; a layer
+ * back button, a mouse's back button, Escape). Each open layer holds one history entry; a layer
  * closed some other way gives its entry back.
  */
 type Layer = { back: () => void; popped: boolean };
@@ -21,6 +21,13 @@ addEventListener("popstate", () => {
   if (!top) return;
   top.popped = true;
   transition(top.back);
+});
+
+// Escape is Back while a layer is open, unless something inside it (a menu, a list) took it.
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented || !layers.some((layer) => !layer.popped)) return;
+  e.preventDefault();
+  history.back();
 });
 
 /** Layers closed together give their entries back in one step, so it's one popstate. */

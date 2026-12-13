@@ -155,8 +155,7 @@ function MuscleSearch({ role, taken, onPick, onClose }: { role: string; taken: s
       <div className="flex items-center gap-2">
         <SearchInput autoFocus value={query} onChange={setQuery} label={`Search ${role} muscles`} placeholder="Search muscles" className="flex-1"
           onKeyDown={(e) => {
-            if (e.key === "Escape") onClose();
-            else if (e.key === "Enter" && !e.nativeEvent.isComposing && query.trim() && options[0]) onPick(options[0]);
+            if (e.key === "Enter" && !e.nativeEvent.isComposing && query.trim() && options[0]) onPick(options[0]);
           }} />
         <button onClick={onClose} className="px-1 text-sm text-muted">Cancel</button>
       </div>
