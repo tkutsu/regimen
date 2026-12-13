@@ -12,7 +12,7 @@ import { useEffect } from "react";
  * Enter to change its value. An open dialog keeps the arrows looping inside it and Tab to
  * itself. Enter with nothing selected
  * presses the screen's [data-enter] control. Page Up and Down scroll the screen or dialog
- * by half its height and select the first control wholly in view.
+ * by half its height and select the first control wholly in view, or at the bottom the last.
  */
 
 const FOCUSABLE = "button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])";
@@ -129,13 +129,15 @@ export function useKeys<T extends string>(tabs: readonly T[], tab: T, setTab: (t
         const top = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + (e.key === "PageUp" ? -0.5 : 0.5) * box.clientHeight));
         const shift = top - box.scrollTop;
         const view = box.getBoundingClientRect();
-        const first = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)]
+        const shown = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)]
           .map((el) => ({ el, r: el.getBoundingClientRect() }))
           .filter(({ r }) => r.width > 0 && r.height > 0 && r.top - shift >= view.top && r.bottom - shift <= view.bottom)
-          .sort((p, q) => p.r.top - q.r.top || p.r.left - q.r.left)[0]?.el;
-        if (first) {
+          .sort((p, q) => p.r.top - q.r.top || p.r.left - q.r.left);
+        // Already at the bottom, Page Down goes on to the last control instead.
+        const next = (e.key === "PageDown" && shift === 0 ? shown.at(-1) : shown[0])?.el;
+        if (next) {
           document.documentElement.setAttribute("data-keys", "");
-          first.focus({ preventScroll: true });
+          next.focus({ preventScroll: true });
         }
         box.scrollTo({ top, behavior: e.repeat ? "instant" : "smooth" });
         return;
