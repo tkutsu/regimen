@@ -72,7 +72,7 @@ export function Training({ state, commit, date, onDate: go }: Props) {
             </div>
           );
         })}
-        {workouts.length === 0 && <p className="px-4 py-3 text-sm text-muted">A template is a list of exercises to add to a day. Each set starts from what you did last.</p>}
+        {workouts.length === 0 && <p className="px-4 py-3 text-sm text-muted">A template is a list of exercises to add to a day. Each set shows what you did last time.</p>}
         <button onClick={() => setEditing({ workout: { id: newId(), name: "", targets: [] }, saved: false })} className="px-4 py-2.5 text-left text-accent">
           + New template
         </button>

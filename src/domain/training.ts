@@ -108,12 +108,21 @@ export function lastSets(sessions: Session[], exerciseId: string, before?: strin
 /** How many drop sets follow the line's last set. */
 export const dropsOf = (target: Target): number => target.drops ?? (target.drop ? 1 : 0);
 
-/** A set still to do, the same as `like`, a drop set if that was one. */
-const plan = (exerciseId: string, { reps, kg, drop }: Amount & { drop?: true }): SetLog => ({ exerciseId, reps, kg, done: false, ...(drop && { drop }) });
+/** An empty set still to do, hinting what `like` was or hinted itself, a drop set if that was one. */
+const plan = (exerciseId: string, { reps, kg, hint, drop }: Amount & Pick<SetLog, "hint" | "drop">): SetLog => ({
+  exerciseId,
+  done: false,
+  hint: { reps: reps ?? hint?.reps, kg: kg ?? hint?.kg },
+  ...(drop && { drop }),
+});
+
+/** The set ticked or unticked. Ticking one logs its hint in the fields left empty. */
+export const tick = (set: SetLog, done: boolean): SetLog =>
+  done ? { ...set, done, reps: set.reps ?? set.hint?.reps, kg: set.kg ?? set.hint?.kg } : { ...set, done };
 
 /**
- * A new session of the workout. Each set starts from what that set was the last time the
- * exercise was done, so progress carries over; one never done starts from the target's reps.
+ * A new session of the workout. Each set hints what that set was the last time the exercise
+ * was done, so progress carries over; one never done hints the target's reps.
  */
 export function startSession(workout: Workout, sessions: Session[], date: string, id: string): Session {
   // An exercise in the workout twice (warm-up, then work sets) continues where the first left off.
@@ -126,7 +135,7 @@ export function startSession(workout: Workout, sessions: Session[], date: string
     const n = used.get(exerciseId) ?? { sets: 0, drops: 0 };
     used.set(exerciseId, { sets: n.sets + count, drops: n.drops + dropsOf(target) });
     const planned = Array.from({ length: count }, (_, i) => plan(exerciseId, work[n.sets + i] ?? work.at(-1) ?? { reps: target.reps }));
-    // A drop never done starts as the set before it, to be lightened.
+    // A drop never done hints the set before it, to be lightened.
     for (let i = 0; i < dropsOf(target); i++) planned.push(plan(exerciseId, { ...(drops[n.drops + i] ?? planned.at(-1)), drop: true }));
     return planned;
   });
@@ -143,7 +152,7 @@ export function planExercise(sessions: Session[], exerciseId: string, before?: s
   return last.length ? last.map((set) => plan(exerciseId, set)) : [{ exerciseId, done: false }];
 }
 
-/** One more set after the exercise's last, the same as the last that wasn't a drop. */
+/** One more set after the exercise's last, hinting the last that wasn't a drop. */
 export function addSet(sets: SetLog[], exerciseId: string): SetLog[] {
   const at = sets.findLastIndex((set) => set.exerciseId === exerciseId);
   if (at < 0) return [...sets, { exerciseId, done: false }];
@@ -151,7 +160,7 @@ export function addSet(sets: SetLog[], exerciseId: string): SetLog[] {
   return [...sets.slice(0, at + 1), plan(exerciseId, { ...like, drop: undefined }), ...sets.slice(at + 1)];
 }
 
-/** A drop set after the exercise's last set, the same as it, to be lightened. */
+/** A drop set after the exercise's last set, hinting it, to be lightened. */
 export function addDrop(sets: SetLog[], exerciseId: string): SetLog[] {
   const at = sets.findLastIndex((set) => set.exerciseId === exerciseId);
   if (at < 0) return sets;

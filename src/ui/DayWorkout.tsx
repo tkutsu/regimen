@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { addDrop, addSet, lastSets, planExercise, summarize, supersets } from "../domain/training";
+import { addDrop, addSet, lastSets, planExercise, summarize, supersets, tick } from "../domain/training";
 import type { Exercise, Session, SetLog } from "../domain/types";
 import { AmountFields, ExerciseDetails, ExercisePicker, LinkToggle } from "./exercises";
 import { box, Remove, TextInput, Tick } from "./fields";
@@ -27,7 +27,7 @@ export function DayWorkout({ session, sessions, exercises, onChange: edit, onDel
 
   const editSets = (change: (sets: SetLog[]) => SetLog[]) => edit((session) => withSets(session, change(session.sets)));
   const editLinked = (change: (linked: string[]) => string[]) => edit((session) => ({ ...session, linked: only(change(session.linked ?? [])) }));
-  const editSet = (i: number, changes: Partial<SetLog>) => editSets((sets) => sets.map((set, j) => (i === j ? { ...set, ...changes } : set)));
+  const editSet = (i: number, change: (set: SetLog) => SetLog) => editSets((sets) => sets.map((set, j) => (i === j ? change(set) : set)));
   const add = (exerciseId: string) =>
     editSets((sets) => (sets.some((set) => set.exerciseId === exerciseId) ? addSet(sets, exerciseId) : [...sets, ...planExercise(sessions, exerciseId, session.id)]));
   const done = session.sets.filter((set) => set.done).length;
@@ -119,7 +119,7 @@ type SetsProps = {
   /** In a superset with the exercise above; undefined for the first, which has none above. */
   linked?: boolean;
   onToggleLink: () => void;
-  onEditSet: (i: number, changes: Partial<SetLog>) => void;
+  onEditSet: (i: number, change: (set: SetLog) => SetLog) => void;
   onRemoveSet: (i: number) => void;
   onAddSet: () => void;
   onAddDrop: () => void;
@@ -146,13 +146,14 @@ function ExerciseSets({ session, sessions, exercise, at, linked, onToggleLink, o
           const number = at.slice(0, n + 1).filter((j) => !session.sets[j].drop).length;
           const name = set.drop ? `${label} drop set` : `${label} set ${number}`;
           return (
-            <li key={i} className={`flex items-center gap-2 py-1.5 pr-4 pl-4 ${set.done ? "" : "text-muted"}`}>
+            <li key={i} className="flex items-center gap-2 py-1.5 pr-4 pl-4">
               <span className={`w-7 shrink-0 text-xs ${set.drop ? "font-medium text-accent" : "text-muted"}`}>
                 {set.drop ? "drop" : number}
               </span>
-              <Tick done={set.done} onClick={() => onEditSet(i, { done: !set.done })} label={`${set.done ? "Unmark" : "Mark"} ${name} done`} className="size-6" />
+              <Tick done={set.done} onClick={() => onEditSet(i, (newest) => tick(newest, !set.done))} label={`${set.done ? "Unmark" : "Mark"} ${name} done`} className="size-6" />
               <div className="ml-1 flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
-                <AmountFields amount={set} onChange={(amount) => onEditSet(i, amount)} label={name} />
+                {/* A done set cleared by hand is empty, so it shows no hint. */}
+                <AmountFields amount={set} hint={set.done ? undefined : set.hint} onChange={(amount) => onEditSet(i, (newest) => ({ ...newest, ...amount }))} label={name} />
               </div>
               <Remove label={name} onClick={() => onRemoveSet(i)} />
             </li>

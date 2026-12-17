@@ -168,8 +168,11 @@ export type Target = {
 /** A template: its exercises can be added to any day's workout. */
 export type Workout = { id: string; name: string; targets: Target[]; note?: string };
 
-/** A set not ticked yet is still the plan. A drop set follows the set before it with no rest. */
-export type SetLog = Amount & { exerciseId: string; done: boolean; drop?: true };
+/**
+ * A set starts empty, with `hint` (last time's amount, or the template's reps) greyed in its
+ * fields. A drop set follows the set before it with no rest.
+ */
+export type SetLog = Amount & { exerciseId: string; done: boolean; drop?: true; hint?: Amount };
 
 /**
  * The workout of one day, one per date, open until the day is over. A template's sets and name
