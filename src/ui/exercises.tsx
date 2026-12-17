@@ -9,7 +9,7 @@ import { transition } from "./motion";
 /** A small boxed number; callers may resize it with an important width (`w-10!`). */
 export const fieldBox = "w-14 rounded-lg border border-line bg-bg px-2 py-1 text-right outline-none focus:border-accent placeholder:text-muted/50";
 
-type AmountFieldsProps = { amount: Amount; /** Greyed in the fields left empty. */ hint?: Amount; onChange: (changed: Partial<Amount>) => void; label: string };
+type AmountFieldsProps = { amount: Amount; /** Greyed in empty fields, never saved. */ best?: Amount; onChange: (changed: Partial<Amount>) => void; label: string };
 
 /**
  * Reps and kg, each committing on blur with only the field that changed, so it can't carry
@@ -24,15 +24,15 @@ export function AmountFields(props: AmountFieldsProps) {
   );
 }
 
-/** One of the two on its own. Reads like an amount: "+2.5" adds to what's there, or to the hint. */
-export function AmountField({ amount, hint, onChange, label, unit }: AmountFieldsProps & { unit: keyof Amount }) {
+/** One of the two on its own. Reads like an amount: "+2.5" adds to what's there. */
+export function AmountField({ amount, best, onChange, label, unit }: AmountFieldsProps & { unit: keyof Amount }) {
   return (
     <label className="flex items-baseline gap-1">
       <OptionalNumberInput
         value={amount[unit]}
         onCommit={(value) => onChange({ [unit]: value })}
-        parse={(text, current = hint?.[unit]) => parseAmount(text, current)}
-        placeholder={hint?.[unit]?.toString() ?? (unit === "kg" ? "–" : undefined)}
+        parse={parseAmount}
+        placeholder={best?.[unit]?.toString() ?? (unit === "kg" ? "–" : undefined)}
         aria-label={`${label} ${unit}`}
         className={fieldBox}
       />

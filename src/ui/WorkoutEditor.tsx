@@ -71,7 +71,7 @@ export function WorkoutEditor({ workout, saved, exercises, onSave, onDelete, onC
           <input autoFocus={!saved} value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className={`${box} border-line text-lg`} />
 
           <section className="flex flex-col gap-2">
-            <Heading hint="each shows last time">Exercises</Heading>
+            <Heading hint="sets show your best">Exercises</Heading>
             <ul className="flow flex flex-col gap-2">
               {shown.map((block, b) => {
                 const superset = block.length > 1;

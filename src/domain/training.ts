@@ -105,40 +105,35 @@ export function lastSets(sessions: Session[], exerciseId: string, before?: strin
   return [];
 }
 
+/** The exercise's best set ever: the most kg, then the most reps with it. */
+export function bestSet(sessions: Session[], exerciseId: string): Amount | undefined {
+  let best: SetLog | undefined;
+  for (const set of sessions.flatMap((session) => session.sets)) {
+    if (set.exerciseId !== exerciseId || !set.done || !set.reps) continue;
+    const ahead = (set.kg ?? 0) - (best?.kg ?? 0) || set.reps - (best?.reps ?? 0);
+    if (ahead > 0) best = set;
+  }
+  return best && { reps: best.reps, kg: best.kg };
+}
+
+/** The set with a field written or cleared: done while it has reps or kg. */
+export function logAmount(set: SetLog, amount: Partial<Amount>): SetLog {
+  const next = { ...set, ...amount };
+  return { ...next, done: next.reps !== undefined || next.kg !== undefined };
+}
+
 /** How many drop sets follow the line's last set. */
 export const dropsOf = (target: Target): number => target.drops ?? (target.drop ? 1 : 0);
 
-/** An empty set still to do, hinting what `like` was or hinted itself, a drop set if that was one. */
-const plan = (exerciseId: string, { reps, kg, hint, drop }: Amount & Pick<SetLog, "hint" | "drop">): SetLog => ({
-  exerciseId,
-  done: false,
-  hint: { reps: reps ?? hint?.reps, kg: kg ?? hint?.kg },
-  ...(drop && { drop }),
-});
+/** An empty set, still to do. */
+const blank = (exerciseId: string, drop?: true): SetLog => ({ exerciseId, done: false, ...(drop && { drop }) });
 
-/** The set ticked or unticked. Ticking one logs its hint in the fields left empty. */
-export const tick = (set: SetLog, done: boolean): SetLog =>
-  done ? { ...set, done, reps: set.reps ?? set.hint?.reps, kg: set.kg ?? set.hint?.kg } : { ...set, done };
-
-/**
- * A new session of the workout. Each set hints what that set was the last time the exercise
- * was done, so progress carries over; one never done hints the target's reps.
- */
-export function startSession(workout: Workout, sessions: Session[], date: string, id: string): Session {
-  // An exercise in the workout twice (warm-up, then work sets) continues where the first left off.
-  const used = new Map<string, { sets: number; drops: number }>();
-  const sets = workout.targets.flatMap((target) => {
-    const { exerciseId, sets: count } = target;
-    const last = lastSets(sessions, exerciseId);
-    const work = last.filter((set) => !set.drop);
-    const drops = last.filter((set) => set.drop);
-    const n = used.get(exerciseId) ?? { sets: 0, drops: 0 };
-    used.set(exerciseId, { sets: n.sets + count, drops: n.drops + dropsOf(target) });
-    const planned = Array.from({ length: count }, (_, i) => plan(exerciseId, work[n.sets + i] ?? work.at(-1) ?? { reps: target.reps }));
-    // A drop never done hints the set before it, to be lightened.
-    for (let i = 0; i < dropsOf(target); i++) planned.push(plan(exerciseId, { ...(drops[n.drops + i] ?? planned.at(-1)), drop: true }));
-    return planned;
-  });
+/** A new session of the workout, its sets all empty. */
+export function startSession(workout: Workout, date: string, id: string): Session {
+  const sets = workout.targets.flatMap((target) => [
+    ...Array.from({ length: target.sets }, () => blank(target.exerciseId)),
+    ...Array.from({ length: dropsOf(target) }, () => blank(target.exerciseId, true)),
+  ]);
   // The session shows an exercise where it first appears, so only that line's link counts.
   const firsts = workout.targets.filter((target, i) => workout.targets.findIndex((t) => t.exerciseId === target.exerciseId) === i);
   const linked = firsts.slice(1).filter((target) => target.linked).map((target) => target.exerciseId);
@@ -146,25 +141,16 @@ export function startSession(workout: Workout, sessions: Session[], date: string
   return linked.length ? { ...session, linked } : session;
 }
 
-/** An exercise added to a session mid-way: last time's sets, or one blank set. */
+/** An exercise added to a session mid-way: as many empty sets as last time, or one. */
 export function planExercise(sessions: Session[], exerciseId: string, before?: string): SetLog[] {
   const last = lastSets(sessions, exerciseId, before);
-  return last.length ? last.map((set) => plan(exerciseId, set)) : [{ exerciseId, done: false }];
+  return last.length ? last.map((set) => blank(exerciseId, set.drop)) : [blank(exerciseId)];
 }
 
-/** One more set after the exercise's last, hinting the last that wasn't a drop. */
-export function addSet(sets: SetLog[], exerciseId: string): SetLog[] {
+/** One more empty set, or drop set, after the exercise's last. */
+export function addSet(sets: SetLog[], exerciseId: string, drop?: true): SetLog[] {
   const at = sets.findLastIndex((set) => set.exerciseId === exerciseId);
-  if (at < 0) return [...sets, { exerciseId, done: false }];
-  const like = sets.findLast((set) => set.exerciseId === exerciseId && !set.drop) ?? sets[at];
-  return [...sets.slice(0, at + 1), plan(exerciseId, { ...like, drop: undefined }), ...sets.slice(at + 1)];
-}
-
-/** A drop set after the exercise's last set, hinting it, to be lightened. */
-export function addDrop(sets: SetLog[], exerciseId: string): SetLog[] {
-  const at = sets.findLastIndex((set) => set.exerciseId === exerciseId);
-  if (at < 0) return sets;
-  return [...sets.slice(0, at + 1), plan(exerciseId, { ...sets[at], drop: true }), ...sets.slice(at + 1)];
+  return at < 0 ? [...sets, blank(exerciseId, drop)] : sets.toSpliced(at + 1, 0, blank(exerciseId, drop));
 }
 
 /** Each exercise once, where its first set is, with the positions of its sets. */

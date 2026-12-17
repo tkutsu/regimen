@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { fold, stamp } from "./state";
 import {
-  addDrop,
   addSet,
+  bestSet,
   byExercise,
   formatAmount,
   lastSets,
+  logAmount,
   merge,
   muscleSets,
   newestFirst,
@@ -13,7 +14,6 @@ import {
   startSession,
   summarize,
   supersets,
-  tick,
   usedExercises,
   volumeSeries,
   weekStart,
@@ -34,34 +34,17 @@ const push: Workout = {
 };
 
 describe("startSession", () => {
-  it("hints each set from last time, in any workout, falls back to the target, and enters nothing", () => {
-    const older = session("a", "2026-10-20", [set("bench", 8, 55)]);
-    const newer = session("b", "2026-10-27", [set("bench", 8, 60), set("bench", 7, 60), set("bench", 5, 60, false)]);
-    const started = startSession(push, newestFirst([older, newer]), "2026-11-01", "s");
-
+  it("lists each line's sets, all empty", () => {
+    const started = startSession(push, "2026-11-01", "s");
     expect(started).toMatchObject({ id: "s", date: "2026-11-01", workoutId: "push", name: "Push" });
-    // The third set wasn't done last time, so it repeats the last one that was.
-    expect(started.sets.map((s) => [s.exerciseId, s.hint?.reps, s.hint?.kg, s.done])).toEqual([
-      ["bench", 8, 60, false],
-      ["bench", 7, 60, false],
-      ["bench", 7, 60, false],
-      ["dips", 10, undefined, false],
-      ["dips", 10, undefined, false],
-    ]);
-    expect(started.sets.every((s) => s.reps === undefined && s.kg === undefined)).toBe(true);
-  });
-
-  it("continues an exercise listed twice where the first line left off", () => {
-    const warmUp: Workout = { id: "w", name: "Squat", targets: [{ exerciseId: "squat", sets: 1, reps: 5 }, { exerciseId: "squat", sets: 2, reps: 5 }] };
-    const last = session("a", "2026-10-30", [set("squat", 5, 40), set("squat", 5, 100), set("squat", 5, 102.5)]);
-    expect(startSession(warmUp, [last], "2026-11-01", "s").sets.map((s) => s.hint?.kg)).toEqual([40, 100, 102.5]);
+    expect(started.sets).toEqual([...Array(3).fill({ exerciseId: "bench", done: false }), ...Array(2).fill({ exerciseId: "dips", done: false })]);
   });
 
   it("copies supersets in, counting an exercise's link only where it first appears", () => {
     const linked = (exerciseId: string) => ({ exerciseId, sets: 1, linked: true as const });
     const circuit: Workout = { id: "c", name: "Circuit", targets: [linked("bench"), linked("row"), { exerciseId: "dips", sets: 1 }, linked("bench")] };
-    expect(startSession(circuit, [], "2026-11-01", "s").linked).toEqual(["row"]);
-    expect(startSession(push, [], "2026-11-01", "s")).not.toHaveProperty("linked");
+    expect(startSession(circuit, "2026-11-01", "s").linked).toEqual(["row"]);
+    expect(startSession(push, "2026-11-01", "s")).not.toHaveProperty("linked");
   });
 });
 
@@ -204,28 +187,24 @@ describe("lastSets", () => {
 });
 
 describe("editing a session", () => {
-  it("ticks a set with its hint in the fields left empty, and keeps them when unticked", () => {
-    const planned: SetLog = { exerciseId: "bench", done: false, hint: { reps: 8, kg: 60 } };
-    expect(tick(planned, true)).toMatchObject({ reps: 8, kg: 60, done: true });
-    expect(tick({ ...planned, kg: 0 }, true)).toMatchObject({ reps: 8, kg: 0 });
-    expect(tick(tick({ ...planned, reps: 6 }, true), false)).toMatchObject({ reps: 6, kg: 60, done: false });
+  it("ticks a set once it has reps or kg, and unticks it once it has neither", () => {
+    const empty: SetLog = { exerciseId: "bench", done: false };
+    const typed = logAmount(empty, { kg: 60 });
+    expect(typed).toMatchObject({ kg: 60, done: true });
+    expect(logAmount({ ...typed, reps: 8 }, { kg: undefined })).toMatchObject({ reps: 8, done: true });
+    expect(logAmount(typed, { kg: undefined }).done).toBe(false);
   });
 
-  it("adds an empty set after the exercise's last, hinting it", () => {
+  it("adds an empty set after the exercise's last", () => {
     const sets = [set("bench", 8, 60), set("dips", 10)];
-    const added = addSet(sets, "bench");
-    expect(added.map((s) => [s.exerciseId, s.kg, s.hint?.kg, s.done])).toEqual([
-      ["bench", 60, undefined, true],
-      ["bench", undefined, 60, false],
-      ["dips", undefined, undefined, true],
-    ]);
-    // Another one, after a set still empty, hints the same.
-    expect(addSet(added, "bench")[2].hint).toEqual({ reps: 8, kg: 60 });
+    expect(addSet(sets, "bench")).toEqual([sets[0], { exerciseId: "bench", done: false }, sets[1]]);
+    expect(addSet(sets, "bench", true)[1]).toEqual({ exerciseId: "bench", done: false, drop: true });
+    expect(addSet(sets, "row").at(-1)).toEqual({ exerciseId: "row", done: false });
   });
 
-  it("plans an added exercise from last time, or one blank set", () => {
-    const sessions = [session("a", "2026-10-30", [set("curl", 12, 12), set("curl", 10, 12)])];
-    expect(planExercise(sessions, "curl").map((s) => s.hint?.reps)).toEqual([12, 10]);
+  it("plans an added exercise with as many empty sets as last time, or one", () => {
+    const sessions = [session("a", "2026-10-30", [set("curl", 12, 12), { ...set("curl", 10, 8), drop: true }])];
+    expect(planExercise(sessions, "curl")).toEqual([{ exerciseId: "curl", done: false }, { exerciseId: "curl", done: false, drop: true }]);
     expect(planExercise(sessions, "row")).toEqual([{ exerciseId: "row", done: false }]);
   });
 
@@ -267,49 +246,36 @@ describe("a day's workout", () => {
 
   it("takes a template's name when it adds to an empty day", () => {
     const day = workoutOn([], "2026-11-23");
-    const planned = startSession(push, [], day.date, day.id);
+    const planned = startSession(push, day.date, day.id);
     expect(merge(day, planned)).toMatchObject({ id: "2026-11-23", name: "Push", workoutId: "push", sets: planned.sets });
   });
 });
 
-describe("drop sets", () => {
-  const drop = (exerciseId: string, reps: number, kg?: number): SetLog => ({ ...set(exerciseId, reps, kg), drop: true });
-  const curls: Workout = { id: "c", name: "Arms", targets: [{ exerciseId: "curl", sets: 2, reps: 10, drops: 2 }] };
-
-  it("follow the target's last set, each from that drop last time", () => {
-    const last = session("a", "2026-10-30", [set("curl", 10, 16), set("curl", 9, 16), drop("curl", 12, 10), drop("curl", 8, 6)]);
-    expect(startSession(curls, [last], "2026-11-01", "s").sets.map((s) => [s.hint?.reps, s.hint?.kg, s.drop])).toEqual([
-      [10, 16, undefined],
-      [9, 16, undefined],
-      [12, 10, true],
-      [8, 6, true],
-    ]);
+describe("bestSet", () => {
+  it("is the most kg ever done, then the most reps with it", () => {
+    const sessions = [
+      session("new", "2026-11-01", [set("bench", 12, 50), set("bench", 1, 100, false), { exerciseId: "bench", kg: 90, done: true }]),
+      session("old", "2026-10-01", [set("bench", 5, 60), set("bench", 7, 60), set("bench", 6, 60)]),
+    ];
+    expect(bestSet(sessions, "bench")).toEqual({ reps: 7, kg: 60 });
   });
 
-  it("start as the set before them when never done", () => {
-    const once = session("a", "2026-10-30", [set("curl", 10, 16), drop("curl", 12, 10)]);
-    expect(startSession(curls, [once], "2026-11-01", "s").sets.map((s) => [s.hint?.reps, s.hint?.kg, s.drop])).toEqual([
-      [10, 16, undefined],
-      [10, 16, undefined],
-      [12, 10, true],
-      [12, 10, true],
-    ]);
+  it("goes by reps alone without kg, and is missing for an exercise never done", () => {
+    const sessions = [session("a", "2026-11-01", [set("dips", 8), set("dips", 11)])];
+    expect(bestSet(sessions, "dips")).toEqual({ reps: 11, kg: undefined });
+    expect(bestSet(sessions, "row")).toBeUndefined();
+  });
+});
+
+describe("drop sets", () => {
+  const started = (target: Workout["targets"][number]) => startSession({ id: "c", name: "Arms", targets: [target] }, "2026-11-01", "s").sets.map((s) => s.drop);
+
+  it("follow the line's last set", () => {
+    expect(started({ exerciseId: "curl", sets: 2, drops: 2 })).toEqual([undefined, undefined, true, true]);
   });
 
   it("read a line saved with one drop set as one", () => {
-    const old: Workout = { id: "o", name: "Old", targets: [{ exerciseId: "curl", sets: 1, reps: 10, drop: true }] };
-    expect(startSession(old, [], "2026-11-01", "s").sets.map((s) => s.drop)).toEqual([undefined, true]);
-  });
-
-  it("are added in turn with sets, each set like the last that wasn't a drop", () => {
-    const sets = [set("curl", 10, 16, false), drop("curl", 12, 10), set("dips", 8)];
-    expect(addSet(sets, "curl").map((s) => [s.exerciseId, s.kg ?? s.hint?.kg, s.drop])).toEqual([
-      ["curl", 16, undefined],
-      ["curl", 10, true],
-      ["curl", 16, undefined],
-      ["dips", undefined, undefined],
-    ]);
-    expect(addDrop(sets, "dips").at(-1)).toEqual({ exerciseId: "dips", done: false, hint: { reps: 8, kg: undefined }, drop: true });
+    expect(started({ exerciseId: "curl", sets: 1, drop: true })).toEqual([undefined, true]);
   });
 });
 

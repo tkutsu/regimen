@@ -222,9 +222,9 @@ export function TextInput({ value, onCommit, placeholder, className = "", "aria-
 }
 
 /** A circle that fills with the accent and a black tick when done. */
-export function Tick({ done, label, onClick, className = "size-5" }: { done: boolean; label: string; onClick: () => void; className?: string }) {
+export function Tick({ done, label, onClick, onPointerDown, className = "size-5" }: { done: boolean; label: string; onClick: () => void; onPointerDown?: () => void; className?: string }) {
   return (
-    <button onClick={onClick} aria-label={label} className={`${className} shrink-0 rounded-full border-2 transition-colors ${done ? "border-accent bg-accent" : "border-line"}`}>
+    <button onClick={onClick} onPointerDown={onPointerDown} aria-label={label} className={`${className} shrink-0 rounded-full border-2 transition-colors ${done ? "border-accent bg-accent" : "border-line"}`}>
       {done && (
         <svg viewBox="0 0 16 16" aria-hidden className="block size-full" fill="none" stroke="black" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3.5 8.5l3 3 6-6.5" />

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { addDrop, addSet, lastSets, planExercise, summarize, supersets, tick } from "../domain/training";
+import { useRef, useState } from "react";
+import { addSet, bestSet, lastSets, logAmount, planExercise, summarize, supersets } from "../domain/training";
 import type { Exercise, Session, SetLog } from "../domain/types";
 import { AmountFields, ExerciseDetails, ExercisePicker, LinkToggle } from "./exercises";
 import { box, Remove, TextInput, Tick } from "./fields";
@@ -19,7 +19,7 @@ type Props = {
   onDelete?: () => void;
 };
 
-/** A day's workout, grouped by exercise and superset: tick each set as it's done. */
+/** A day's workout, grouped by exercise and superset: writing in a set ticks it. */
 export function DayWorkout({ session, sessions, exercises, onChange: edit, onDelete }: Props) {
   const [picking, setPicking] = useState(false);
   const [note, setNote] = useState(session.note ?? "");
@@ -71,7 +71,7 @@ export function DayWorkout({ session, sessions, exercises, onChange: edit, onDel
                     if (removed) offerUndo(`Removed a ${exercises.get(exerciseId)?.name ?? "deleted exercise"} set`, { type: "session.upsert", session: before });
                   }}
                   onAddSet={() => editSets((sets) => addSet(sets, exerciseId))}
-                  onAddDrop={() => editSets((sets) => addDrop(sets, exerciseId))}
+                  onAddDrop={() => editSets((sets) => addSet(sets, exerciseId, true))}
                 />
               </div>
             );
@@ -129,6 +129,15 @@ type SetsProps = {
 function ExerciseSets({ session, sessions, exercise, at, linked, onToggleLink, onEditSet, onRemoveSet, onAddSet, onAddDrop }: SetsProps) {
   const label = exercise?.name ?? "deleted exercise";
   const last = exercise ? lastSets(sessions, exercise.id, session.id) : [];
+  const best = exercise && bestSet(sessions, exercise.id);
+  // Whether the set was done as its tick was pressed. Leaving a field just typed in ticks its
+  // set before the click lands, and that click should leave it ticked.
+  const pressed = useRef<boolean>(undefined);
+  const toggle = (i: number) => {
+    const was = pressed.current ?? session.sets[i].done;
+    pressed.current = undefined;
+    onEditSet(i, (set) => ({ ...set, done: !was }));
+  };
   return (
     <>
       <div className="px-4 pt-3 pb-1">
@@ -150,10 +159,9 @@ function ExerciseSets({ session, sessions, exercise, at, linked, onToggleLink, o
               <span className={`w-7 shrink-0 text-xs ${set.drop ? "font-medium text-accent" : "text-muted"}`}>
                 {set.drop ? "drop" : number}
               </span>
-              <Tick done={set.done} onClick={() => onEditSet(i, (newest) => tick(newest, !set.done))} label={`${set.done ? "Unmark" : "Mark"} ${name} done`} className="size-6" />
+              <Tick done={set.done} onPointerDown={() => { pressed.current = set.done; }} onClick={() => toggle(i)} label={`${set.done ? "Unmark" : "Mark"} ${name} done`} className="size-6" />
               <div className="ml-1 flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
-                {/* A done set cleared by hand is empty, so it shows no hint. */}
-                <AmountFields amount={set} hint={set.done ? undefined : set.hint} onChange={(amount) => onEditSet(i, (newest) => ({ ...newest, ...amount }))} label={name} />
+                <AmountFields amount={set} best={best} onChange={(amount) => onEditSet(i, (newest) => logAmount(newest, amount))} label={name} />
               </div>
               <Remove label={name} onClick={() => onRemoveSet(i)} />
             </li>
