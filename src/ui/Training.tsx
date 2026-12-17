@@ -64,10 +64,10 @@ export function Training({ state, commit, date, onDate: go }: Props) {
               </button>
               <button
                 onClick={() => put((day) => merge(day, startSession(workout, sessions, date, day.id)))}
-                aria-label={`Add ${workout.name} to ${dayLabel(date, today)}`}
-                className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-bg"
+                aria-label={`Add to ${dayLabel(date, today)}: ${workout.name}`}
+                className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-bg"
               >
-                Add
+                Add to {dayLabel(date, today)}
               </button>
             </div>
           );
