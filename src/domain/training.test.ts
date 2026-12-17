@@ -27,7 +27,7 @@ const push: Workout = {
   id: "push",
   name: "Push",
   targets: [
-    { exerciseId: "bench", sets: 3, reps: 8, kg: 50 },
+    { exerciseId: "bench", sets: 3, reps: 8 },
     { exerciseId: "dips", sets: 2, reps: 10 },
   ],
 };
@@ -50,7 +50,7 @@ describe("startSession", () => {
   });
 
   it("continues an exercise listed twice where the first line left off", () => {
-    const warmUp: Workout = { id: "w", name: "Squat", targets: [{ exerciseId: "squat", sets: 1, reps: 5, kg: 40 }, { exerciseId: "squat", sets: 2, reps: 5, kg: 100 }] };
+    const warmUp: Workout = { id: "w", name: "Squat", targets: [{ exerciseId: "squat", sets: 1, reps: 5 }, { exerciseId: "squat", sets: 2, reps: 5 }] };
     const last = session("a", "2026-10-30", [set("squat", 5, 40), set("squat", 5, 100), set("squat", 5, 102.5)]);
     expect(startSession(warmUp, [last], "2026-11-01", "s").sets.map((s) => s.kg)).toEqual([40, 100, 102.5]);
   });
@@ -262,7 +262,7 @@ describe("a day's workout", () => {
 
 describe("drop sets", () => {
   const drop = (exerciseId: string, reps: number, kg?: number): SetLog => ({ ...set(exerciseId, reps, kg), drop: true });
-  const curls: Workout = { id: "c", name: "Arms", targets: [{ exerciseId: "curl", sets: 2, reps: 10, kg: 14, drops: 2 }] };
+  const curls: Workout = { id: "c", name: "Arms", targets: [{ exerciseId: "curl", sets: 2, reps: 10, drops: 2 }] };
 
   it("follow the target's last set, each from that drop last time", () => {
     const last = session("a", "2026-10-30", [set("curl", 10, 16), set("curl", 9, 16), drop("curl", 12, 10), drop("curl", 8, 6)]);

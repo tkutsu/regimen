@@ -150,13 +150,15 @@ export type Exercise = {
 export type Amount = { reps?: number; kg?: number };
 
 /**
- * One planned line of a workout: 3 sets of 8 @ 60 kg. A linked line is in a superset with the
- * line above: the two are done back to back, with no rest between. A line with drops has that
- * many drop sets after its last set, each lighter than the one before and straight after it.
+ * One planned line of a workout: 3 sets of 8. Weight isn't planned, only logged on the day. A
+ * linked line is in a superset with the line above: the two are done back to back, with no rest
+ * between. A line with drops has that many drop sets after its last set, each lighter than the
+ * one before and straight after it.
  */
-export type Target = Amount & {
+export type Target = {
   exerciseId: string;
   sets: number;
+  reps?: number;
   linked?: true;
   drops?: number;
   /** One drop, as saved before there could be more. */

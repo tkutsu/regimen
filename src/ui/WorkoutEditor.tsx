@@ -3,7 +3,7 @@ import { newId } from "../domain/state";
 import type { Exercise, Target, Workout } from "../domain/types";
 import { Dialog } from "./Dialog";
 import { dropsOf } from "../domain/training";
-import { AmountFields, ExerciseDetails, ExerciseSearch, fieldBox, LinkToggle } from "./exercises";
+import { AmountField, ExerciseDetails, ExerciseSearch, fieldBox, LinkToggle } from "./exercises";
 import { box, Heading, NumberInput, OptionalNumberInput, Remove, useSaving } from "./fields";
 import { transition } from "./motion";
 import { useReorder } from "./reorder";
@@ -132,7 +132,7 @@ type LineProps = {
   onRemove: () => void;
 };
 
-/** One exercise of the workout: its sets, and how many drop sets follow the last. */
+/** One exercise of the workout: its sets and reps, and how many drop sets follow the last. Weight is logged on the day. */
 function ExerciseLine({ line, exercise, grip, linkable, className, onPatch, onRemove }: LineProps) {
   const label = exercise?.name ?? "deleted exercise";
   return (
@@ -146,17 +146,17 @@ function ExerciseLine({ line, exercise, grip, linkable, className, onPatch, onRe
         </div>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <label className="flex items-baseline gap-1">
-            <NumberInput value={line.sets} onCommit={(sets) => sets >= 1 && onPatch({ sets: Math.round(sets) })} aria-label={`${label} sets`} className={`${fieldBox} w-10`} />
+            <NumberInput value={line.sets} onCommit={(sets) => sets >= 1 && onPatch({ sets: Math.round(sets) })} aria-label={`${label} sets`} className={`${fieldBox} w-10!`} />
             <span className="text-xs text-muted">sets of</span>
           </label>
-          <AmountFields amount={line} onChange={onPatch} label={label} />
+          <AmountField amount={line} onChange={({ reps }) => onPatch({ reps })} label={label} unit="reps" />
           <label className="flex items-baseline gap-1">
             <OptionalNumberInput
               value={line.drops}
               onCommit={(drops) => onPatch({ drops: drops && drops >= 1 ? Math.round(drops) : undefined })}
               placeholder="–"
               aria-label={`${label} drop sets`}
-              className={`${fieldBox} w-10`}
+              className={`${fieldBox} w-10!`}
             />
             <span className="text-xs text-muted">drops</span>
           </label>

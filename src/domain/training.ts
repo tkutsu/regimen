@@ -113,7 +113,7 @@ const plan = (exerciseId: string, { reps, kg, drop }: Amount & { drop?: true }):
 
 /**
  * A new session of the workout. Each set starts from what that set was the last time the
- * exercise was done, so progress carries over; an exercise never done starts from the target.
+ * exercise was done, so progress carries over; one never done starts from the target's reps.
  */
 export function startSession(workout: Workout, sessions: Session[], date: string, id: string): Session {
   // An exercise in the workout twice (warm-up, then work sets) continues where the first left off.
@@ -125,7 +125,7 @@ export function startSession(workout: Workout, sessions: Session[], date: string
     const drops = last.filter((set) => set.drop);
     const n = used.get(exerciseId) ?? { sets: 0, drops: 0 };
     used.set(exerciseId, { sets: n.sets + count, drops: n.drops + dropsOf(target) });
-    const planned = Array.from({ length: count }, (_, i) => plan(exerciseId, work[n.sets + i] ?? work.at(-1) ?? { reps: target.reps, kg: target.kg }));
+    const planned = Array.from({ length: count }, (_, i) => plan(exerciseId, work[n.sets + i] ?? work.at(-1) ?? { reps: target.reps }));
     // A drop never done starts as the set before it, to be lightened.
     for (let i = 0; i < dropsOf(target); i++) planned.push(plan(exerciseId, { ...(drops[n.drops + i] ?? planned.at(-1)), drop: true }));
     return planned;

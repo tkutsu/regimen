@@ -6,30 +6,38 @@ import { Dialog } from "./Dialog";
 import { OptionalNumberInput, SearchInput } from "./fields";
 import { transition } from "./motion";
 
-/** A small boxed number; callers may widen it. */
+/** A small boxed number; callers may resize it with an important width (`w-10!`). */
 export const fieldBox = "w-14 rounded-lg border border-line bg-bg px-2 py-1 text-right outline-none focus:border-accent placeholder:text-muted/50";
+
+type AmountFieldsProps = { amount: Amount; onChange: (changed: Partial<Amount>) => void; label: string };
 
 /**
  * Reps and kg, each committing on blur with only the field that changed, so it can't carry
- * the other one back to what was on screen. Numbers read like amounts ("+2.5" adds to the weight).
+ * the other one back to what was on screen.
  */
-export function AmountFields({ amount, onChange, label }: { amount: Amount; onChange: (changed: Partial<Amount>) => void; label: string }) {
+export function AmountFields(props: AmountFieldsProps) {
   return (
     <>
-      {(["reps", "kg"] as const).map((key) => (
-        <label key={key} className="flex items-baseline gap-1">
-          <OptionalNumberInput
-            value={amount[key]}
-            onCommit={(value) => onChange({ [key]: value })}
-            parse={parseAmount}
-            placeholder={key === "kg" ? "–" : undefined}
-            aria-label={`${label} ${key}`}
-            className={fieldBox}
-          />
-          <span className="text-xs text-muted">{key}</span>
-        </label>
-      ))}
+      <AmountField {...props} unit="reps" />
+      <AmountField {...props} unit="kg" />
     </>
+  );
+}
+
+/** One of the two on its own. Reads like an amount: "+2.5" adds to what's there. */
+export function AmountField({ amount, onChange, label, unit }: AmountFieldsProps & { unit: keyof Amount }) {
+  return (
+    <label className="flex items-baseline gap-1">
+      <OptionalNumberInput
+        value={amount[unit]}
+        onCommit={(value) => onChange({ [unit]: value })}
+        parse={parseAmount}
+        placeholder={unit === "kg" ? "–" : undefined}
+        aria-label={`${label} ${unit}`}
+        className={fieldBox}
+      />
+      <span className="text-xs text-muted">{unit}</span>
+    </label>
   );
 }
 
