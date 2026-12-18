@@ -226,6 +226,19 @@ describe("missingStaples", () => {
     s.entries.set("s1@2026-11-01", { ...missingStaples(s, "2026-11-01")[0] });
     expect(missingStaples(s, "2026-11-01")).toEqual([]);
   });
+
+  it("doesn't undo another device's edits when its late plan arrives", () => {
+    const [planned] = missingStaples(state(settings), "2026-10-31");
+    const s = state(
+      settings,
+      { type: "entry.upsert", entry: planned, ifMissing: true },
+      { type: "entry.upsert", entry: { ...planned, amount: 80, done: true } },
+      { type: "entry.upsert", entry: planned, ifMissing: true },
+    );
+    expect(s.entries.get(planned.id)).toMatchObject({ amount: 80, done: true });
+    const removed = state(settings, { type: "entry.delete", entryId: planned.id }, { type: "entry.upsert", entry: planned, ifMissing: true });
+    expect(removed.entries.has(planned.id)).toBe(false);
+  });
 });
 
 describe("dayOf", () => {

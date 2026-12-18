@@ -198,7 +198,11 @@ export type Event = Meta &
   (
     | { type: "food.upsert"; food: Food }
     | { type: "food.delete"; foodId: string }
-    | { type: "entry.upsert"; entry: Entry }
+    /**
+     * `ifMissing` marks a staple planned on opening a day: it only fills a gap, so a device
+     * that plans the day before the other's edits to it arrive can't undo them.
+     */
+    | { type: "entry.upsert"; entry: Entry; ifMissing?: true }
     | { type: "entry.delete"; entryId: string }
     | { type: "day.upsert"; day: Day }
     | { type: "weight"; date: string; kg: number }

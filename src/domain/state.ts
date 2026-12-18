@@ -154,6 +154,7 @@ function apply(state: State, event: Event): void {
       state.foods.delete(event.foodId);
       break;
     case "entry.upsert":
+      if (event.ifMissing && (state.entries.has(event.entry.id) || state.removed.has(event.entry.id))) break;
       state.entries.set(event.entry.id, event.entry);
       break;
     case "entry.delete":

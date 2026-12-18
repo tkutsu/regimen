@@ -57,7 +57,7 @@ export function Today({ state, commit, date, onDate }: Props) {
   useEffect(() => {
     if (date < localDate()) return;
     const missing = missingStaples(state, date);
-    if (missing.length) commit((state) => missingStaples(state, date).map((entry): Change => ({ type: "entry.upsert", entry })));
+    if (missing.length) commit((state) => missingStaples(state, date).map((entry): Change => ({ type: "entry.upsert", entry, ifMissing: true })));
   }, [state, date, commit]);
 
   // Built on the newest day, so a field committed by tapping another control isn't lost to it.

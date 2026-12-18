@@ -119,7 +119,8 @@ export function toggleDone(state: State, entry: Entry): Entry[] {
 /**
  * Staple entries the day doesn't have yet: from the day a staple was added on, and
  * never again on a day it was removed from. The id is fixed per staple and day, so two
- * devices planning the same day write the same entry.
+ * devices planning the same day write the same entry; written `ifMissing`, the later plan
+ * leaves the earlier one's edits alone.
  */
 export function missingStaples(state: State, date: string): Entry[] {
   return state.settings.staples
