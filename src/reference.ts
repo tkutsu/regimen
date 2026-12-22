@@ -46,6 +46,12 @@ export function useReference(): Food[] {
   return foods;
 }
 
+/** The reference foods not among yours yet, neither under their own id nor as a copy. */
+export function unsavedReference(reference: Food[], foods: Map<string, Food>): Food[] {
+  const copied = new Set([...foods.values()].filter((food) => !food.archived).map(copiedFrom));
+  return reference.filter((food) => !foods.has(food.id) && !copied.has(food.id));
+}
+
 export const sourceOf = (food: Food) => LABELS[food.id.split("-")[0]];
 
 /**

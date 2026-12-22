@@ -9,6 +9,8 @@ import { transition } from "./motion";
 
 type Props = {
   food?: Food;
+  /** False for a reference food, which Save adds to yours. */
+  saved: boolean;
   groups: string[];
   /** Entries, recipe ingredients and staples that use the food. */
   uses: number;
@@ -20,23 +22,24 @@ type Props = {
 const border = (text: string) => (Number.isNaN(readValue(text)) ? "border-bad" : "border-line");
 
 /** Edits a food, or creates one when none is given. Nothing is written until Save. */
-export function FoodEditor({ food, groups, uses, onSave, onDelete, onClose }: Props) {
+export function FoodEditor({ food, saved: mine, groups, uses, onSave, onDelete, onClose }: Props) {
   const [id] = useState(() => food?.id ?? newId());
   const [form, setForm] = useState(() => toForm(food));
   const [confirming, setConfirming] = useState(false);
   const [saving, whileSaving] = useSaving();
   const saved = fromForm(form, id);
+  const title = mine ? "Edit food" : food ? "Add food" : "New food";
   const patch = (changes: Partial<FoodForm>) => setForm({ ...form, ...changes });
   const setVariant = (i: number, changes: Partial<FoodForm["variants"][number]>) =>
     patch({ variants: form.variants.map((v, j) => (i === j ? { ...v, ...changes } : v)) });
 
   return (
-    <Dialog label={food ? "Edit food" : "New food"} onClose={onClose}>
+    <Dialog label={title} onClose={onClose}>
       <header className="flex items-center justify-between border-b border-line p-3">
         <button onClick={() => transition(onClose)} className="px-2 py-2 text-muted">
           Cancel
         </button>
-        <h2 className="font-medium">{food ? "Edit food" : "New food"}</h2>
+        <h2 className="font-medium">{title}</h2>
         <button disabled={!saved || saving} onClick={() => saved && whileSaving(() => onSave(saved))} className="px-2 py-2 font-medium text-accent disabled:opacity-40">
           Save
         </button>

@@ -7,6 +7,7 @@ import { deleteRecipe, madeWith, saveRecipe } from "../domain/recipes";
 import { recentFoodIds, searchFoods } from "../domain/search";
 import { newId, type State } from "../domain/state";
 import type { Food, Recipe } from "../domain/types";
+import { genericIds, unsavedReference, useReference } from "../reference";
 import type { Commit } from "../store";
 import { FoodEditor } from "./FoodEditor";
 import { SearchInput, Star } from "./fields";
@@ -14,7 +15,7 @@ import { RecipeEditor } from "./RecipeEditor";
 
 type Props = { state: State; commit: Commit };
 
-/** Your recipes, then your foods: favourites, then by group, or search results while typing. */
+/** Your recipes, then your foods: favourites, then by group. Searching also finds the reference foods, which become yours once saved. */
 export function Foods({ state, commit }: Props) {
   const [query, setQuery] = useState("");
   const [onlyUnknown, setOnlyUnknown] = useState(false);
@@ -26,10 +27,16 @@ export function Foods({ state, commit }: Props) {
   const groups = useMemo(() => [...new Set(foods.map((food) => food.group).filter(Boolean))].sort(), [foods]);
   const uses = useMemo(() => usage(state), [state]);
   const recent = useMemo(() => recentFoodIds(state), [state]);
+  const reference = useReference();
+  const unsaved = useMemo(() => unsavedReference(reference, state.foods), [reference, state.foods]);
   const sections = useMemo((): [string, Food[]][] => {
     const shown = onlyUnknown ? incomplete : foods;
-    return query.trim() ? [["", searchFoods(shown, query, 200, recent)]] : byGroup(shown);
-  }, [foods, incomplete, onlyUnknown, query, recent]);
+    if (!query.trim()) return byGroup(shown);
+    return [
+      ["your foods", searchFoods(shown, query, 200, recent)],
+      ["reference foods", onlyUnknown ? [] : searchFoods(unsaved, query, 40, [], genericIds)],
+    ];
+  }, [foods, incomplete, onlyUnknown, query, recent, unsaved]);
 
   const all = useMemo(() => allFoods(state), [state]);
   const recipes = useMemo(() => {
@@ -89,7 +96,7 @@ export function Foods({ state, commit }: Props) {
         ([title, list]) =>
           list.length > 0 && (
             <section key={title}>
-              {title && <h2 className="mb-1 px-1 text-xs font-medium tracking-wide text-muted uppercase">{title}</h2>}
+              <h2 className="mb-1 px-1 text-xs font-medium tracking-wide text-muted uppercase">{title}</h2>
               <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
                 {list.map((food) => (
                   <li key={food.id}>
@@ -100,7 +107,7 @@ export function Foods({ state, commit }: Props) {
             </section>
           ),
       )}
-      {query.trim() && !sections[0][1].length && !recipes.length && <p className="py-6 text-center text-sm text-muted">No foods match “{query.trim()}”</p>}
+      {query.trim() && sections.every(([, list]) => !list.length) && !recipes.length && <p className="py-6 text-center text-sm text-muted">No foods match “{query.trim()}”</p>}
 
       <div className="page-actions fixed right-4 bottom-[calc(var(--tabs)+0.75rem)] left-4 z-[2] mx-auto grid max-w-md grid-cols-2 gap-2">
         <button onClick={() => setCooking(emptyRecipe())} className="rounded-2xl border border-line bg-surface py-3.5 font-medium shadow-lg">
@@ -113,6 +120,7 @@ export function Foods({ state, commit }: Props) {
       {editing && (
         <FoodEditor
           food={food}
+          saved={!!food && state.foods.has(food.id)}
           groups={groups}
           uses={food ? (uses.get(food.id) ?? 0) : 0}
           onSave={async (saved) => {

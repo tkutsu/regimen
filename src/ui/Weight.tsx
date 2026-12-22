@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { localDate, shiftDate } from "../domain/day";
 import type { State } from "../domain/state";
-import { daysBetween, phaseRuns, regionReading, stretches, weightSeries, type Reading, type Region, type Stretch } from "../domain/weight";
+import { daysBetween, lastDay, phaseRuns, regionReading, stretches, weightSeries, type Reading, type Region, type Stretch } from "../domain/weight";
 import type { Commit } from "../store";
 import { Cycle, Info, Segmented } from "./fields";
 import { useRemembered } from "./look";
@@ -19,7 +19,7 @@ const CONFIDENT = 150;
 const short = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 
 export function Weight({ state, commit, children }: Props) {
-  const today = localDate();
+  const end = lastDay(state, localDate());
   const [range, setRange] = useRemembered<keyof typeof RANGES>("weight.range", "3M", RANGE_NAMES);
   const [days, setDays] = useRemembered("weight.average", 7, AVERAGES);
   const [edges, setEdges] = useState<string[]>([]);
@@ -31,8 +31,8 @@ export function Weight({ state, commit, children }: Props) {
   };
   const picker = useRef<HTMLDivElement>(null);
   const series = useMemo(() => weightSeries(state, days), [state, days]);
-  const phases = useMemo(() => stretches(state, today), [state, today]);
-  const shown = series.filter((p) => daysBetween(p.date, today) < RANGES[range]);
+  const phases = useMemo(() => stretches(state, end), [state, end]);
+  const shown = series.filter((p) => daysBetween(p.date, end) < RANGES[range]);
   const bands = shown.length ? phaseRuns(state, shown[0].date, shown.at(-1)!.date) : [];
   const [from, to] = [...edges].sort();
   const region = useMemo(() => to && from !== to ? regionReading(state, from, to) : undefined, [state, from, to]);
@@ -48,7 +48,7 @@ export function Weight({ state, commit, children }: Props) {
   const onUse = (tdee: number) => commit({ type: "settings", settings: { tdee } });
 
   const latest = series.at(-1);
-  const weekAgo = series.findLast((p) => p.date <= shiftDate(today, -7));
+  const weekAgo = series.findLast((p) => p.date <= shiftDate(end, -7));
   const change = latest && weekAgo ? latest.avg - weekAgo.avg : undefined;
   const notes = <WeightNotes value={state.settings.weightNotes ?? ""} commit={commit} />;
 

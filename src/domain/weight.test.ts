@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { shiftDate } from "./day";
 import { defaultSettings, fold, stamp } from "./state";
 import type { Change, Food, Phase } from "./types";
-import { daysBetween, regionReading, stretches, weightSeries } from "./weight";
+import { daysBetween, lastDay, regionReading, stretches, weightSeries } from "./weight";
 
 const KCAL_PER_KG = defaultSettings.kcalPerKg;
 
@@ -55,6 +55,14 @@ describe("regionReading", () => {
   it("needs two weigh-ins", () => {
     expect(regionReading(steady, END, END)).toBeUndefined();
     expect(regionReading(steady, "2020-01-01", "2020-02-01")).toBeUndefined();
+  });
+});
+
+describe("lastDay", () => {
+  it("runs to a weigh-in entered ahead, else to today", () => {
+    const s = state({ type: "weight", date: "2026-10-01", kg: 80 }, { type: "weight", date: "2026-10-09", kg: 81 });
+    expect(lastDay(s, "2026-10-07")).toBe("2026-10-09");
+    expect(lastDay(s, "2026-10-10")).toBe("2026-10-10");
   });
 });
 

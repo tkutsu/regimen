@@ -57,6 +57,9 @@ export const daysBetween = (from: string, to: string) =>
 /** Each day from the first weigh-in on, with the kcal eaten on it; none when nothing was ticked as eaten. */
 type Log = { day: Day; kcal?: number }[];
 
+/** Today, or the latest weigh-in when one is entered ahead: the day the statistics run to. */
+export const lastDay = (state: State, today: string) => [today, ...state.weights.keys()].sort().at(-1)!;
+
 /** Phases from the first weigh-in to `to`, oldest first. */
 export function stretches(state: State, to: string): Stretch[] {
   const first = [...state.weights.keys()].sort()[0];
