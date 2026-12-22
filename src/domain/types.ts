@@ -205,6 +205,7 @@ export type Event = Meta &
     | { type: "entry.upsert"; entry: Entry; ifMissing?: true }
     | { type: "entry.delete"; entryId: string }
     | { type: "day.upsert"; day: Day }
+    /** 0 kg takes the day's weigh-in out; older builds would throw on a new event type for it. */
     | { type: "weight"; date: string; kg: number }
     | { type: "recipe.upsert"; recipe: Recipe }
     | { type: "recipe.delete"; recipeId: string }

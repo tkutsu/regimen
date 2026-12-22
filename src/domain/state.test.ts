@@ -120,6 +120,9 @@ describe("fold", () => {
     const next = applyEvents(state, [stamp({ type: "weight", date: "2026-10-31", kg: 68 }, "desktop")]);
     expect(next.weights.get("2026-10-31")).toBe(68);
     expect(state.weights.size).toBe(0);
+    const cleared = applyEvents(next, [stamp({ type: "weight", date: "2026-10-31", kg: 0 }, "desktop")]);
+    expect(cleared.weights.has("2026-10-31")).toBe(false);
+    expect(next.weights.get("2026-10-31")).toBe(68);
     expect(next.foods).toBe(state.foods);
   });
 

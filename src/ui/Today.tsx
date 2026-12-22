@@ -123,13 +123,13 @@ export function Today({ state, commit, date, onDate }: Props) {
           unit="kg"
           value={state.weights.get(date)}
           placeholder={trend?.toFixed(1)}
-          onCommit={(kg) => kg > 0 && commit({ type: "weight", date, kg })}
+          onCommit={(kg) => kg >= 0 && commit({ type: "weight", date, kg })}
         />
-        <NumberField label="steps" unit="k" value={day.steps / 1000} onCommit={(k) => setDay({ steps: Math.round(k * 1000) })} />
+        <NumberField label="steps" unit="k" value={day.steps / 1000 || undefined} placeholder="0" onCommit={(k) => setDay({ steps: Math.round(k * 1000) })} />
         {showExtras && (
           <>
-            <NumberField label="extra burned" unit="kcal" value={day.extraKcal} onCommit={(extraKcal) => setDay({ extraKcal })} hint="Calories burned today beyond your steps." />
-            <NumberField label="rollover" unit="kcal" value={day.rolloverKcal ?? 0} onCommit={(rolloverKcal) => setDay({ rolloverKcal })} hint="Calories moved from the previous day. Negative if you went over." />
+            <NumberField label="extra burned" unit="kcal" value={day.extraKcal || undefined} placeholder="0" onCommit={(extraKcal) => setDay({ extraKcal })} hint="Calories burned today beyond your steps." />
+            <NumberField label="rollover" unit="kcal" value={day.rolloverKcal || undefined} placeholder="0" onCommit={(rolloverKcal) => setDay({ rolloverKcal })} hint="Calories moved from the previous day. Negative if you went over." />
           </>
         )}
       </div>

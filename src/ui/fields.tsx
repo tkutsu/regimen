@@ -65,9 +65,10 @@ function useDraft(
   const commit = () => {
     if (draft === undefined) return;
     const text = draft.trim();
-    const parsed = text ? parse(text, value) : optional ? undefined : 0;
-    if (!text && optional && value !== undefined) onCommit(undefined);
-    else if (parsed !== undefined && parsed !== value) onCommit(parsed);
+    const blank = optional ? undefined : 0;
+    const next = text ? parse(text, value) : blank;
+    const understood = !text || next !== undefined;
+    if (understood && next !== (value ?? blank)) onCommit(next);
     setDraft(undefined);
   };
   return {

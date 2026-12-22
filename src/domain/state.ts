@@ -165,7 +165,8 @@ function apply(state: State, event: Event): void {
       state.days.set(event.day.date, event.day);
       break;
     case "weight":
-      state.weights.set(event.date, event.kg);
+      if (event.kg === 0) state.weights.delete(event.date);
+      else state.weights.set(event.date, event.kg);
       break;
     case "recipe.upsert":
       state.recipes.set(event.recipe.id, event.recipe);
