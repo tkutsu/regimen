@@ -75,6 +75,12 @@ pnpm test
 pnpm build
 ```
 
+The scripts that build the food catalogue have their own tests, run from `scripts/`:
+
+```sh
+python -m unittest test_build_reference
+```
+
 ### Build an Android APK
 
 Follow [Tauri's Android setup](https://v2.tauri.app/start/prerequisites/#android).
@@ -92,6 +98,9 @@ are signed for local use. Release builds (without `--debug`) read their signing 
 from `~/.local/share/android/regimen-release.properties` (`storeFile`, `keyAlias`,
 `password`). Without that file the APK is unsigned and won't install. Keep the key
 outside the repository.
+
+`python scripts/check_android_apk.py <apk>` checks that a release build kept the method
+Tauri calls at startup, which code shrinking can remove.
 
 ## Food data
 
