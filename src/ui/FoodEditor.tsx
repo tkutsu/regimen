@@ -4,7 +4,7 @@ import { LABELS, NUTRIENTS } from "../domain/nutrition";
 import { newId } from "../domain/state";
 import type { Food } from "../domain/types";
 import { Dialog } from "./Dialog";
-import { blurOnEnter, box, Heading, useSaving } from "./fields";
+import { BASIS_LOCKED, BasisPicker, blurOnEnter, box, Heading, useSaving } from "./fields";
 import { transition } from "./motion";
 
 type Props = {
@@ -14,6 +14,8 @@ type Props = {
   groups: string[];
   /** Entries, recipe ingredients and staples that use the food. */
   uses: number;
+  /** Amounts already written count by its basis, so that can't change. */
+  basisLocked: boolean;
   onSave: (food: Food) => Promise<void>;
   onDelete?: () => Promise<void>;
   onClose: () => void;
@@ -22,7 +24,7 @@ type Props = {
 const border = (text: string) => (Number.isNaN(readValue(text)) ? "border-bad" : "border-line");
 
 /** Edits a food, or creates one when none is given. Nothing is written until Save. */
-export function FoodEditor({ food, saved: mine, groups, uses, onSave, onDelete, onClose }: Props) {
+export function FoodEditor({ food, saved: mine, groups, uses, basisLocked, onSave, onDelete, onClose }: Props) {
   const [id] = useState(() => food?.id ?? newId());
   const [form, setForm] = useState(() => toForm(food));
   const [confirming, setConfirming] = useState(false);
@@ -74,18 +76,9 @@ export function FoodEditor({ food, saved: mine, groups, uses, onSave, onDelete, 
               onChange={(group) => patch({ group })}
               groups={groups}
             />
-            <div className="flex gap-1 rounded-xl bg-line/50 p-1 text-sm">
-              {(["100g", "item"] as const).map((basis) => (
-                <button
-                  key={basis}
-                  onClick={() => patch({ basis })}
-                  className={`rounded-lg px-3 ${form.basis === basis ? "bg-surface font-medium shadow-sm" : "text-muted"}`}
-                >
-                  {basis === "item" ? "per item" : "per 100 g"}
-                </button>
-              ))}
-            </div>
+            <BasisPicker value={form.basis} onChange={(basis) => patch({ basis })} locked={basisLocked} />
           </div>
+          {basisLocked && <p className="-mt-3 px-1 text-xs text-muted">{BASIS_LOCKED}</p>}
 
           <section>
             <Heading hint="blank = unknown">{form.basis === "item" ? "Per item" : "Per 100 g"}</Heading>

@@ -103,10 +103,14 @@ fn suggest_config(app: AppHandle) -> Config {
     }
 }
 
+/// Saves the folder and name, creating the folder when it's a new choice.
 #[tauri::command]
 fn save_config(app: AppHandle, config: Config) -> Result<(), String> {
     check_dir(&config.dir)?;
     check_device(&config.device)?;
+    if load_config(app.clone()).is_none_or(|saved| saved.dir != config.dir) {
+        store::create(&config.dir)?;
+    }
     let path = config_path(&app)?;
     fs::create_dir_all(path.parent().unwrap()).map_err(err)?;
     fs::write(path, serde_json::to_string_pretty(&config).map_err(err)?).map_err(err)
@@ -138,14 +142,18 @@ async fn inspect_dir(app: AppHandle, dir: String) -> Result<Folder, String> {
 
 /// Reads every device's raw event log and check-in; parsing and merging them happen in
 /// the frontend. Opening the app checks this device in first. Reloads that a changed log
-/// triggers don't, so the check-in isn't rewritten (and synced) every few seconds.
+/// triggers don't, so the check-in isn't rewritten (and synced) every few seconds. A check-in
+/// that can't be written (a full disk) doesn't stop the logs from being read.
 #[tauri::command]
 async fn load_folder(app: AppHandle, dir: String, device: String, check_in: bool) -> Result<Loaded, String> {
     check_device(&device)?;
+    if store::list(&app, &dir, "events").await?.is_none() {
+        return Err("the folder isn't there. It may have moved, or its drive isn't mounted".into());
+    }
     if check_in {
         let seen = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(err)?.as_secs();
         let me = Device { name: device.clone(), platform: store::PLATFORM.into(), dir: dir.clone(), seen };
-        store::write(&app, &dir, "devices", &format!("{device}.json"), &serde_json::to_string(&me).map_err(err)?, false).await?;
+        let _ = store::write(&app, &dir, "devices", &format!("{device}.json"), &serde_json::to_string(&me).map_err(err)?, false).await;
     }
 
     // Taken before reading: a file that changes in between changes the next fingerprint too.

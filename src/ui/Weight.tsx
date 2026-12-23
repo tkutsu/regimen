@@ -3,7 +3,7 @@ import { localDate, shiftDate } from "../domain/day";
 import type { State } from "../domain/state";
 import { daysBetween, lastDay, phaseRuns, regionReading, stretches, weightSeries, type Reading, type Region, type Stretch } from "../domain/weight";
 import type { Commit } from "../store";
-import { Cycle, Info, Segmented } from "./fields";
+import { Cycle, Info, Segmented, useTextDraft } from "./fields";
 import { useRemembered } from "./look";
 import { TrendChart } from "./TrendChart";
 
@@ -110,17 +110,8 @@ export function Weight({ state, commit, children }: Props) {
   );
 }
 
-/** Saves notes on blur, keeping the draft if writing fails or typing continues during a save. */
 function WeightNotes({ value, commit }: { value: string; commit: Commit }) {
-  const [draft, setDraft] = useState<string>();
-  const save = async () => {
-    if (draft === undefined || draft === value) return;
-    const notes = draft;
-    if (await commit({ type: "settings", settings: { weightNotes: notes } })) {
-      setDraft((current) => current === notes ? undefined : current);
-    }
-  };
-
+  const draft = useTextDraft(value, (weightNotes) => commit({ type: "settings", settings: { weightNotes } }));
   return (
     <section>
       <h2 className="mb-1 text-xs font-medium tracking-wide text-muted uppercase">
@@ -131,9 +122,7 @@ function WeightNotes({ value, commit }: { value: string; commit: Commit }) {
       <textarea
         id="weight-notes"
         aria-label="Weight notes"
-        value={draft ?? value}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={save}
+        {...draft}
         placeholder="Add your weight and progress notes..."
         aria-describedby="weight-notes-hint"
         className="block w-full rounded-2xl border border-line bg-surface p-4 text-sm outline-none placeholder:text-muted/60 focus:border-accent"

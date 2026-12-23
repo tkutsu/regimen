@@ -93,12 +93,12 @@ export function newestFirst(sessions: Iterable<Session>): Session[] {
 
 /**
  * The sets of an exercise done the last time it was trained, in any workout. With `before`,
- * only sessions older than that one count, so a past session shows what came before it.
+ * only sessions before that date count, so a past day shows what came before it.
  * `sessions` is newest first.
  */
 export function lastSets(sessions: Session[], exerciseId: string, before?: string): SetLog[] {
-  const from = before ? sessions.findIndex((session) => session.id === before) + 1 : 0;
-  for (const session of sessions.slice(from)) {
+  for (const session of sessions) {
+    if (before && session.date >= before) continue;
     const done = session.sets.filter((set) => set.exerciseId === exerciseId && set.done);
     if (done.length) return done;
   }
@@ -193,6 +193,20 @@ export function merge(session: Session, more: Session): Session {
     sets: [...session.sets, ...more.sets],
     ...(linked.length && { linked }),
     ...(note && { note }),
+  };
+}
+
+/**
+ * `session` with the set `before` had at `i` put back, and what was logged since kept. An
+ * exercise whose last set it was goes back into its superset too.
+ */
+export function restoreSet(session: Session, before: Session, i: number): Session {
+  const { exerciseId } = before.sets[i];
+  const left = !session.sets.some((set) => set.exerciseId === exerciseId) && before.linked?.includes(exerciseId);
+  return {
+    ...session,
+    sets: session.sets.toSpliced(i, 0, before.sets[i]),
+    ...(left && { linked: [...(session.linked ?? []), exerciseId] }),
   };
 }
 

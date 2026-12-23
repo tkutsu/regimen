@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Food } from "./domain/types";
-import { copiedFrom, useReference } from "./reference";
+import { copiedFrom, unsavedReference, useReference } from "./reference";
 import { searchFoods } from "./domain/search";
 
 const setFoods = vi.hoisted(() => vi.fn());
@@ -28,6 +28,13 @@ describe("copiedFrom", () => {
   it("leaves the row pickable when the food is per item", () => {
     expect(copiedFrom(food("source: USDA FDC 174915", "item"))).toBeUndefined();
   });
+});
+
+it("offers a deleted reference food again, as you had it", () => {
+  const row = { ...food("source: USDA FDC 1"), id: "usda-1" };
+  const mine = { ...row, name: "my kiwi", kcal: 65 };
+  expect(unsavedReference([row], new Map([[mine.id, mine]]))).toEqual([]);
+  expect(unsavedReference([row], new Map([[mine.id, { ...mine, archived: true }]]))).toEqual([mine]);
 });
 
 it("loads variant notes and searchable aliases while preserving source identity and unknown nutrients", async () => {

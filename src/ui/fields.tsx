@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import type { Food } from "../domain/types";
 
 /** A search field with an inline clear button that returns focus to the input. */
 export function SearchInput({ value, onChange, placeholder, label = "Search foods", autoFocus, onKeyDown, className = "" }: {
@@ -222,6 +223,19 @@ export function TextInput({ value, onCommit, placeholder, className = "", "aria-
   );
 }
 
+/**
+ * A note that saves on blur. Until it's typed in it follows the saved value, and it keeps
+ * what was typed if saving fails or typing goes on during the save.
+ */
+export function useTextDraft(value: string, onSave: (text: string) => Promise<boolean>) {
+  const [draft, setDraft] = useState<string>();
+  const save = async () => {
+    if (draft === undefined) return;
+    if (draft === value || (await onSave(draft))) setDraft((current) => (current === draft ? undefined : current));
+  };
+  return { value: draft ?? value, onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => setDraft(e.target.value), onBlur: save };
+}
+
 /** A circle that fills with the accent and a black tick when done. */
 export function Tick({ done, label, onClick, onPointerDown, className = "size-5" }: { done: boolean; label: string; onClick: () => void; onPointerDown?: () => void; className?: string }) {
   return (
@@ -288,10 +302,10 @@ export function Heading({ hint, children }: { hint?: string; children: React.Rea
   );
 }
 
-type SegmentedProps<T> = { options: readonly T[]; value: T; onChange: (value: T) => void; label: (value: T) => string; className?: string };
+type SegmentedProps<T> = { options: readonly T[]; value: T; onChange: (value: T) => void; label: (value: T) => string; className?: string; disabled?: boolean };
 
 /** A row of exclusive choices; the chosen one shows pressed. */
-export function Segmented<T extends string | number>({ options, value, onChange, label, className = "" }: SegmentedProps<T>) {
+export function Segmented<T extends string | number>({ options, value, onChange, label, className = "", disabled }: SegmentedProps<T>) {
   return (
     <div className={`flex gap-1 rounded-xl bg-line/50 p-1 ${className}`}>
       {options.map((option) => (
@@ -299,7 +313,8 @@ export function Segmented<T extends string | number>({ options, value, onChange,
           key={option}
           onClick={() => onChange(option)}
           aria-pressed={value === option}
-          className={`flex-1 rounded-lg py-1 ${value === option ? "bg-surface font-medium shadow-sm" : "text-muted"}`}
+          disabled={disabled}
+          className={`flex-1 rounded-lg py-1 transition-colors disabled:opacity-60 ${value === option ? "bg-surface font-medium shadow-sm" : "text-muted"}`}
         >
           {label(option)}
         </button>
@@ -308,8 +323,19 @@ export function Segmented<T extends string | number>({ options, value, onChange,
   );
 }
 
+/** What a food's or recipe's values are for. */
+export function BasisPicker({ value, onChange, locked }: { value: Food["basis"]; onChange: (basis: Food["basis"]) => void; locked: boolean }) {
+  return (
+    <Segmented options={["100g", "item"] as const} value={value} onChange={onChange} disabled={locked}
+      label={(basis) => (basis === "item" ? "per item" : "per 100 g")} className="text-sm [&>button]:flex-auto [&>button]:px-3 [&>button]:py-2" />
+  );
+}
+
+/** Why the basis can't change. */
+export const BASIS_LOCKED = "It's planned or used by amount, so it can't switch between grams and items. Make a new one for that.";
+
 /** A rarely changed choice inside a line of text: each tap steps to the next option. */
-export function Cycle<T extends string | number>({ options, value, onChange, label }: Omit<SegmentedProps<T>, "className">) {
+export function Cycle<T extends string | number>({ options, value, onChange, label }: Omit<SegmentedProps<T>, "className" | "disabled">) {
   const next = options[(options.indexOf(value) + 1) % options.length];
   return (
     <button onClick={() => onChange(next)} aria-label={`${label(value)}. Change to ${label(next)}`} className="text-accent underline decoration-accent/40 decoration-dotted underline-offset-4">

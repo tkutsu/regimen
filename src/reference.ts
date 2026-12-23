@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NUTRIENTS } from "./domain/nutrition";
+import { isYours, NUTRIENTS } from "./domain/nutrition";
 import type { Food } from "./domain/types";
 
 type Row = [source: string, id: string, name: string, group: string, kcal: number, ...values: (number | null)[]];
@@ -46,10 +46,18 @@ export function useReference(): Food[] {
   return foods;
 }
 
-/** The reference foods not among yours yet, neither under their own id nor as a copy. */
+/**
+ * The reference foods not among yours, neither under their own id nor as a copy. One you
+ * deleted is offered as you had it, so picking it again leaves the days that ate it alone.
+ */
 export function unsavedReference(reference: Food[], foods: Map<string, Food>): Food[] {
   const copied = new Set([...foods.values()].filter((food) => !food.archived).map(copiedFrom));
-  return reference.filter((food) => !foods.has(food.id) && !copied.has(food.id));
+  return reference
+    .filter((food) => !isYours(foods, food.id) && !copied.has(food.id))
+    .map((food) => {
+      const { archived: _, ...mine } = foods.get(food.id) ?? food;
+      return mine;
+    });
 }
 
 export const sourceOf = (food: Food) => LABELS[food.id.split("-")[0]];

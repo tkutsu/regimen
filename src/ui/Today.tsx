@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { countedFood, dayOf, entriesOn, intake, listedEntries, localDate, missingStaples, ratesOn, shiftDate, targets, toggleDone, trendWeight } from "../domain/day";
-import { allFoods, entryFood, parseAmount, pickableFoods, scale, toggleFav, usedName } from "../domain/nutrition";
+import { allFoods, entryFood, isYours, parseAmount, pickableFoods, scale, toggleFav, usedName } from "../domain/nutrition";
 import { currentVersion } from "../domain/recipes";
 import { recentFoodIds } from "../domain/search";
 import { newId, type State } from "../domain/state";
 import type { Change, Day, Entry, Food, Nutrients, Phase, Variant } from "../domain/types";
 import type { Commit } from "../store";
-import { NumberField, Tick } from "./fields";
+import { NumberField, Segmented, Tick } from "./fields";
 import { FoodPicker } from "./FoodPicker";
 import { DateNav } from "./Header";
 import { transition } from "./motion";
@@ -18,7 +18,8 @@ import { useOfferUndo } from "./undo";
 type Props = { state: State; commit: Commit; date: string; onDate: (date: string) => void };
 
 export function Today({ state, commit, date, onDate }: Props) {
-  const [picking, setPicking] = useState(false);
+  // The id the picked food's entry gets, so adding it again after a failed save writes the same one.
+  const [picking, setPicking] = useState<string>();
   // The phase changes rarely, so its control opens from the line under the date.
   const [phasing, setPhasing] = useState(false);
   const [extras, setExtras] = useState(false);
@@ -35,7 +36,12 @@ export function Today({ state, commit, date, onDate }: Props) {
   const entries = listedEntries(state, date);
   // Planned and eaten foods each reorder among themselves; ticking moves one between them.
   const saveOrder = (next: Entry[]) =>
-    commit(...next.flatMap((entry, order): Change[] => (entry.order === order ? [] : [{ type: "entry.upsert", entry: { ...entry, order } }])));
+    commit((state) =>
+      next.flatMap(({ id }, order): Change[] => {
+        const entry = state.entries.get(id);
+        return !entry || entry.order === order ? [] : [{ type: "entry.upsert", entry: { ...entry, order } }];
+      }),
+    );
   const planned = useReorder(entries.filter((entry) => !entry.done), (entry) => entry.id, saveOrder);
   const eaten = useReorder(entries.filter((entry) => entry.done), (entry) => entry.id, saveOrder);
   const holdList = useCallback(
@@ -62,18 +68,17 @@ export function Today({ state, commit, date, onDate }: Props) {
 
   // Built on the newest day, so a field committed by tapping another control isn't lost to it.
   const setDay = (patch: Partial<Day>) => commit((state) => [{ type: "day.upsert", day: { ...dayOf(state, date), ...patch } }]);
-  const putEntry = async (entry: Entry) => {
-    if (entry.amount > 0) return commit({ type: "entry.upsert", entry });
-    const before = state.entries.get(entry.id);
-    if ((await commit({ type: "entry.delete", entryId: entry.id })) && before) {
-      offerUndo(`Removed ${usedName(entryFood(before, foods))}`, { type: "entry.upsert", entry: before });
+  const setAmount = async (entry: Entry, amount: number) => {
+    if (amount > 0) return commit((state) => [{ type: "entry.upsert", entry: { ...(state.entries.get(entry.id) ?? entry), amount } }]);
+    if (await commit({ type: "entry.delete", entryId: entry.id })) {
+      offerUndo(`Removed ${usedName(entryFood(entry, foods))}`, { type: "entry.upsert", entry });
     }
   };
   const add = async (food: Food, amount: number, done: boolean, variant?: Variant) => {
-    const entry = { id: newId(), date, foodId: food.id, amount, done, variant: variant?.name, factor: variant?.factor };
+    const entry = { id: picking ?? newId(), date, foodId: food.id, amount, done, variant: variant?.name, factor: variant?.factor };
     // A reference-table food becomes one of yours, synced like any other.
-    const save: Change[] = foods.has(food.id) ? [] : [{ type: "food.upsert", food }];
-    if (await commit(...save, { type: "entry.upsert", entry })) setPicking(false);
+    const save: Change[] = isYours(foods, food.id) ? [] : [{ type: "food.upsert", food }];
+    if (await commit(...save, { type: "entry.upsert", entry })) setPicking(undefined);
   };
   const tick = (entry: Entry) =>
     commit((state) => toggleDone(state, state.entries.get(entry.id) ?? entry).map((entry): Change => ({ type: "entry.upsert", entry })));
@@ -97,21 +102,16 @@ export function Today({ state, commit, date, onDate }: Props) {
           </svg>
         </button>
         {phasing && (
-          <div className="rise mt-2 flex gap-1 rounded-xl bg-line/50 p-1 text-sm">
-            {(["cut", "maintain", "bulk"] as Phase[]).map((phase) => (
-              <button
-                key={phase}
-                onClick={() => {
-                  setDay({ phase, offset: undefined });
-                  transition(() => setPhasing(false));
-                }}
-                aria-pressed={day.phase === phase}
-                className={`min-h-9 flex-1 rounded-lg capitalize transition-colors ${day.phase === phase ? "bg-surface font-medium shadow-sm" : "text-muted"}`}
-              >
-                {phase}
-              </button>
-            ))}
-          </div>
+          <Segmented<Phase>
+            options={["cut", "maintain", "bulk"]}
+            value={day.phase}
+            onChange={(phase) => {
+              setDay({ phase, offset: undefined });
+              transition(() => setPhasing(false));
+            }}
+            label={(phase) => phase}
+            className="rise mt-2 text-sm capitalize [&>button]:min-h-9"
+          />
         )}
       </div>
 
@@ -141,7 +141,7 @@ export function Today({ state, commit, date, onDate }: Props) {
 
       <ul ref={holdList} className="flow overflow-hidden rounded-2xl border border-line bg-surface">
         {[planned, eaten].flatMap((group) =>
-          group.shown.map((entry) => <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onChange={putEntry} onTick={tick} reorder={group} />),
+          group.shown.map((entry) => <EntryRow key={entry.id} entry={entry} food={rowFood(entry)} shown={shown} onAmount={setAmount} onTick={tick} reorder={group} />),
         )}
         {onlyStaples && (entries.length === 0 || yesterday.length > 0) && (
           <li className="flex items-center justify-between px-4 py-3 text-sm text-muted">
@@ -157,7 +157,7 @@ export function Today({ state, commit, date, onDate }: Props) {
 
       <button
         data-enter
-        onClick={() => setPicking(true)}
+        onClick={() => setPicking(newId())}
         className="page-actions fixed right-4 bottom-[calc(var(--tabs)+0.75rem)] left-4 z-[2] mx-auto max-w-md rounded-2xl bg-accent py-3.5 font-medium text-bg shadow-lg"
       >
         Add food
@@ -169,7 +169,7 @@ export function Today({ state, commit, date, onDate }: Props) {
           containers={state.settings.containers}
           onAdd={add}
           onToggleFav={(food) => commit((state) => toggleFav(state, food.id))}
-          onClose={() => setPicking(false)}
+          onClose={() => setPicking(undefined)}
         />
       )}
     </div>
@@ -180,14 +180,14 @@ type RowProps = {
   entry: Entry;
   food?: Food;
   shown?: keyof Nutrients;
-  onChange: (entry: Entry) => void;
+  onAmount: (entry: Entry, amount: number) => void;
   onTick: (entry: Entry) => void;
   /** The row's group, which it's dragged within by its handle or by holding its name. */
   reorder: ReturnType<typeof useReorder<Entry>>;
 };
 
 /** An entry's food and amount, or with `shown`, its share of that total. */
-function EntryRow({ entry, food, shown, onChange, onTick, reorder }: RowProps) {
+function EntryRow({ entry, food, shown, onAmount, onTick, reorder }: RowProps) {
   const [open, setOpen] = useState(false);
   const unit = food?.basis === "item" ? "×" : "g";
   return (
@@ -209,7 +209,7 @@ function EntryRow({ entry, food, shown, onChange, onTick, reorder }: RowProps) {
             </span>
           )}
         </button>
-        <button onClick={() => onChange({ ...entry, amount: 0 })} aria-label={`Remove ${food?.name ?? "food"}`} className="-my-2 -mr-2 grid size-10 shrink-0 place-items-center text-muted">
+        <button onClick={() => onAmount(entry, 0)} aria-label={`Remove ${food?.name ?? "food"}`} className="-my-2 -mr-2 grid size-10 shrink-0 place-items-center text-muted">
           ×
         </button>
       </div>
@@ -218,7 +218,7 @@ function EntryRow({ entry, food, shown, onChange, onTick, reorder }: RowProps) {
           amount={entry.amount}
           unit={unit}
           onCommit={(amount) => {
-            onChange({ ...entry, amount });
+            onAmount(entry, amount);
             setOpen(false);
           }}
         />

@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { LABELS, NUTRIENTS, parseAmount, recipeAsFood, recipeTotals, scale, usedName } from "../domain/nutrition";
+import { isYours, LABELS, NUTRIENTS, parseAmount, recipeAsFood, recipeTotals, scale, usedName } from "../domain/nutrition";
 import { fromRecipeForm, toRecipeForm, type RecipeForm } from "../domain/recipeForm";
 import type { Container, Food, Nutrients, Recipe } from "../domain/types";
 import { Dialog } from "./Dialog";
 import { KeywordsField, ValueFields } from "./FoodEditor";
 import { FoodPicker } from "./FoodPicker";
-import { blurOnEnter, box, Heading, useSaving } from "./fields";
+import { BASIS_LOCKED, BasisPicker, blurOnEnter, box, Heading, useSaving } from "./fields";
 import { transition } from "./motion";
 
 type Props = {
@@ -21,6 +21,8 @@ type Props = {
   containers: Container[];
   /** Entries, staples and recipes that use this recipe. */
   uses: number;
+  /** Amounts already written count by its basis, so that can't change. */
+  basisLocked: boolean;
   /** `added` are reference foods picked as ingredients, to become yours with the recipe. */
   onSave: (recipe: Recipe, added: Food[]) => Promise<void>;
   onDelete: () => Promise<void>;
@@ -33,7 +35,7 @@ type Props = {
  * Without ingredients, the values are written by hand.
  */
 export function RecipeEditor(props: Props) {
-  const { recipe, saved, recentIds, containers, uses, onSave, onDelete, onToggleFav, onClose } = props;
+  const { recipe, saved, recentIds, containers, uses, basisLocked, onSave, onDelete, onToggleFav, onClose } = props;
   const [form, setForm] = useState(() => toRecipeForm(recipe));
   const [picking, setPicking] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -86,17 +88,9 @@ export function RecipeEditor(props: Props) {
 
           <KeywordsField value={form.keywords} onChange={(keywords) => patch({ keywords })} />
 
-          <div className="flex gap-1 self-start rounded-xl bg-line/50 p-1 text-sm">
-            {(["100g", "item"] as const).map((basis) => (
-              <button
-                key={basis}
-                onClick={() => patch({ basis })}
-                aria-pressed={form.basis === basis}
-                className={`rounded-lg px-3 py-2 ${form.basis === basis ? "bg-surface font-medium shadow-sm" : "text-muted"}`}
-              >
-                {basis === "item" ? "per item" : "per 100 g"}
-              </button>
-            ))}
+          <div className="flex flex-col items-start gap-2">
+            <BasisPicker value={form.basis} onChange={(basis) => patch({ basis })} locked={basisLocked} />
+            {basisLocked && <p className="px-1 text-xs text-muted">{BASIS_LOCKED}</p>}
           </div>
 
           <section>
@@ -259,7 +253,7 @@ export function RecipeEditor(props: Props) {
           containers={containers}
           addLabel="Add ingredient"
           onAdd={(food, amount, _, variant) => {
-            if (!props.foods.has(food.id) && !picked.some((p) => p.id === food.id)) setPicked([...picked, food]);
+            if (!isYours(props.foods, food.id) && !picked.some((p) => p.id === food.id)) setPicked([...picked, food]);
             patch({ ingredients: [...form.ingredients, {
               foodId: food.id,
               amount: String(Math.round(amount * 10) / 10),

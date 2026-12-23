@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyEvents, fold, parseLogs, stamp, type State } from "./domain/state";
+import { applyEvents, fold, notReplaced, parseLogs, stamp, stampAfter, type State } from "./domain/state";
 import type { Change, Event } from "./domain/types";
 import { transition } from "./ui/motion";
 
@@ -20,7 +20,7 @@ export type Peers = { devices: Device[]; synced: boolean | null };
  */
 export type Commit = (...changes: (Change | ((state: State) => Change[]))[]) => Promise<boolean>;
 
-/** A write that failed, kept to try again. */
+/** Every change that failed to save, kept to try again unless a later save replaces it. */
 export type SaveError = { message: string; changes: Change[] };
 
 type Loaded = Peers & { logs: string[]; fingerprint: string };
@@ -68,7 +68,11 @@ export function useRegimen() {
     setState(next);
   }, []);
   /** What was read, with everything written since and what's still being written. */
-  const refold = useCallback(() => show(fold(parseLogs(logs.current, [...written.current, ...pending.current]))), [show]);
+  const refold = useCallback(() => {
+    const events = parseLogs(logs.current, [...written.current, ...pending.current]);
+    stampAfter(events);
+    show(fold(events));
+  }, [show]);
 
   const reload = useCallback(
     async (checkIn = true) => {
@@ -143,7 +147,7 @@ export function useRegimen() {
       const saved = await write.then(
         () => true,
         (e) => {
-          setSaveError({ message: String(e), changes });
+          setSaveError((failed) => ({ message: String(e), changes: [...notReplaced(failed?.changes ?? [], changes), ...changes] }));
           return false;
         },
       );
@@ -153,6 +157,10 @@ export function useRegimen() {
         return false;
       }
       written.current.push(...events);
+      setSaveError((failed) => {
+        const left = notReplaced(failed?.changes ?? [], changes);
+        return failed && left.length ? { ...failed, changes: left } : undefined;
+      });
       await shown;
       return true;
     },
@@ -184,5 +192,9 @@ export function useRegimen() {
     [config, reload, show],
   );
 
-  return { config, state, peers, error, saveError, reload, commit, retrySave, dismissSaveError: () => setSaveError(undefined), saveConfig };
+  return {
+    config, state, peers, error, saveError, reload, commit, retrySave, saveConfig,
+    dismissError: () => setError(undefined),
+    dismissSaveError: () => setSaveError(undefined),
+  };
 }

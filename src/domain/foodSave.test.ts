@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { intake } from "./day";
-import { saveFood } from "./foodSave";
+import { basisInUse, saveFood } from "./foodSave";
 import { applyEvents, fold, stamp, type State } from "./state";
 import type { Change, Food, Recipe } from "./types";
 
@@ -39,5 +39,20 @@ describe("saving a food", () => {
   it("writes only the food when nothing it counts by changed", () => {
     const renamed = { ...oats, name: "Rolled oats", fav: true };
     expect(saveFood(state, renamed, today)).toEqual([{ type: "food.upsert", food: renamed }]);
+  });
+});
+
+describe("basisInUse", () => {
+  it("holds for amounts from today on, recipes and staples, not for earlier days", () => {
+    expect(basisInUse(state, oats.id, today)).toBe(true);
+    expect(basisInUse(state, milk.id, today)).toBe(false);
+    expect(basisInUse(state, oats.id, "2026-11-08")).toBe(true); // in the porridge
+    const planned = applyEvents(state, [stamp({ type: "settings", settings: { staples: [{ id: "s", foodId: milk.id, amount: 200, from: today }] } }, "desktop")]);
+    expect(basisInUse(planned, milk.id, today)).toBe(true);
+  });
+
+  it("lets a recipe inside another change, as its old version stays there", () => {
+    const nested = applyEvents(state, [stamp({ type: "recipe.upsert", recipe: { ...porridge, id: "bowl", ingredients: [{ foodId: porridge.id, amount: 1 }] } }, "desktop")]);
+    expect(basisInUse(nested, porridge.id, today)).toBe(false);
   });
 });

@@ -84,6 +84,9 @@ export function recipeAsFood(recipe: Recipe, foods: Map<string, Food>): Food {
 /** A food's name where it's already used, marked once it has been deleted. */
 export const usedName = (food?: Food) => (food ? `${food.name}${food.archived ? " (deleted)" : ""}` : "unknown food");
 
+/** Whether the food is in your list; a deleted one isn't, though what used it still finds it. */
+export const isYours = (foods: Map<string, Food>, id: string) => foods.has(id) && !foods.get(id)!.archived;
+
 /** What a food counts by: its basis and the nutrients it knows. */
 export function countsOf(food: Food): Frozen {
   const counts: Frozen = { basis: food.basis, kcal: food.kcal };
@@ -132,8 +135,8 @@ export function allFoods(state: Pick<State, "foods" | "recipes">): Map<string, F
 }
 
 /**
- * Foods supplied to pickers, except frozen old recipe versions. Archived foods stay in
- * this map so reference searches exclude them; the picker hides them from its lists.
+ * Foods supplied to pickers, except frozen old recipe versions. Archived foods stay in this
+ * map so a reference search can bring yours back; the picker hides them from its lists.
  */
 export function pickableFoods(state: State): Map<string, Food> {
   const foods = allFoods(state);

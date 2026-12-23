@@ -3,6 +3,16 @@ import type { State } from "./state";
 import type { Change, Food } from "./types";
 
 /**
+ * Whether amounts written for the food still count from today on: 150 g would turn into 150 items
+ * if its basis changed. Earlier days are frozen, and so is a recipe's old version inside another.
+ */
+export function basisInUse(state: State, foodId: string, today: string): boolean {
+  const planned = [...[...state.entries.values()].filter((entry) => entry.date >= today), ...state.settings.staples];
+  const ingredients = state.recipes.has(foodId) ? [] : [...state.recipes.values()].flatMap((recipe) => recipe.ingredients);
+  return [...planned, ...ingredients].some((use) => use.foodId === foodId);
+}
+
+/**
  * Saves a food without changing days before today: an entry there that would count
  * differently, directly or through a recipe, keeps the values it counted by.
  */

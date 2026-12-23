@@ -172,7 +172,11 @@ export function SyncForm({ saved, initial, action, onSave }: Props) {
   ) : folder ? (
     <>
       {!folder.exists ? (
-        <Note>Doesn't exist yet. It's created when you start.</Note>
+        saved?.dir === path ? (
+          <Note bad>It isn't there. If it moved, enter its new path; if its drive isn't mounted, mount it and try again.</Note>
+        ) : (
+          <Note>Doesn't exist yet. It's created when you {saved ? "save" : "start"}.</Note>
+        )
       ) : !folder.logs.length ? (
         <Note>No logs here yet, so you start fresh.</Note>
       ) : (

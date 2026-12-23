@@ -3,6 +3,7 @@ import { localDate, shiftDate } from "../domain/day";
 import { newId, type State } from "../domain/state";
 import { merge, newestFirst, startSession, workoutOn } from "../domain/training";
 import type { Session, Workout } from "../domain/types";
+import { daysBetween } from "../domain/weight";
 import type { Commit } from "../store";
 import { Calendar } from "./Calendar";
 import { DayWorkout } from "./DayWorkout";
@@ -32,7 +33,12 @@ export function Training({ state, commit, date, onDate: go }: Props) {
   const put = (change: (session: Session) => Session) =>
     commit((state) => [{ type: "session.upsert", session: change(state.sessions.get(day.id) ?? day) }]);
   const clear = async () => {
-    if (await commit({ type: "session.delete", sessionId: day.id })) offerUndo(`Cleared ${dayLabel(date, today)}'s workout`, { type: "session.upsert", session: day });
+    if (await commit({ type: "session.delete", sessionId: day.id })) {
+      offerUndo(`Cleared ${dayLabel(date, today)}'s workout`, (state) => {
+        const since = state.sessions.get(day.id);
+        return [{ type: "session.upsert", session: since ? { ...merge(day, since), name: day.name } : day }];
+      });
+    }
   };
 
   return (
@@ -111,8 +117,6 @@ export function Training({ state, commit, date, onDate: go }: Props) {
     </div>
   );
 }
-
-const daysBetween = (date: string, today: string) => Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
 
 function ago(date: string, today: string) {
   const days = daysBetween(date, today);

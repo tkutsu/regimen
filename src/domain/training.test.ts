@@ -11,6 +11,7 @@ import {
   muscleSets,
   newestFirst,
   planExercise,
+  restoreSet,
   startSession,
   summarize,
   supersets,
@@ -175,9 +176,10 @@ describe("lastSets", () => {
     expect(lastSets(sessions, "row")).toEqual([]);
   });
 
-  it("only looks at older sessions when opening a past one", () => {
-    expect(lastSets(sessions, "bench", "b")[0].kg).toBe(55);
-    expect(lastSets(sessions, "bench", "a")).toEqual([]);
+  it("only looks at sessions before the day, with or without one of its own", () => {
+    expect(lastSets(sessions, "bench", "2026-10-27")[0].kg).toBe(55);
+    expect(lastSets(sessions, "bench", "2026-10-20")).toEqual([]);
+    expect(lastSets(sessions, "bench", "2026-10-22")[0].kg).toBe(55);
   });
 
   it("orders the same day by when each was started", () => {
@@ -310,5 +312,20 @@ describe("fold", () => {
     expect(state.workouts.size).toBe(0);
     expect(state.sessions.get("s")!.sets[0].done).toBe(true);
     expect(usedExercises(state)).toEqual(new Set(["bench"]));
+  });
+});
+
+describe("restoreSet", () => {
+  const before: Session = { ...session("a", "2026-10-27", [set("bench", 8, 60), set("row", 8, 50), set("row", 7, 50)]), linked: ["row"] };
+
+  it("puts the set back where it was and keeps what was logged since", () => {
+    const since = { ...before, sets: [set("bench", 8, 60), set("row", 9, 55)] };
+    expect(restoreSet(since, before, 1).sets).toEqual([set("bench", 8, 60), set("row", 8, 50), set("row", 9, 55)]);
+    expect(restoreSet({ ...since, linked: undefined }, before, 1).linked).toBeUndefined();
+  });
+
+  it("puts an exercise's only set back into its superset", () => {
+    const since = { ...before, sets: [set("bench", 8, 60)], linked: undefined };
+    expect(restoreSet(since, before, 1).linked).toEqual(["row"]);
   });
 });

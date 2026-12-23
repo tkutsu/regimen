@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { LABELS, NUTRIENTS, parseAmount, scale } from "../domain/nutrition";
+import { isYours, LABELS, NUTRIENTS, parseAmount, scale } from "../domain/nutrition";
 import { searchFoods } from "../domain/search";
 import type { Container, Food, Variant } from "../domain/types";
 import { genericIds, sourceOf, unsavedReference, useReference } from "../reference";
@@ -88,7 +88,7 @@ export function FoodPicker({ foods, recentIds, containers, onAdd, onToggleFav, o
                   <ul>
                     {list.map((food) => (
                       <li key={food.id}>
-                        <FoodRow food={food} onPick={() => setPicked(food)} onToggleFav={foods.has(food.id) ? () => onToggleFav(food) : undefined} />
+                        <FoodRow food={food} onPick={() => setPicked(food)} onToggleFav={isYours(foods, food.id) ? () => onToggleFav(food) : undefined} />
                       </li>
                     ))}
                   </ul>

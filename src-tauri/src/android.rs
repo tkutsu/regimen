@@ -31,6 +31,11 @@ pub async fn pick(app: &AppHandle) -> Result<Option<String>, String> {
     call(app, "pick", json!({})).await
 }
 
+/// The picker only returns folders that exist.
+pub fn create(_: &str) -> Result<(), String> {
+    Ok(())
+}
+
 /// A picked folder always exists, so this is never `None`.
 pub async fn list(app: &AppHandle, dir: &str, sub: &str) -> Result<Option<Vec<String>>, String> {
     call(app, "list", json!({ "dir": dir, "sub": sub })).await.map(Some)

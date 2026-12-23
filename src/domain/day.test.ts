@@ -131,6 +131,14 @@ describe("intake", () => {
     expect(intake(s, "2026-10-31").sugar).toBeCloseTo(10 + 8 + 20);
     s.settings = { ...s.settings, freeSugarsOnly: true };
     expect(intake(s, "2026-10-31").sugar).toBeCloseTo(8 + 10);
+    for (const name of ["Milk, whole, pasteurised", "Cheese, pasteurized process", "Raspberries, frozen, unsweetened", "nectarine"]) {
+      s.foods.set("apple", { ...apple, name });
+      expect(intake(s, "2026-10-31").sugar, name).toBeCloseTo(8 + 10);
+    }
+    for (const name of ["tomato paste", "Applesauce, canned, unsweetened", "Raspberries, frozen, sweetened"]) {
+      s.foods.set("apple", { ...apple, name });
+      expect(intake(s, "2026-10-31").sugar, name).toBeGreaterThan(8 + 10);
+    }
     s.foods.set("apple", { ...apple, name: "nectarine" });
     expect(intake(s, "2026-10-31").sugar).toBeCloseTo(8 + 10);
   });

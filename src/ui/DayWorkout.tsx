@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
-import { addSet, bestSet, lastSets, logAmount, planExercise, summarize, supersets } from "../domain/training";
+import { addSet, bestSet, lastSets, logAmount, planExercise, restoreSet, summarize, supersets } from "../domain/training";
 import type { Exercise, Session, SetLog } from "../domain/types";
 import { AmountFields, ExerciseDetails, ExercisePicker, LinkToggle } from "./exercises";
-import { box, Remove, TextInput, Tick } from "./fields";
+import { box, Remove, TextInput, Tick, useTextDraft } from "./fields";
 import { useOfferUndo } from "./undo";
 
 type Props = {
@@ -22,14 +22,14 @@ type Props = {
 /** A day's workout, grouped by exercise and superset: writing in a set ticks it. */
 export function DayWorkout({ session, sessions, exercises, onChange: edit, onDelete }: Props) {
   const [picking, setPicking] = useState(false);
-  const [note, setNote] = useState(session.note ?? "");
+  const note = useTextDraft(session.note ?? "", (text) => edit((session) => ({ ...session, note: text.trim() || undefined })));
   const offerUndo = useOfferUndo();
 
   const editSets = (change: (sets: SetLog[]) => SetLog[]) => edit((session) => withSets(session, change(session.sets)));
   const editLinked = (change: (linked: string[]) => string[]) => edit((session) => ({ ...session, linked: only(change(session.linked ?? [])) }));
   const editSet = (i: number, change: (set: SetLog) => SetLog) => editSets((sets) => sets.map((set, j) => (i === j ? change(set) : set)));
   const add = (exerciseId: string) =>
-    editSets((sets) => (sets.some((set) => set.exerciseId === exerciseId) ? addSet(sets, exerciseId) : [...sets, ...planExercise(sessions, exerciseId, session.id)]));
+    editSets((sets) => (sets.some((set) => set.exerciseId === exerciseId) ? addSet(sets, exerciseId) : [...sets, ...planExercise(sessions, exerciseId, session.date)]));
   const done = session.sets.filter((set) => set.done).length;
 
   return (
@@ -68,7 +68,11 @@ export function DayWorkout({ session, sessions, exercises, onChange: edit, onDel
                       before = session;
                       return withSets(session, session.sets.filter((_, j) => j !== i));
                     });
-                    if (removed) offerUndo(`Removed a ${exercises.get(exerciseId)?.name ?? "deleted exercise"} set`, { type: "session.upsert", session: before });
+                    if (!removed) return;
+                    offerUndo(`Removed a ${exercises.get(exerciseId)?.name ?? "deleted exercise"} set`, (state) => {
+                      const now = state.sessions.get(before.id) ?? { ...before, sets: [], linked: undefined };
+                      return [{ type: "session.upsert", session: restoreSet(now, before, i) }];
+                    });
                   }}
                   onAddSet={() => editSets((sets) => addSet(sets, exerciseId))}
                   onAddDrop={() => editSets((sets) => addSet(sets, exerciseId, true))}
@@ -94,9 +98,7 @@ export function DayWorkout({ session, sessions, exercises, onChange: edit, onDel
       )}
 
       <textarea
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        onBlur={() => note.trim() !== (session.note ?? "") && edit((session) => ({ ...session, note: note.trim() || undefined }))}
+        {...note}
         placeholder="Note"
         className={`${box} w-full border-line text-sm`}
       />
@@ -128,7 +130,7 @@ type SetsProps = {
 /** One exercise's sets, with what it was last time. */
 function ExerciseSets({ session, sessions, exercise, at, linked, onToggleLink, onEditSet, onRemoveSet, onAddSet, onAddDrop }: SetsProps) {
   const label = exercise?.name ?? "deleted exercise";
-  const last = exercise ? lastSets(sessions, exercise.id, session.id) : [];
+  const last = exercise ? lastSets(sessions, exercise.id, session.date) : [];
   const best = exercise && bestSet(sessions, exercise.id);
   // Whether the set was done as its tick was pressed. Leaving a field just typed in ticks its
   // set before the click lands, and that click should leave it ticked.

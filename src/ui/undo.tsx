@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect } from "react";
-import type { Change } from "../domain/types";
+import type { Commit } from "../store";
 
-/** What was just removed, and the changes that put it back. */
-export type Undoable = { message: string; changes: Change[]; at: number };
+/** What was just removed, and the changes that put it back, built on whatever was edited since. */
+export type Undoable = { message: string; changes: Parameters<Commit>; at: number };
 
 /** Removing asks nothing first: it offers to put the thing back instead. */
-export const OfferUndo = createContext<(message: string, ...changes: Change[]) => void>(() => {});
+export const OfferUndo = createContext<(message: string, ...changes: Parameters<Commit>) => void>(() => {});
 export const useOfferUndo = () => useContext(OfferUndo);
 
 const SHOWN_MS = 6000;

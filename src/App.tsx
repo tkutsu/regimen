@@ -1,7 +1,6 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { localDate } from "./domain/day";
-import type { Change } from "./domain/types";
-import { useRegimen } from "./store";
+import { useRegimen, type Commit } from "./store";
 import { OpenSettings } from "./ui/Header";
 import { useKeys } from "./ui/keys";
 import { Library } from "./ui/Library";
@@ -24,23 +23,23 @@ const TAB_ICONS = {
 };
 
 export default function App() {
-  const { config, state, peers, error, saveError, reload, commit, retrySave, dismissSaveError, saveConfig } = useRegimen();
+  const { config, state, peers, error, saveError, reload, commit, retrySave, dismissError, dismissSaveError, saveConfig } = useRegimen();
   const [tab, setTab] = useRemembered<Tab>("last-tab", "today", TABS);
   // Settings opens over whichever tab you were on; any tab, or Done, leaves it.
   const [settings, setSettings] = useState(false);
   // Today and Training show the same day, so switching tabs keeps it.
-  const [date, setDate] = useState(localDate);
+  const [date, setDate] = useDate();
   const [undo, setUndo] = useState<Undoable>();
   const go = useCallback((next: Tab) => transition(() => { setSettings(false); setTab(next); }), [setTab]);
   const openSettings = useCallback(() => transition(() => setSettings(true)), []);
-  const pickDate = useCallback((next: string) => transition(() => setDate(next)), []);
-  const offerUndo = useCallback((message: string, ...changes: Change[]) => setUndo({ message, changes, at: Date.now() }), []);
+  const pickDate = useCallback((next: string) => transition(() => setDate(next)), [setDate]);
+  const offerUndo = useCallback((message: string, ...changes: Parameters<Commit>) => setUndo({ message, changes, at: Date.now() }), []);
   const dismissUndo = useCallback(() => setUndo(undefined), []);
   useLook(state?.settings);
   useKeys(TABS, tab, go);
 
   if (config === null) return <Setup onSave={saveConfig} />;
-  if (error) return config ? <Setup saved={config} error={error} onSave={saveConfig} onRetry={() => reload()} /> : <p className="p-4 text-bad">{error}</p>;
+  if (error && !state) return config ? <Setup saved={config} error={error} onSave={saveConfig} onRetry={() => reload()} /> : <p className="p-4 text-bad">{error}</p>;
   if (!config || !state || !peers) return null;
   const screen = settings ? (
     <Settings state={state} commit={commit} config={config} peers={peers} onSaveConfig={saveConfig} onDone={() => transition(() => setSettings(false))} />
@@ -90,25 +89,52 @@ export default function App() {
       {undo && (
         <UndoToast
           undo={undo}
-          onUndo={async () => {
-            if (await commit(...undo.changes)) setUndo(undefined);
+          onUndo={() => {
+            // Closed first, so a second tap can't put it back twice. A failed save has its own retry.
+            setUndo(undefined);
+            commit(...undo.changes);
           }}
           onDismiss={dismissUndo}
         />
       )}
-      {saveError && <SaveFailed message={saveError.message} onRetry={retrySave} onDismiss={dismissSaveError} />}
+      {saveError ? (
+        <Failed message={`Couldn't save: ${saveError.message}`} onRetry={retrySave} onDismiss={dismissSaveError} />
+      ) : (
+        error && <Failed message={`Couldn't read the folder: ${error}`} onRetry={() => reload()} onDismiss={dismissError} />
+      )}
     </div>
   );
 }
 
+/** The day shown. Coming back to the app after midnight moves it on, if it was on the day that was today. */
+function useDate() {
+  const [date, setDate] = useState(localDate);
+  const today = useRef(date);
+  useEffect(() => {
+    const check = () => {
+      const now = localDate();
+      const before = today.current;
+      today.current = now;
+      if (now !== before) setDate((date) => (date === before ? now : date));
+    };
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    return () => {
+      document.removeEventListener("visibilitychange", check);
+      window.removeEventListener("focus", check);
+    };
+  }, []);
+  return [date, setDate] as const;
+}
+
 /** Above any open editor, which stays open with what was typed. */
-function SaveFailed({ message, onRetry, onDismiss }: { message: string; onRetry: () => void; onDismiss: () => void }) {
+function Failed({ message, onRetry, onDismiss }: { message: string; onRetry: () => void; onDismiss: () => void }) {
   return (
     <div
       role="alert"
       className="fixed inset-x-4 top-[max(1rem,env(safe-area-inset-top))] z-20 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-bad/40 bg-surface px-4 py-2.5 text-sm shadow-lg"
     >
-      <span className="min-w-0 flex-1 text-bad">Couldn't save: {message}</span>
+      <span className="min-w-0 flex-1 text-bad">{message}</span>
       <button onClick={onRetry} className="shrink-0 font-medium text-accent">
         Try again
       </button>

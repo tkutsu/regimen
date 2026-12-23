@@ -15,9 +15,9 @@ const freeze = (recipe: Recipe, foods: Map<string, Food>): Recipe => ({
  * counts by changes and it was eaten before today or goes into another recipe, the saved version
  * stays frozen under its id for those, and the edit takes a new id that today's and later entries
  * and the staples follow.
- * `added` are reference foods picked as ingredients.
+ * `added` are reference foods picked as ingredients, and `id` is what the new version is saved under.
  */
-export function saveRecipe(state: State, edited: Recipe, added: Food[], today: string): Change[] {
+export function saveRecipe(state: State, edited: Recipe, added: Food[], today: string, id = newId()): Change[] {
   const foods = new Map([...allFoods(state), ...added.map((food): [string, Food] => [food.id, food])]);
   const saved = state.recipes.get(edited.id);
   // The editor doesn't show the star, so an unstarred recipe stays unstarred.
@@ -29,7 +29,6 @@ export function saveRecipe(state: State, edited: Recipe, added: Food[], today: s
   const counts = (version: Recipe) => JSON.stringify(countsOf(recipeAsFood(version, foods)));
   if (!saved || !(eatenBefore || inRecipe(state, edited.id)) || counts(saved) === counts(recipe)) return [...changes, { type: "recipe.upsert", recipe }];
 
-  const id = newId();
   changes.push({ type: "recipe.upsert", recipe: { ...freeze(saved, foods), replacedBy: id } }, { type: "recipe.upsert", recipe: { ...recipe, id } });
   for (const entry of state.entries.values()) {
     if (entry.foodId === edited.id && entry.date >= today) changes.push({ type: "entry.upsert", entry: { ...entry, foodId: id } });

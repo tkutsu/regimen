@@ -214,9 +214,37 @@ export function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 }
 
+/** What a change writes to: a later change to the same place replaces it. */
+export function writesTo(change: Change): string {
+  if (change.type === "weight") return `weight ${change.date}`;
+  if (change.type === "settings") {
+    const { limits, ...rest } = change.settings;
+    return ["settings", ...Object.keys(rest).sort(), ...Object.keys(limits ?? {}).sort()].join(" ");
+  }
+  // "food.upsert" carries a food, "food.delete" its id. A day goes by its date.
+  const [kind] = change.type.split(".");
+  const [, target] = Object.entries(change).find(([key]) => key === kind || key === `${kind}Id`)! as [string, string | { id?: string; date: string }];
+  return `${kind} ${typeof target === "string" ? target : (target.id ?? target.date)}`;
+}
+
+/** The changes that none of the `newer` ones replace. */
+export function notReplaced(changes: Change[], newer: Change[]): Change[] {
+  const written = new Set(newer.map(writesTo));
+  return changes.filter((change) => !written.has(writesTo(change)));
+}
+
 let last = 0;
 
-/** Now, but always after the last event stamped here, so a device's events replay in the order they were made. */
+/** How far ahead another device's clock may run and still be followed; beyond it, it's simply wrong. */
+const MAX_SKEW_MS = 3600_000;
+
+/** Stamps from here on come after these events, so an edit wins over what it edited even if this clock is behind. */
+export function stampAfter(events: Event[], now = Date.now()) {
+  const newest = events.findLast((event) => Date.parse(event.t) <= now + MAX_SKEW_MS);
+  if (newest) last = Math.max(last, Date.parse(newest.t));
+}
+
+/** Now, but always after the last event stamped or read here, so events replay in the order they were made. */
 function nextTime(): Date {
   last = Math.max(Date.now(), last + 1);
   return new Date(last);

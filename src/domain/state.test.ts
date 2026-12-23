@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyEvents, fold, parseLogs, stamp } from "./state";
-import type { Event, Food, Settings } from "./types";
+import { applyEvents, fold, notReplaced, parseLogs, stamp, stampAfter } from "./state";
+import type { Change, Event, Food, Settings } from "./types";
 
 const oats: Food = {
   id: "oats",
@@ -132,5 +132,38 @@ describe("fold", () => {
       stamp({ type: "food.delete", foodId: "oats" }, "desktop", new Date("2026-10-31")),
     ]);
     expect(state.foods.size).toBe(0);
+  });
+});
+
+describe("notReplaced", () => {
+  it("drops what a newer change writes over, and settings only when they set the same fields", () => {
+    const failed: Change[] = [
+      { type: "weight", date: "2026-10-31", kg: 70 },
+      { type: "weight", date: "2026-11-01", kg: 71 },
+      { type: "food.upsert", food: oats },
+      { type: "day.upsert", day: { date: "2026-10-31", phase: "cut", steps: 0, extraKcal: 0 } },
+      { type: "settings", settings: { tdee: 2400 } },
+      { type: "settings", settings: { limits: { prot: { min: 2 } } } },
+    ];
+    const newer: Change[] = [
+      { type: "weight", date: "2026-10-31", kg: 75 },
+      { type: "food.delete", foodId: "oats" },
+      { type: "day.upsert", day: { date: "2026-10-31", phase: "bulk", steps: 0, extraKcal: 0 } },
+      { type: "settings", settings: { limits: { salt: { max: 5 } } } },
+      { type: "settings", settings: { tdee: 2500 } },
+    ];
+    expect(notReplaced(failed, newer)).toEqual([failed[1], failed[5]]);
+  });
+});
+
+describe("stampAfter", () => {
+  const event = (ahead: number) => stamp({ type: "weight", date: "2026-10-31", kg: 80 }, "phone", new Date(Date.now() + ahead));
+
+  it("follows a clock slightly ahead, so an edit here still wins, but not one that's far off", () => {
+    const [ahead, wrong] = [event(5 * 60_000), event(400 * 86_400_000)];
+    stampAfter([ahead, wrong]);
+    const edit = stamp({ type: "weight", date: "2026-10-31", kg: 81 }, "desktop");
+    expect(edit.t > ahead.t).toBe(true);
+    expect(edit.t < wrong.t).toBe(true);
   });
 });

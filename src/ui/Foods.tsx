@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { localDate } from "../domain/day";
 import { deleteFood } from "../domain/foodDeletion";
-import { saveFood } from "../domain/foodSave";
-import { allFoods, pickableFoods, toggleFav, unknownNutrients } from "../domain/nutrition";
+import { basisInUse, saveFood } from "../domain/foodSave";
+import { allFoods, isYours, pickableFoods, toggleFav, unknownNutrients } from "../domain/nutrition";
 import { deleteRecipe, madeWith, saveRecipe } from "../domain/recipes";
 import { recentFoodIds, searchFoods } from "../domain/search";
 import { newId, type State } from "../domain/state";
@@ -54,6 +54,8 @@ export function Foods({ state, commit }: Props) {
 
   const star = (id: string) => commit((state) => toggleFav(state, id));
   const close = () => setEditing(undefined);
+  // Fixed while a recipe is open, so saving it again after a failure writes the same new version.
+  const versionId = useMemo(() => newId(), [cooking]);
   const food = editing === "new" ? undefined : editing;
   const emptyRecipe = (): Recipe => ({ id: newId(), name: "", ingredients: [], totalG: 0, containerG: 0 });
 
@@ -100,7 +102,7 @@ export function Foods({ state, commit }: Props) {
               <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
                 {list.map((food) => (
                   <li key={food.id}>
-                    <FoodRow food={food} onPick={() => setEditing(food)} onToggleFav={state.foods.has(food.id) ? () => star(food.id) : undefined} />
+                    <FoodRow food={food} onPick={() => setEditing(food)} onToggleFav={isYours(state.foods, food.id) ? () => star(food.id) : undefined} />
                   </li>
                 ))}
               </ul>
@@ -120,13 +122,14 @@ export function Foods({ state, commit }: Props) {
       {editing && (
         <FoodEditor
           food={food}
-          saved={!!food && state.foods.has(food.id)}
+          saved={!!food && isYours(state.foods, food.id)}
           groups={groups}
           uses={food ? (uses.get(food.id) ?? 0) : 0}
+          basisLocked={!!food && basisInUse(state, food.id, localDate())}
           onSave={async (saved) => {
             if (await commit(...saveFood(state, saved, localDate()))) close();
           }}
-          onDelete={food && state.foods.has(food.id) ? async () => {
+          onDelete={food && isYours(state.foods, food.id) ? async () => {
             if (await commit(...deleteFood(state, food.id))) close();
           } : undefined}
           onClose={close}
@@ -142,8 +145,9 @@ export function Foods({ state, commit }: Props) {
           recentIds={recent}
           containers={state.settings.containers}
           uses={uses.get(cooking.id) ?? 0}
+          basisLocked={basisInUse(state, cooking.id, localDate())}
           onSave={async (edited, added) => {
-            if (await commit(...saveRecipe(state, edited, added, localDate()))) setCooking(undefined);
+            if (await commit(...saveRecipe(state, edited, added, localDate(), versionId))) setCooking(undefined);
           }}
           onToggleFav={(food) => star(food.id)}
           onDelete={async () => {

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { LIMIT_UNITS, localDate } from "../domain/day";
-import { allFoods, LABELS, LIMITED, pickableFoods, toggleFav, usedName } from "../domain/nutrition";
+import { allFoods, isYours, LABELS, LIMITED, pickableFoods, toggleFav, usedName } from "../domain/nutrition";
 import { recentFoodIds } from "../domain/search";
 import { newId, type State } from "../domain/state";
 import type { Change, Container, Limited, Phase, Range, Settings as SettingsT, SettingsPatch, Staple } from "../domain/types";
@@ -104,7 +104,7 @@ function Targets({ settings, set }: { settings: SettingsT; set: Set }) {
     <>
       <Section title="Calories">
         <Row label="Maintenance" unit="kcal">
-          <NumberInput value={settings.tdee} onCommit={(tdee) => set({ tdee })} className="w-20 text-right" />
+          <NumberInput value={settings.tdee} onCommit={(tdee) => tdee > 0 && set({ tdee })} className="w-20 text-right" />
         </Row>
         {(["cut", "maintain", "bulk"] as Phase[]).map((phase) => (
           <Row key={phase} label={phase} unit="kcal" hint={`= ${settings.tdee + settings.phaseOffsets[phase]}`}>
@@ -217,7 +217,7 @@ function Staples({ state, commit }: { state: State; commit: Commit }) {
           onAdd={async (food, amount, _, variant) => {
             const staple = { id: newId(), foodId: food.id, amount, variant: variant?.name, factor: variant?.factor, from: localDate() };
             // A reference-table food becomes one of yours, as on Today.
-            if (await save((staples) => [...staples, staple], ...(foods.has(food.id) ? [] : [{ type: "food.upsert", food } as Change]))) setPicking(false);
+            if (await save((staples) => [...staples, staple], ...(isYours(foods, food.id) ? [] : [{ type: "food.upsert", food } as Change]))) setPicking(false);
           }}
           onToggleFav={(food) => commit((state) => toggleFav(state, food.id))}
           onClose={() => setPicking(false)}
