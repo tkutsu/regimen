@@ -2215,8 +2215,8 @@
       "reason": "Fortified/enriched product with an identified unfortified variant: Source descriptors identify the same food type and preparation, differing in fortification/enrichment.",
       "evidence": "USDA/CIQUAL source food descriptions.",
       "unfortifiedAlternative": {
-        "id": "usda-168931",
-        "expectedName": "Rice, white, short-grain, raw, unenriched"
+        "id": "usda-169760",
+        "expectedName": "Rice, white, medium-grain, raw, unenriched"
       }
     },
     "usda-168882": {
@@ -2224,8 +2224,8 @@
       "reason": "Fortified/enriched product with an identified unfortified variant: Source descriptors identify the same food type and preparation, differing in fortification/enrichment.",
       "evidence": "USDA/CIQUAL source food descriptions.",
       "unfortifiedAlternative": {
-        "id": "usda-168932",
-        "expectedName": "Rice, white, short-grain, cooked, unenriched"
+        "id": "usda-168930",
+        "expectedName": "Rice, white, medium-grain, cooked, unenriched"
       }
     },
     "usda-168919": {
@@ -2242,8 +2242,8 @@
       "reason": "Fortified/enriched product with an identified unfortified variant: Source descriptors identify the same food type and preparation, differing in fortification/enrichment.",
       "evidence": "USDA/CIQUAL source food descriptions.",
       "unfortifiedAlternative": {
-        "id": "usda-172015",
-        "expectedName": "Cornmeal, degermed, unenriched, white"
+        "id": "usda-168929",
+        "expectedName": "Cornmeal, degermed, unenriched, yellow"
       }
     },
     "usda-169101": {
@@ -2440,8 +2440,8 @@
       "reason": "Fortified/enriched product with an identified unfortified variant: Source descriptors identify the same food type and preparation, differing in fortification/enrichment.",
       "evidence": "USDA/CIQUAL source food descriptions.",
       "unfortifiedAlternative": {
-        "id": "usda-173585",
-        "expectedName": "Margarine, regular, 80% fat, composite, stick, without salt"
+        "id": "usda-172349",
+        "expectedName": "Margarine, regular, 80% fat, composite, tub, without salt"
       }
     },
     "usda-171041": {
@@ -2503,8 +2503,8 @@
       "reason": "Fortified/enriched product with an identified unfortified variant: Source descriptors identify the same food type and preparation, differing in fortification/enrichment.",
       "evidence": "USDA/CIQUAL source food descriptions.",
       "unfortifiedAlternative": {
-        "id": "usda-172196",
-        "expectedName": "Milk, dry, nonfat, instant, without added vitamin A and vitamin D"
+        "id": "usda-170877",
+        "expectedName": "Milk, dry, nonfat, regular, without added vitamin A and vitamin D"
       }
     },
     "usda-171435": {
@@ -2782,8 +2782,8 @@
       "reason": "Fortified/enriched product with an identified unfortified variant: Source descriptors identify the same food type and preparation, differing in fortification/enrichment.",
       "evidence": "USDA/CIQUAL source food descriptions.",
       "unfortifiedAlternative": {
-        "id": "usda-173238",
-        "expectedName": "English muffins, plain, unenriched, without calcium propionate (includes sourdough)"
+        "id": "usda-172828",
+        "expectedName": "English muffins, plain, unenriched, with calcium propionate (includes sourdough)"
       }
     },
     "ciqual-11058": {
@@ -3405,7 +3405,7 @@
     }
   },
   "names": {
-    "off-5202234140988": "Strawberry yogurt (Κρι Κρι)",
+    "off-5202234140988": "Fruit yogurt (Κρι Κρι)",
     "off-5201004020321": "PICK Crackers",
     "off-5201004041272": "Miranda biscuits (papadopoulou)",
     "off-5201004028280": "Oat biscuits with cocoa and dark chocolate (Παπαδοπούλου)",
@@ -3486,7 +3486,7 @@
     "off-7610849214150": "Onigiri Crabstick Salad (Mysushi)",
     "off-5201054019221": "Yogurt (Fage Total 2% lactose free)",
     "off-5202591012164": "orange marmalade",
-    "off-5201193202324": "melissa gf spaghetti",
+    "off-5201193202324": "Pasta, gluten free (Melissa)",
     "off-5202178084072": "Greek iced mountain tea",
     "off-5202576250406": "Roasted salted sunflower seeds",
     "off-8850344805005": "Sweet Chilli Sauce (Monkey Brand)",
@@ -3511,7 +3511,27 @@
     "off-5941194000740": "Crackers Ham (Croco)",
     "off-5053990161669": "Pringles Paprika",
     "off-3800233070026": "Brown Rice Cakes Himalaya Salt (Rice Up!)",
-    "off-5205941085566": "Plant-based mozzarella-style slices (Μικρές φάρμες του βουνού)"
+    "off-5205941085566": "Plant-based mozzarella-style slices (Μικρές φάρμες του βουνού)",
+    "off-5201193216369": "Pasta (Melissa)",
+    "off-5060575581620": "NT protein powder (Immortal Nutrition)",
+    "off-5902444702005": "Protein powder (Real Pharm)",
+    "off-5060575580135": "Ultimate whey protein (Immortal Nutrition)",
+    "off-5201010015939": "Protein pasta (Misko)",
+    "off-5201013020909": "Pasta (ΜΑΚΒΕΛ)",
+    "off-8001250120120": "Pasta (De Cecco)",
+    "off-5200378300060": "Pasta (Βυτίνα)",
+    "off-5201083350050": "Jelly with fruit pieces (Mevgal)",
+    "off-5201002002886": "Dark chocolate couverture (Γιώτης)",
+    "off-5941194000252": "Crackers (Croco)",
+    "off-5203064008400": "Αλλατίνη γεμάτα τραγανά",
+    "off-5999885747061": "Xixo ice tea",
+    "off-5999571050598": "Xixo tutti frutti",
+    "off-4751037280731": "Rudy's Kombucha",
+    "off-5204193847403": "Country chips, flavoured (JUMBO)",
+    "off-5204193840930": "Φούρνου oven baked chips (JUMBO)",
+    "off-8722700001232": "Lipton tea and infusions",
+    "off-5204057002351": "Υποβρύχιο (Κοράκης-Μαρίνος)",
+    "off-5205727996697": "Plant-based cheese slices (Go Vege)"
   },
   "duplicates": {
     "off-05202296": "off-0052022960277",
@@ -7313,10 +7333,20 @@
     {
       "canonical": "usda-171688",
       "members": [
-        "off-2000000135537"
+        "off-2000000135537",
+        "usda-168201",
+        "usda-168204"
       ],
       "aliases": [
-        "Apple"
+        "Apple",
+        "red delicious",
+        "Μήλα",
+        "ωμά",
+        "κόκκινα νόστιμα",
+        "με φλούδα Περιλαμβάνει τρόφιμα για το Πρόγραμμα Διανομής Τροφίμων του",
+        "gala",
+        "γκαλά",
+        "με δέρμα Περιλαμβάνει τρόφιμα για το Πρόγραμμα Διανομής Τροφίμων του"
       ],
       "reason": "An Open Food Facts copy of the USDA row."
     },
@@ -7351,10 +7381,13 @@
     {
       "canonical": "off-5201004166456",
       "members": [
-        "off-5201004066459"
+        "off-5201004066459",
+        "off-5201004366450"
       ],
       "aliases": [
-        "Digestive Bar"
+        "Digestive Bar",
+        "Orange and dark chocolate digestive bar",
+        "μπάρα"
       ],
       "reason": "The same product under several barcodes."
     },
@@ -7485,17 +7518,6 @@
       "reason": "The same product under several barcodes."
     },
     {
-      "canonical": "off-5206851071427",
-      "members": [
-        "off-5206851071410",
-        "off-18664043"
-      ],
-      "aliases": [
-        "Νουνού στραγγίστο 1,5%"
-      ],
-      "reason": "The same product under several barcodes."
-    },
-    {
       "canonical": "off-5201037713719",
       "members": [
         "off-5201037713733"
@@ -7514,17 +7536,29 @@
     {
       "canonical": "off-5201037509237",
       "members": [
-        "off-7238437500845"
+        "off-7238437500845",
+        "off-5201037501071",
+        "off-5201037509541"
       ],
-      "aliases": [],
+      "aliases": [
+        "Jdkckvkkzkc",
+        "σοκολατούχο γάλα",
+        "Μίλκο"
+      ],
       "reason": "The same product under several barcodes."
     },
     {
       "canonical": "off-5201083352061",
       "members": [
-        "off-5201083344080"
+        "off-5201083344080",
+        "off-5201083352047",
+        "off-5201083349894"
       ],
-      "aliases": [],
+      "aliases": [
+        "Kefir",
+        "MEVGAL",
+        "γάλατα"
+      ],
       "reason": "The same product under several barcodes."
     },
     {
@@ -7533,16 +7567,6 @@
         "off-5201168415193"
       ],
       "aliases": [],
-      "reason": "The same product under several barcodes."
-    },
-    {
-      "canonical": "off-5202736000117",
-      "members": [
-        "off-5202736700000"
-      ],
-      "aliases": [
-        "Πρόβειο γιαούρτι (ΣΤΑΜΟΥ)"
-      ],
       "reason": "The same product under several barcodes."
     },
     {
@@ -7624,14 +7648,6 @@
       "reason": "The same product under several barcodes."
     },
     {
-      "canonical": "off-5601165005791",
-      "members": [
-        "off-5063270103524"
-      ],
-      "aliases": [],
-      "reason": "The same product under several barcodes."
-    },
-    {
       "canonical": "off-5201037403306",
       "members": [
         "off-5201037404129"
@@ -7642,10 +7658,18 @@
     {
       "canonical": "off-5206769330111",
       "members": [
-        "off-5206769337028"
+        "off-5206769337028",
+        "off-5206769336021"
       ],
       "aliases": [
-        "Juice Apple, Orange And Carrot (Christodoulou)"
+        "Juice Apple, Orange And Carrot (Christodoulou)",
+        "Οικογένεια Χριστοδούλου",
+        "Χυμός μήλου",
+        "πορτοκαλιού",
+        "καρότου",
+        "μήλο",
+        "πορτοκάλι",
+        "καρότο"
       ],
       "reason": "The same product under several barcodes."
     },
@@ -7680,9 +7704,12 @@
     {
       "canonical": "off-87157635",
       "members": [
-        "off-87157260"
+        "off-87157260",
+        "off-8715700421582"
       ],
-      "aliases": [],
+      "aliases": [
+        "Κέτσαπ"
+      ],
       "reason": "The same product under several barcodes."
     },
     {
@@ -7705,20 +7732,25 @@
     },
     {
       "canonical": "off-5201066111128",
+      "name": "Tomato paste",
       "members": [
-        "off-5201066112118"
+        "off-5201066112118",
+        "off-5202576680883",
+        "off-5201066111111",
+        "off-5212002209113"
       ],
       "aliases": [
-        "Tomaten Mark (KYKNOS)"
+        "Tomaten Mark (KYKNOS)",
+        "Κονσέρβα τοματοπολτός",
+        "ντομάτα",
+        "τομάτα",
+        "τοματοπελτές",
+        "πελτές ντομάτας",
+        "Tomato paste canned",
+        "Μαρατα",
+        "My Guato",
+        "Γραφικό"
       ],
-      "reason": "The same product under several barcodes."
-    },
-    {
-      "canonical": "off-2000000121721",
-      "members": [
-        "off-5212002209144"
-      ],
-      "aliases": [],
       "reason": "The same product under several barcodes."
     },
     {
@@ -7766,16 +7798,6 @@
       ],
       "aliases": [
         "Πιτα Ολικής Άλεσης (Αλεξάκης)"
-      ],
-      "reason": "The same product under several barcodes."
-    },
-    {
-      "canonical": "off-2210633005084",
-      "members": [
-        "off-2210633005107"
-      ],
-      "aliases": [
-        "Σνίτσελ Κοτόπουλο Πανέ Προψημένο Νωπό (Σκλαβενίτης)"
       ],
       "reason": "The same product under several barcodes."
     },
@@ -7860,23 +7882,15 @@
       "reason": "The same product under several barcodes."
     },
     {
-      "canonical": "off-5201037508469",
-      "members": [
-        "off-5201037508513"
-      ],
-      "aliases": [
-        "ΓΑΛΑ ΒΙΟΛΟΓΙΚΟ ΤΟΥ ΤΟΠΟΥ ΜΑΣ ΚΕΡΚΙΝΗ 1.5% (ΔΕΛΤΑ)"
-      ],
-      "reason": "The same product under several barcodes."
-    },
-    {
       "canonical": "off-5202234630366",
       "members": [
         "off-5202234630380",
-        "off-5202234630359"
+        "off-5202234630359",
+        "off-5202234630823"
       ],
       "aliases": [
-        "High protein super spoon (Kri Kri)"
+        "High protein super spoon (Kri Kri)",
+        "Κρικρι superspoon μπλε"
       ],
       "reason": "The same product under several barcodes."
     },
@@ -8072,7 +8086,13 @@
         "off-5202576118997",
         "off-5201013012584",
         "off-5200136580772",
-        "off-5201013020183"
+        "off-5201013020183",
+        "off-5202576182967",
+        "off-5202336151707",
+        "off-5202336146741",
+        "off-5201010144585",
+        "off-4056489167129",
+        "off-5201193218554"
       ],
       "aliases": [
         "ζυμαρικά",
@@ -8197,7 +8217,14 @@
         "Πενες ριγε (Μακβελ)",
         "Ζυμαρικά (Nostimon)",
         "Κριθαράκι μέτριο (Eurimac)",
-        "Pasta shapes represented: fusilli, spaghetti, spaghettini, penne rigate, rigatoni, linguine, farfalle, orzo (kritharaki), macaroni/pastitsio, lasagne, tagliatelle, cannelloni, casarecce, matsata, tortiglioni, short macaroni, small shells, fides and skioufixta. Dry weight."
+        "Pasta shapes represented: fusilli, spaghetti, spaghettini, penne rigate, rigatoni, linguine, farfalle, orzo (kritharaki), macaroni/pastitsio, lasagne, tagliatelle, cannelloni, casarecce, matsata, tortiglioni, short macaroni, small shells, fides and skioufixta. Dry weight.",
+        "Στριφτό μακαρόνι",
+        "Cornetti",
+        "Farfale φιογκακι",
+        "Πεπονάκι ζυμαρικών",
+        "Κοχύλια",
+        "Combine",
+        "Pasta kids paw patrol"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable.",
       "note": "Pasta shapes represented: fusilli, spaghetti, spaghettini, penne rigate, rigatoni, linguine, farfalle, orzo (kritharaki), macaroni/pastitsio, lasagne, tagliatelle, cannelloni, casarecce, matsata, tortiglioni, short macaroni, small shells, fides and skioufixta. Dry weight."
@@ -8381,54 +8408,6 @@
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
     {
-      "canonical": "off-5201037508902",
-      "name": "Milk, semi-skimmed 1.5%",
-      "members": [
-        "off-5202576302365",
-        "off-4056489190042",
-        "off-5202178050084",
-        "off-5208046089163",
-        "off-5202632002048",
-        "off-5204139001425",
-        "off-5207066131043",
-        "off-5204139001036",
-        "off-5201037509114",
-        "off-5200385103128",
-        "off-5203149001807",
-        "off-5204139001043",
-        "off-5208046090992",
-        "off-5202082000076",
-        "off-5201389400534",
-        "off-5207066114442",
-        "off-5200123950021",
-        "off-5203278056945",
-        "off-3451791340412"
-      ],
-      "aliases": [
-        "γάλα ελαφρύ",
-        "γάλα 1,5%",
-        "φρέσκο γάλα 1.5%",
-        "ημιαποβουτυρωμένο γάλα",
-        "Delta",
-        "Elle & Vire",
-        "Evol",
-        "Galpo",
-        "Marata",
-        "Olympos",
-        "Rodopi",
-        "ΔΕΛΤΑ",
-        "επιλογή μου",
-        "Μανδρέκας",
-        "Μαρατα",
-        "Νεογαλ",
-        "Οι Φάρμες Μας",
-        "Σεργαλ",
-        "ΣΠΥΡΑΓΓ. ΤΖΩΡΤΖΑΤΟΣ & ΣΙΑ Ε.Ε",
-        "Cape Cod Railroad"
-      ],
-      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
-    },
-    {
       "canonical": "off-5202336111480",
       "name": "Yogurt, strained 0%",
       "members": [
@@ -8438,7 +8417,13 @@
         "off-5201054018781",
         "off-5201054018828",
         "off-5201037713993",
-        "off-5203278063950"
+        "off-5203278063950",
+        "off-5201054015841",
+        "off-5202082002650",
+        "off-5202082002612",
+        "off-5202082002391",
+        "off-8001630010904",
+        "off-4335619096899"
       ],
       "aliases": [
         "στραγγιστό γιαούρτι 0%",
@@ -8451,7 +8436,17 @@
         "ΑΒ",
         "Δέλτα",
         "Μασούτις",
-        "Φάγε"
+        "Φάγε",
+        "Ολικός φάγος",
+        "Yogurt greco",
+        "ALTOPROTEICO",
+        "Ελληνικό γιαούρτι",
+        "Neogal yogurt greco altoproteico",
+        "Ελληνικό γιαούρτι υψηλής πρωτεΐνης",
+        "Danone",
+        "High protein yogurt",
+        "Lidl",
+        "Γιαούρτι υψηλής περιεκτικότητας σε πρωτεΐνη"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8487,7 +8482,25 @@
         "off-0856290002374",
         "off-5201054031612",
         "off-5200112010422",
-        "off-5200117800653"
+        "off-5200117800653",
+        "off-5201054002094",
+        "off-5201054001240",
+        "off-5201083343656",
+        "off-5202178083945",
+        "off-5202576043626",
+        "off-50202576043626",
+        "off-5203278056662",
+        "off-5201704265312",
+        "off-5208086413836",
+        "off-5208086432455",
+        "off-5202178001642",
+        "off-5200385103104",
+        "off-5208086432301",
+        "off-5203176013729",
+        "off-5200113900173",
+        "off-5202234160894",
+        "off-5208086432165",
+        "off-5201054019221"
       ],
       "aliases": [
         "στραγγιστό γιαούρτι 2%",
@@ -8517,7 +8530,31 @@
         "Το Γάλα Του Μοριά",
         "Φάρμα Νότας",
         "γιαούρτι στραγγιστό 2%",
-        "γιαούρτι"
+        "γιαούρτι",
+        "Total",
+        "ΦAGE",
+        "Σύνολο",
+        "Ελληνικό γιαούρτι",
+        "Yaourt grecque",
+        "Mevgal",
+        "Olympus",
+        "Straggisto yogurt marata",
+        "Giaourti straggisto 2%",
+        "Strained cow's yogurt",
+        "Στραγγιστό αγελαδινό γιαούρτι",
+        "ΕΛΛΗΝΙΚΟ ΓΙΑΟΥΡΤΙΚΟ ΚΟΛΙΟΣ",
+        "Yaourt 2% vert",
+        "2% πράσινο γιαούρτι",
+        "Greek yoghurt",
+        "Φάρμες Μας Βορείου Ελλάδος",
+        "Αγροκτημα",
+        "Yogurt yiaourtaki",
+        "Selllia Farm",
+        "Γιαουρτάκι Γιαουρτάκη",
+        "Στραγγιστό & αγαπημένο",
+        "Agroktima",
+        "Fage Total 2% lactose free",
+        "γιαούρτι 2% χωρίς λακτόζη"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8527,7 +8564,16 @@
       "members": [
         "off-5201704064687",
         "off-5202234620923",
-        "off-5202242000441"
+        "off-5202242000441",
+        "off-5201083341751",
+        "off-5201083341799",
+        "off-5201054016282",
+        "off-5200101979839",
+        "off-5201054016855",
+        "off-5206851065594",
+        "off-5213005701314",
+        "off-5201704064649",
+        "off-5206851071397"
       ],
       "aliases": [
         "στραγγιστό γιαούρτι 5%",
@@ -8536,7 +8582,24 @@
         "Amerikanikis Georgikis Sxolis",
         "Kolios",
         "Kri Kri",
-        "Όλυμπος"
+        "Όλυμπος",
+        "ΜΒΓΑΛ",
+        "ΓΙΑΟΥΡΤΗ",
+        "ΜΕΒΓΑΛ",
+        "ΦΑΓΕ total 5%",
+        "Στραγγιστό γιαούρτι αγελάδος",
+        "Σύνολο",
+        "5% ΛΙΠΑΡΑ ΦΑΓΕ",
+        "5% Fat Greek Yogurt FAGE",
+        "Σύνολο 5% Λιπαρά Ελληνικό Γιαούρτι ΦΑΓΕ",
+        "Συνολικό 5% λίπος",
+        "Yogurt greco colato biologico",
+        "Kourellas",
+        "Βιολογικό ελληνικό γιαούρτι",
+        "ΝΟΥΝΟΥ",
+        "Μοναστήρι",
+        "Greek strained yoghurt",
+        "NOYNOY"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8549,7 +8612,20 @@
         "off-5208086449972",
         "off-5202082000359",
         "off-5212002253413",
-        "off-5201037712620"
+        "off-5201037712620",
+        "off-5206297100941",
+        "off-5200106870315",
+        "off-20211189",
+        "off-5200106871572",
+        "off-5202576633506",
+        "off-4056489055945",
+        "off-5000169235973",
+        "off-5201168416237",
+        "off-8033520548358",
+        "off-5201037713207",
+        "off-5201037713900",
+        "off-5201037711807",
+        "off-5201033274573"
       ],
       "aliases": [
         "στραγγιστό γιαούρτι 10%",
@@ -8564,7 +8640,26 @@
         "Νεογαλ 10% Λιπαρά",
         "γάλα",
         "γιαούρτι",
-        "κρέμα"
+        "κρέμα",
+        "Strained yoghurt",
+        "Authentic greek yogurt strained",
+        "Koukakis farm",
+        "Αυθεντικό ελληνικό στραγγιστό γιαούρτι",
+        "Yogurt greco cremoso",
+        "Milbona",
+        "ΓΙΑΟΥΡΤΙ ΓΚΡΕΚΟ Κρεμόζο",
+        "Koukakis Dairy Farm",
+        "Marata",
+        "Natural strained Greek yogurt",
+        "Waitrose",
+        "Φυσικό στραγγιστό ελληνικό γιαούρτι",
+        "Dodoni",
+        "Klizia",
+        "Του τόπου μας στραγγιστό",
+        "Yogurt, strained, 10% fat",
+        "Delta",
+        "Straggisto mikres oikogeneiakes farmes",
+        "Yaourt grec grand frais"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8779,7 +8874,10 @@
         "off-5202576250017",
         "off-0520336158171",
         "off-4056489604181",
-        "off-5203278044133"
+        "off-5203278044133",
+        "off-5202378011045",
+        "off-5202378011120",
+        "off-5202378011021"
       ],
       "aliases": [
         "ρύζι",
@@ -8854,7 +8952,10 @@
         "ρύζι parboiled Μακρύκοκκο ελληνικό (ΑΒ Επιλογή)",
         "Medium grain rice from Serres (Lidl)",
         "Ρύζι γλασέ (Μασούτης)",
-        "White-rice varieties represented: glase, Carolina, nihaki, basmati, jasmine, arborio, sushi rice, parboiled/Bonnet and long- or medium-grain rice. Dry weight."
+        "White-rice varieties represented: glase, Carolina, nihaki, basmati, jasmine, arborio, sushi rice, parboiled/Bonnet and long- or medium-grain rice. Dry weight.",
+        "Γαλαξίας",
+        "Ρύζι μακρυσπερμο",
+        "Ρύζι τ. αμερικής"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable.",
       "note": "White-rice varieties represented: glase, Carolina, nihaki, basmati, jasmine, arborio, sushi rice, parboiled/Bonnet and long- or medium-grain rice. Dry weight."
@@ -8867,7 +8968,9 @@
         "off-5202336119691",
         "off-5202378022393",
         "off-5203278043013",
-        "off-5201059017451"
+        "off-5201059017451",
+        "off-5000108022824",
+        "off-5201024865377"
       ],
       "aliases": [
         "βρώμη",
@@ -8878,7 +8981,13 @@
         "AB",
         "fytro",
         "Millhouse",
-        "Mr.Grand"
+        "Mr.Grand",
+        "Quick cooking white oats",
+        "Quaker",
+        "Γρήγορη μαγειρική λευκή βρώμη",
+        "QUAKER oats every day",
+        "ΚΟΥΑΚΕΡ ΒΡΩΜΗ ΚΑΘΕ ΜΕΡΑ",
+        "Βρώμη Κουάκερ 500γρ"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8913,7 +9022,12 @@
         "off-8852707103308",
         "off-5208116170043",
         "off-5201340003033",
-        "off-8852707103131"
+        "off-8852707103131",
+        "off-5202336088638",
+        "off-5202576872356",
+        "off-8004030098008",
+        "off-5203278024487",
+        "off-5200385120026"
       ],
       "aliases": [
         "τόνος σε νερό",
@@ -8931,7 +9045,12 @@
         "TRATA",
         "ΑΒ",
         "ΤΡΑΤΑ",
-        "Τρατα"
+        "Τρατα",
+        "Fisherman’s φιλέτο τόνου",
+        "Τρυφερά κομμάτια τόνου al naturale",
+        "RIO mare",
+        "Mr.Grand tonos se nero",
+        "Plori"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8950,7 +9069,12 @@
         "off-5202944130101",
         "off-5201458210286",
         "off-5202336163366",
-        "off-5212002224963"
+        "off-5212002224963",
+        "off-5205941011749",
+        "off-4056489908289",
+        "off-5208046287606",
+        "off-5202558030064",
+        "off-5202639655605"
       ],
       "aliases": [
         "αυγά",
@@ -8971,7 +9095,19 @@
         "ΧΡΥΣΑ ΑΥΓΑ",
         "Μεσαία αυγά",
         "αυγά",
-        "αβγά"
+        "αβγά",
+        "Medium egg",
+        "Economy",
+        "Μέτριο αυγό",
+        "αβγό",
+        "Μεσαία φρέσκα αυγά θράκης",
+        "Νώμα",
+        "Marata",
+        "Μέτρια αυγά",
+        "Free range eggs",
+        "Samir’s",
+        "Ηπειρώτικα Αυγά A",
+        "Ηπειρώτικα Αυγά Α"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -8988,7 +9124,8 @@
         "off-5202178000607",
         "off-5201415202064",
         "off-5201106167764",
-        "off-5201168215359"
+        "off-5201168215359",
+        "off-5740900837317"
       ],
       "aliases": [
         "βούτυρο",
@@ -9002,7 +9139,9 @@
         "ΣΑΒΟΙ",
         "Χωριό",
         "Όλυμπος",
-        "Βούτυρο"
+        "Βούτυρο",
+        "Unsalted butter",
+        "Βούτυρο ανάλατο"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -9017,7 +9156,8 @@
         "off-5212002208130",
         "off-5212002251389",
         "off-5202336109159",
-        "off-5212002220514"
+        "off-5212002220514",
+        "off-5201049106639"
       ],
       "aliases": [
         "ταχίνι",
@@ -9030,7 +9170,9 @@
         "Filos",
         "HAITOGLOU BROS S.A.",
         "My Gusto",
-        "Nature's Promise"
+        "Nature's Promise",
+        "Ταχίνι κλασικό",
+        "Γνήσιο σβήσαμε νοο"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -9057,7 +9199,9 @@
         "off-5203149002521",
         "off-5202178004292",
         "off-5206252237101",
-        "off-5202178086182"
+        "off-5202178086182",
+        "off-5202853104026",
+        "off-5200112660856"
       ],
       "aliases": [
         "φέτα",
@@ -9080,7 +9224,10 @@
         "Καραλής",
         "Ολυμπος",
         "πάσο",
-        "φέτα"
+        "φέτα",
+        "Roussas",
+        "Feta aus scharf und ziegenmilch",
+        "Greek family Farm"
       ],
       "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
     },
@@ -9840,7 +9987,7 @@
     },
     {
       "canonical": "usda-168670",
-      "name": "Beef, chuck, lean and fat, raw (239 kcal)",
+      "name": "Beef, chuck, arm pot roast, lean and fat, 17% fat, raw",
       "members": [
         "usda-168672"
       ],
@@ -9860,7 +10007,7 @@
     },
     {
       "canonical": "usda-170616",
-      "name": "Beef, chuck, lean only, cooked, braised (195 kcal)",
+      "name": "Beef, chuck, lean only, 6% fat, cooked, braised",
       "members": [
         "usda-170805",
         "usda-174767"
@@ -9904,7 +10051,7 @@
     },
     {
       "canonical": "usda-174023",
-      "name": "Beef, chuck, cooked (216 kcal)",
+      "name": "Beef, chuck, 12% fat, cooked",
       "members": [
         "usda-168738",
         "usda-170203",
@@ -9950,7 +10097,7 @@
     },
     {
       "canonical": "usda-168730",
-      "name": "Beef, chuck, cooked (172 kcal)",
+      "name": "Beef, chuck, 6% fat, cooked",
       "members": [
         "usda-168739",
         "usda-169553",
@@ -10018,7 +10165,7 @@
     },
     {
       "canonical": "usda-171220",
-      "name": "Beef, chuck, raw (131 kcal)",
+      "name": "Beef, chuck, 5% fat, raw",
       "members": [
         "usda-169445",
         "usda-169446",
@@ -10034,7 +10181,8 @@
         "usda-173365",
         "usda-174018",
         "usda-174051",
-        "usda-174056"
+        "usda-174056",
+        "ciqual-6270"
       ],
       "aliases": [
         "mock tender steak",
@@ -10133,7 +10281,7 @@
     },
     {
       "canonical": "usda-170825",
-      "name": "Beef, chuck, lean and fat, cooked, braised (287 kcal)",
+      "name": "Beef, chuck, short ribs, lean and fat, 20% fat, cooked, braised",
       "members": [
         "usda-170618"
       ],
@@ -10155,7 +10303,7 @@
     },
     {
       "canonical": "usda-170828",
-      "name": "Beef, chuck, lean and fat, raw (227 kcal)",
+      "name": "Beef, chuck, short ribs, lean and fat, 17% fat, raw",
       "members": [
         "usda-168668",
         "usda-169491",
@@ -10201,7 +10349,7 @@
     },
     {
       "canonical": "usda-174022",
-      "name": "Beef, chuck, cooked (200 kcal)",
+      "name": "Beef, chuck, 10% fat, cooked",
       "members": [
         "usda-171784",
         "usda-173360",
@@ -10235,7 +10383,7 @@
     },
     {
       "canonical": "usda-170205",
-      "name": "Beef, chuck, raw (170 kcal)",
+      "name": "Beef, chuck, 10% fat, raw",
       "members": [
         "usda-168653",
         "usda-170608",
@@ -10300,7 +10448,7 @@
     },
     {
       "canonical": "usda-170814",
-      "name": "Beef, chuck, lean and fat, raw (202 kcal)",
+      "name": "Beef, chuck, lean and fat, 14% fat, raw",
       "members": [
         "usda-170813",
         "usda-170815",
@@ -10326,7 +10474,7 @@
     },
     {
       "canonical": "usda-170214",
-      "name": "Beef, chuck, lean and fat, cooked, braised (288 kcal)",
+      "name": "Beef, chuck, pot roast, lean and fat, 19% fat, cooked, braised",
       "members": [
         "usda-168667",
         "usda-168669",
@@ -10363,7 +10511,7 @@
     },
     {
       "canonical": "usda-170216",
-      "name": "Beef, chuck, lean only, cooked, braised (231 kcal)",
+      "name": "Beef, chuck, lean only, 11% fat, cooked, braised",
       "members": [
         "usda-170215",
         "usda-170811",
@@ -10389,7 +10537,7 @@
     },
     {
       "canonical": "usda-171219",
-      "name": "Beef, chuck, lean and fat, cooked, braised (261 kcal)",
+      "name": "Beef, chuck, lean and fat, 16% fat, cooked, braised",
       "members": [
         "usda-170614"
       ],
@@ -10412,7 +10560,7 @@
     },
     {
       "canonical": "usda-174757",
-      "name": "Beef, lean and fat, raw (167 kcal)",
+      "name": "Beef, lean and fat, 9% fat, raw",
       "members": [
         "usda-171777",
         "usda-174014"
@@ -10428,7 +10576,7 @@
     },
     {
       "canonical": "usda-170206",
-      "name": "Beef, lean and fat, cooked (233 kcal)",
+      "name": "Beef, lean and fat, 13% fat, cooked",
       "members": [
         "usda-170609"
       ],
@@ -10442,7 +10590,7 @@
     },
     {
       "canonical": "usda-169484",
-      "name": "Beef, lean and fat, cooked (259 kcal)",
+      "name": "Beef, lean and fat, 17% fat, cooked",
       "members": [
         "usda-168663",
         "usda-169486"
@@ -10458,7 +10606,7 @@
     },
     {
       "canonical": "usda-169485",
-      "name": "Beef, lean and fat, raw (224 kcal)",
+      "name": "Beef, lean and fat, 15% fat, raw",
       "members": [
         "usda-169483"
       ],
@@ -10570,7 +10718,7 @@
     },
     {
       "canonical": "usda-168651",
-      "name": "Beef, ground, cooked (277 kcal)",
+      "name": "Beef, ground, 19% fat, cooked",
       "members": [
         "usda-169473",
         "usda-174038"
@@ -10597,7 +10745,7 @@
     },
     {
       "canonical": "usda-171800",
-      "name": "Beef, ground, cooked (254 kcal)",
+      "name": "Beef, ground, 16% fat, cooked",
       "members": [
         "usda-168650",
         "usda-169474",
@@ -10610,7 +10758,8 @@
         "usda-174034",
         "usda-174035",
         "usda-174039",
-        "usda-174040"
+        "usda-174040",
+        "ciqual-6259"
       ],
       "aliases": [
         "80% lean meat / 20% fat",
@@ -10641,13 +10790,15 @@
         "unspecified fat content",
         "κιμά",
         "απροσδιόριστης περιεκτικότητας σε λιπαρά",
-        "85% lean meat / 15% fat"
+        "85% lean meat / 15% fat",
+        "cooked (average)",
+        "Μοσχαρίσιο κιμά μαγειρεμένο μέσος όρος"
       ],
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
     {
       "canonical": "usda-174036",
-      "name": "Beef, ground, raw (254 kcal)",
+      "name": "Beef, ground, 20% fat, raw",
       "members": [
         "usda-173068"
       ],
@@ -10700,7 +10851,7 @@
     },
     {
       "canonical": "usda-174754",
-      "name": "Beef, ground, cooked (192 kcal)",
+      "name": "Beef, ground, 8% fat, cooked",
       "members": [
         "usda-171791",
         "usda-174028",
@@ -10739,7 +10890,7 @@
     },
     {
       "canonical": "usda-173110",
-      "name": "Beef, ground, raw (152 kcal)",
+      "name": "Beef, ground, 7% fat, raw",
       "members": [
         "usda-171790"
       ],
@@ -10757,7 +10908,7 @@
     },
     {
       "canonical": "usda-173114",
-      "name": "Beef, ground, cooked (154 kcal)",
+      "name": "Beef, ground, 4% fat, cooked",
       "members": [
         "usda-171792",
         "usda-173112",
@@ -10789,7 +10940,7 @@
     },
     {
       "canonical": "usda-171750",
-      "name": "Beef, loin, lean and fat, raw (163 kcal)",
+      "name": "Beef, loin, lean and fat, 8% fat, raw",
       "members": [
         "usda-171751",
         "usda-173969"
@@ -10868,7 +11019,7 @@
     },
     {
       "canonical": "usda-171774",
-      "name": "Beef, loin, lean and fat, raw (191 kcal)",
+      "name": "Beef, loin, lean and fat, 12% fat, raw",
       "members": [
         "usda-171733",
         "usda-171775",
@@ -10903,7 +11054,7 @@
     },
     {
       "canonical": "usda-173069",
-      "name": "Beef, loin, cooked (208 kcal)",
+      "name": "Beef, loin, 10% fat, cooked",
       "members": [
         "usda-168631",
         "usda-169455",
@@ -10942,7 +11093,7 @@
     },
     {
       "canonical": "usda-173070",
-      "name": "Beef, loin, cooked (184 kcal)",
+      "name": "Beef, loin, 7% fat, cooked",
       "members": [
         "usda-168632",
         "usda-169456",
@@ -11417,51 +11568,6 @@
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
     {
-      "canonical": "usda-173389",
-      "name": "Beef, rib eye steak/roast, lip-on, lean and fat, raw",
-      "members": [
-        "usda-172151",
-        "usda-172152",
-        "usda-172156",
-        "usda-173393"
-      ],
-      "aliases": [
-        "Μοσχαρίσιο κρέας",
-        "ψητό",
-        "επιλεγμένο",
-        "ωμό",
-        "μοσχάρι",
-        "με κόκαλα",
-        "όλων των ποιοτήτων",
-        "Μοσχαρίσιο",
-        "χωρίς κόκαλα"
-      ],
-      "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
-    },
-    {
-      "canonical": "usda-170840",
-      "name": "Beef, rib eye steak/roast, lip-on, lean only, raw",
-      "members": [
-        "usda-170838",
-        "usda-170839",
-        "usda-170841",
-        "usda-171234",
-        "usda-171235"
-      ],
-      "aliases": [
-        "Μοσχαρίσιο κρέας",
-        "χωρίς κόκαλα",
-        "ωμό",
-        "μοσχάρι",
-        "ψητό",
-        "με κόκκαλο",
-        "επιλεγμένο",
-        "όλων των ποιοτήτων",
-        "Μοσχαρίσιο"
-      ],
-      "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
-    },
-    {
       "canonical": "usda-169556",
       "name": "Beef, rib eye, small end, lean and fat, cooked, broiled",
       "members": [
@@ -11478,7 +11584,7 @@
     },
     {
       "canonical": "usda-173405",
-      "name": "Beef, rib, lean and fat, raw (336 kcal)",
+      "name": "Beef, rib, back ribs, lean and fat, 30% fat, raw",
       "members": [
         "usda-168685"
       ],
@@ -11498,7 +11604,7 @@
     },
     {
       "canonical": "usda-173384",
-      "name": "Beef, rib, raw (221 kcal)",
+      "name": "Beef, rib, 16% fat, raw",
       "members": [
         "usda-173975"
       ],
@@ -11552,7 +11658,7 @@
     },
     {
       "canonical": "usda-169505",
-      "name": "Beef, rib, lean and fat, raw (333 kcal)",
+      "name": "Beef, rib, whole, lean and fat, 29% fat, raw",
       "members": [
         "usda-168675",
         "usda-168680",
@@ -11582,7 +11688,7 @@
     },
     {
       "canonical": "usda-169508",
-      "name": "Beef, rib, lean and fat, raw (295 kcal)",
+      "name": "Beef, rib, lean and fat, 25% fat, raw",
       "members": [
         "usda-168678",
         "usda-169498"
@@ -11602,7 +11708,7 @@
     },
     {
       "canonical": "usda-170621",
-      "name": "Beef, rib, cooked (238 kcal)",
+      "name": "Beef, rib, 13% fat, cooked",
       "members": [
         "usda-170218",
         "usda-170219",
@@ -11671,7 +11777,7 @@
     },
     {
       "canonical": "usda-169510",
-      "name": "Beef, rib, cooked (291 kcal)",
+      "name": "Beef, rib, 20% fat, cooked",
       "members": [
         "usda-168688",
         "usda-168691",
@@ -11702,7 +11808,7 @@
     },
     {
       "canonical": "usda-169511",
-      "name": "Beef, rib, lean and fat, cooked (341 kcal)",
+      "name": "Beef, rib, lean and fat, 27% fat, cooked",
       "members": [
         "usda-168676",
         "usda-168677",
@@ -11739,13 +11845,14 @@
     },
     {
       "canonical": "usda-169512",
-      "name": "Beef, rib, raw (263 kcal)",
+      "name": "Beef, rib, 20% fat, raw",
       "members": [
         "usda-168612",
         "usda-168690",
         "usda-169509",
         "usda-172145",
-        "usda-172147"
+        "usda-172147",
+        "ciqual-6001"
       ],
       "aliases": [
         "small end",
@@ -11762,7 +11869,8 @@
         "back ribs",
         "lean only",
         "παϊδάκια πίσω",
-        "με κόκαλα"
+        "με κόκαλα",
+        "Βοδινό"
       ],
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
@@ -11814,7 +11922,7 @@
     },
     {
       "canonical": "usda-169504",
-      "name": "Beef, rib, lean and fat, cooked (386 kcal)",
+      "name": "Beef, rib, lean and fat, 32% fat, cooked",
       "members": [
         "usda-168679",
         "usda-168686",
@@ -12043,7 +12151,7 @@
     },
     {
       "canonical": "usda-170225",
-      "name": "Beef, round, cooked (217 kcal)",
+      "name": "Beef, round, 8% fat, cooked",
       "members": [
         "usda-168708",
         "usda-168713",
@@ -12115,7 +12223,7 @@
     },
     {
       "canonical": "usda-168704",
-      "name": "Beef, round, cooked (204 kcal)",
+      "name": "Beef, round, 9% fat, cooked",
       "members": [
         "usda-168616",
         "usda-168702",
@@ -12180,7 +12288,7 @@
     },
     {
       "canonical": "usda-168703",
-      "name": "Beef, round, lean and fat, raw (160 kcal)",
+      "name": "Beef, round, lean and fat, 8% fat, raw",
       "members": [
         "usda-168646",
         "usda-168647",
@@ -12255,7 +12363,7 @@
     },
     {
       "canonical": "usda-168694",
-      "name": "Beef, round, lean and fat, raw (195 kcal)",
+      "name": "Beef, round, lean and fat, 12% fat, raw",
       "members": [
         "usda-168697",
         "usda-168700",
@@ -12286,7 +12394,7 @@
     },
     {
       "canonical": "usda-172131",
-      "name": "Beef, round, cooked (168 kcal)",
+      "name": "Beef, round, 5% fat, cooked",
       "members": [
         "usda-168617",
         "usda-168649",
@@ -12445,7 +12553,7 @@
     },
     {
       "canonical": "usda-172115",
-      "name": "Beef, short loin, lean and fat, cooked (276 kcal)",
+      "name": "Beef, short loin, lean and fat, 19% fat, cooked",
       "members": [
         "usda-168716",
         "usda-168718",
@@ -12592,7 +12700,7 @@
     },
     {
       "canonical": "usda-169537",
-      "name": "Beef, short loin, lean and fat, cooked (294 kcal)",
+      "name": "Beef, short loin, lean and fat, 21% fat, cooked",
       "members": [
         "usda-169541"
       ],
@@ -12996,7 +13104,7 @@
     },
     {
       "canonical": "usda-169457",
-      "name": "Beef, top sirloin, steak, lean and fat, cooked, broiled (212 kcal)",
+      "name": "Beef, top sirloin, steak, lean and fat, 10% fat, cooked, broiled",
       "members": [
         "usda-169458"
       ],
@@ -13015,7 +13123,7 @@
     },
     {
       "canonical": "usda-168727",
-      "name": "Beef, top sirloin, steak, lean and fat, cooked, broiled (243 kcal)",
+      "name": "Beef, top sirloin, steak, lean and fat, 14% fat, cooked, broiled",
       "members": [
         "usda-168729",
         "usda-169552"
@@ -13205,7 +13313,7 @@
     },
     {
       "canonical": "usda-171125",
-      "name": "Chicken, rotisserie, BBQ (175 kcal)",
+      "name": "Chicken, rotisserie, BBQ, 8% fat",
       "members": [
         "usda-171114"
       ],
@@ -13228,7 +13336,7 @@
     },
     {
       "canonical": "usda-171126",
-      "name": "Chicken, rotisserie, BBQ (206 kcal)",
+      "name": "Chicken, rotisserie, BBQ, 11% fat",
       "members": [
         "usda-171118"
       ],
@@ -13346,7 +13454,7 @@
     },
     {
       "canonical": "usda-172852",
-      "name": "Chicken, dark meat, meat only, cooked (149 kcal)",
+      "name": "Chicken, dark meat, meat only, 6% fat, cooked",
       "members": [
         "usda-172376",
         "usda-172856",
@@ -13380,7 +13488,9 @@
       "name": "Chicken, dark meat, meat and skin, cooked",
       "members": [
         "usda-171065",
-        "usda-174498"
+        "usda-174498",
+        "usda-173626",
+        "usda-173625"
       ],
       "aliases": [
         "stewed",
@@ -13402,7 +13512,7 @@
     },
     {
       "canonical": "usda-171070",
-      "name": "Chicken, dark meat, meat only, cooked (192 kcal)",
+      "name": "Chicken, dark meat, meat only, 9% fat, cooked",
       "members": [
         "usda-171069",
         "usda-172853"
@@ -13623,25 +13733,6 @@
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
     {
-      "canonical": "usda-173626",
-      "name": "Chicken, thigh, meat and skin, cooked",
-      "members": [
-        "usda-173625"
-      ],
-      "aliases": [
-        "stewed",
-        "Κοτόπουλο",
-        "κρεατοπαραγωγής",
-        "μπούτι",
-        "κρέας και δέρμα",
-        "μαγειρευτά",
-        "βραστά",
-        "roasted",
-        "ψητά"
-      ],
-      "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
-    },
-    {
       "canonical": "usda-173631",
       "name": "Chicken, wing, meat and skin, cooked",
       "members": [
@@ -13729,7 +13820,8 @@
       "canonical": "usda-171061",
       "name": "Chicken, liver, all classes, cooked",
       "members": [
-        "usda-174491"
+        "usda-174491",
+        "ciqual-40116"
       ],
       "aliases": [
         "simmered",
@@ -14031,7 +14123,7 @@
     },
     {
       "canonical": "usda-172659",
-      "name": "Lamb, leg, lean and fat, raw (187 kcal)",
+      "name": "Lamb, leg, lean and fat, 11% fat, raw",
       "members": [
         "usda-174374",
         "usda-174896"
@@ -14055,7 +14147,7 @@
     },
     {
       "canonical": "usda-172578",
-      "name": "Lamb, leg, lean and fat, raw (201 kcal)",
+      "name": "Lamb, leg, lean and fat, 13% fat, raw",
       "members": [
         "usda-172560",
         "usda-172582",
@@ -14142,7 +14234,7 @@
     },
     {
       "canonical": "usda-172597",
-      "name": "Lamb, shoulder, lean only, cooked (231 kcal)",
+      "name": "Lamb, shoulder, lean only, 14% fat, cooked",
       "members": [
         "usda-172593"
       ],
@@ -14165,7 +14257,7 @@
     },
     {
       "canonical": "usda-172595",
-      "name": "Lamb, shoulder, lean and fat, cooked (291 kcal)",
+      "name": "Lamb, shoulder, lean and fat, 22% fat, cooked",
       "members": [
         "usda-172591"
       ],
@@ -14209,7 +14301,7 @@
     },
     {
       "canonical": "usda-172652",
-      "name": "Lamb, tenderloin, raw (136 kcal)",
+      "name": "Lamb, Australian, tenderloin, 5% fat, raw",
       "members": [
         "usda-172660"
       ],
@@ -14264,7 +14356,7 @@
     },
     {
       "canonical": "usda-174387",
-      "name": "Lamb, foreshank, lean and fat, cooked, braised (258 kcal)",
+      "name": "Lamb, foreshank, lean and fat, 16% fat, cooked, braised",
       "members": [
         "usda-172575"
       ],
@@ -14337,7 +14429,7 @@
     },
     {
       "canonical": "usda-174390",
-      "name": "Lamb, shoulder, lean and fat, raw (251 kcal)",
+      "name": "Lamb, shoulder, imported, lean and fat, 20% fat, raw",
       "members": [
         "usda-172590",
         "usda-172594",
@@ -14367,7 +14459,8 @@
       "canonical": "usda-174442",
       "name": "Lamb, kidney, raw",
       "members": [
-        "usda-174354"
+        "usda-174354",
+        "ciqual-40407"
       ],
       "aliases": [
         "Αρνί",
@@ -14379,7 +14472,8 @@
         "kidneys",
         "εντόσθια και παραπροϊόντα κρέατος",
         "νεφρά",
-        "ωμά"
+        "ωμά",
+        "Νεφρί"
       ],
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
@@ -14458,7 +14552,7 @@
     },
     {
       "canonical": "usda-172623",
-      "name": "Lamb, tenderloin, raw (116 kcal)",
+      "name": "Lamb, New Zealand, tenderloin, 4% fat, raw",
       "members": [
         "usda-174878"
       ],
@@ -14536,7 +14630,7 @@
     },
     {
       "canonical": "usda-172482",
-      "name": "Lamb, foreshank, lean and fat, cooked, braised (243 kcal)",
+      "name": "Lamb, foreshank, lean and fat, 13% fat, cooked, braised",
       "members": [
         "usda-174371"
       ],
@@ -14799,7 +14893,7 @@
     },
     {
       "canonical": "usda-172504",
-      "name": "Lamb, shoulder, lean and fat, raw (259 kcal)",
+      "name": "Lamb, shoulder, US, lean and fat, 21% fat, raw",
       "members": [
         "usda-172496",
         "usda-172500",
@@ -14825,7 +14919,7 @@
     },
     {
       "canonical": "usda-174325",
-      "name": "Lamb, shoulder, lean and fat, cooked (276 kcal)",
+      "name": "Lamb, shoulder, lean and fat, 20% fat, cooked",
       "members": [
         "usda-172555",
         "usda-172558",
@@ -14884,7 +14978,7 @@
     },
     {
       "canonical": "usda-172498",
-      "name": "Lamb, shoulder, lean only, cooked (210 kcal)",
+      "name": "Lamb, shoulder, lean only, 10% fat, cooked",
       "members": [
         "usda-172499",
         "usda-172502",
@@ -14916,7 +15010,8 @@
         "usda-172592",
         "usda-174330",
         "usda-174334",
-        "usda-174419"
+        "usda-174419",
+        "ciqual-21505"
       ],
       "aliases": [
         "whole",
@@ -14939,7 +15034,7 @@
     },
     {
       "canonical": "usda-167915",
-      "name": "Pork, cured, roasted (121 kcal)",
+      "name": "Pork, cured, 4% fat, roasted",
       "members": [
         "usda-167917",
         "usda-168280",
@@ -14987,7 +15082,7 @@
     },
     {
       "canonical": "usda-167916",
-      "name": "Pork, cured, lean only, unheated, raw (95 kcal)",
+      "name": "Pork, cured ham, water added, unheated, lean only, 3% fat, raw",
       "members": [
         "usda-169153"
       ],
@@ -15011,7 +15106,7 @@
     },
     {
       "canonical": "usda-168347",
-      "name": "Pork, cured, lean and fat, unheated, raw (167 kcal)",
+      "name": "Pork, cured ham, water added, unheated, lean and fat, 11% fat, raw",
       "members": [
         "usda-168346",
         "usda-169163"
@@ -15040,7 +15135,7 @@
     },
     {
       "canonical": "usda-169166",
-      "name": "Pork, cured, slice, lean and fat, heated, pan-broil (166 kcal)",
+      "name": "Pork, cured ham, water added, slice, heated, pan-broil, lean and fat, 9% fat",
       "members": [
         "usda-168352"
       ],
@@ -15235,7 +15330,7 @@
     },
     {
       "canonical": "usda-168338",
-      "name": "Pork, cured, lean only, unheated, raw (130 kcal)",
+      "name": "Pork, cured ham, unheated, lean only, 3% fat, raw",
       "members": [
         "usda-168337",
         "usda-168339",
@@ -15292,7 +15387,7 @@
     },
     {
       "canonical": "usda-168354",
-      "name": "Pork, cured, roasted (139 kcal)",
+      "name": "Pork, cured, 5% fat, roasted",
       "members": [
         "usda-168111"
       ],
@@ -15374,7 +15469,7 @@
     },
     {
       "canonical": "usda-168358",
-      "name": "Pork, cured, lean and fat, unheated, raw (177 kcal)",
+      "name": "Pork, cured ham, unheated, lean and fat, 10% fat, raw",
       "members": [
         "usda-168343",
         "usda-169177"
@@ -15425,7 +15520,7 @@
     },
     {
       "canonical": "usda-168359",
-      "name": "Pork, cured, slice, lean and fat, heated, pan-broil (181 kcal)",
+      "name": "Pork, cured ham, slice, heated, pan-broil, lean and fat, 8% fat",
       "members": [
         "usda-169172"
       ],
@@ -15595,7 +15690,7 @@
     },
     {
       "canonical": "usda-168237",
-      "name": "Pork, loin, cooked (217 kcal)",
+      "name": "Pork, loin, 12% fat, cooked",
       "members": [
         "usda-167824",
         "usda-167827",
@@ -15629,7 +15724,7 @@
     },
     {
       "canonical": "usda-167826",
-      "name": "Pork, loin, cooked (242 kcal)",
+      "name": "Pork, loin, 14% fat, cooked",
       "members": [
         "usda-167819",
         "usda-167820",
@@ -15648,7 +15743,8 @@
         "usda-168301",
         "usda-168306",
         "usda-169199",
-        "usda-169200"
+        "usda-169200",
+        "ciqual-28007"
       ],
       "aliases": [
         "center loin",
@@ -15721,7 +15817,7 @@
     },
     {
       "canonical": "usda-167895",
-      "name": "Pork, loin, lean and fat, raw (189 kcal)",
+      "name": "Pork, loin, country-style ribs, lean and fat, 12% fat, raw",
       "members": [
         "usda-168242"
       ],
@@ -15741,7 +15837,7 @@
     },
     {
       "canonical": "usda-168308",
-      "name": "Pork, loin, raw (133 kcal)",
+      "name": "Pork, loin, 4% fat, raw",
       "members": [
         "usda-167829",
         "usda-167833",
@@ -15787,7 +15883,7 @@
     },
     {
       "canonical": "usda-167898",
-      "name": "Pork, loin, cooked (171 kcal)",
+      "name": "Pork, loin, 5% fat, cooked",
       "members": [
         "usda-167899",
         "usda-168240",
@@ -15901,7 +15997,7 @@
     },
     {
       "canonical": "usda-167839",
-      "name": "Pork, loin, raw (155 kcal)",
+      "name": "Pork, loin, 7% fat, raw",
       "members": [
         "usda-168238",
         "usda-168302",
@@ -15930,7 +16026,7 @@
     },
     {
       "canonical": "usda-167818",
-      "name": "Pork, loin, lean and fat, raw (198 kcal)",
+      "name": "Pork, loin, whole, lean and fat, 13% fat, raw",
       "members": [
         "usda-167822",
         "usda-167889",
@@ -15957,7 +16053,7 @@
     },
     {
       "canonical": "usda-168233",
-      "name": "Pork, loin, cooked (209 kcal)",
+      "name": "Pork, loin, 10% fat, cooked",
       "members": [
         "usda-167840",
         "usda-167841",
@@ -16285,9 +16381,12 @@
     },
     {
       "canonical": "usda-171129",
-      "name": "Turkey, thigh, from whole bird, meat only, raw",
+      "name": "Turkey, dark meat, from whole bird, meat only, raw",
       "members": [
-        "usda-171531"
+        "usda-171531",
+        "usda-171525",
+        "usda-174507",
+        "usda-174520"
       ],
       "aliases": [
         "with added solution",
@@ -16296,7 +16395,13 @@
         "από ολόκληρο πουλί",
         "μόνο κρέας",
         "με προσθήκη διαλύματος",
-        "ωμό"
+        "ωμό",
+        "thigh",
+        "drumstick",
+        "κοπανάκι",
+        "σκούρο κρέας από ολόκληρο",
+        "back",
+        "πίσω"
       ],
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
@@ -16355,26 +16460,6 @@
         "with added solution",
         "με προσθήκη διαλύματος",
         "ωμή"
-      ],
-      "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
-    },
-    {
-      "canonical": "usda-171498",
-      "name": "Turkey, whole, meat only, cooked, roasted",
-      "members": [
-        "usda-171496"
-      ],
-      "aliases": [
-        "wing",
-        "Γαλοπούλα",
-        "ολόκληρη",
-        "φτερούγα",
-        "κρέας μόνο",
-        "ψητή",
-        "breast",
-        "Γαλοπούλα ολόκληρη",
-        "στήθος",
-        "μαγειρευτό"
       ],
       "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
     },
@@ -16700,6 +16785,4787 @@
         "average"
       ],
       "reason": "User requested one generic plain-water entry on 2026-11-19. Retain the complete generic bottled-water source profile; no averaging. Mineral and carbonation variants are intentionally omitted, outside the 5% rule."
+    },
+    {
+      "canonical": "off-5202336035700",
+      "members": [
+        "off-5202234610887",
+        "off-5207091000154",
+        "off-5200106870643",
+        "off-5202632006060",
+        "off-5201083325850",
+        "off-5200107080225",
+        "off-5202178086045",
+        "off-5201704064540",
+        "off-5202082000328"
+      ],
+      "aliases": [
+        "Γιαούρτι 2% χωρίς λακτόζη",
+        "Kri Kri",
+        "Aplos 2% yogurt",
+        "Γιαούρτι κουκάκη αγελάδος 2%",
+        "ΦΑΡΜΑ ΚΟΥΚΑΚΗ",
+        "Γιούρτι Αγελάδος Κουκάκη 2%",
+        "Greek yogurt",
+        "ΣΕΡΓΑΛ",
+        "Γιαούρτι αγελάδας 2%",
+        "ΜΕΒΓΑΛ",
+        "Lykas",
+        "Γιαούρτι αγελάδα",
+        "Βιολογικό γιαούρτι αγελάδος",
+        "Ολύμπος",
+        "Cow's milk yogurt",
+        "Kolios",
+        "Αγελαδινό γιαούρτι",
+        "γάλα",
+        "Νεογάλ"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5208086450893",
+      "members": [
+        "off-5200107080102",
+        "off-5202576043602",
+        "off-5200106870216",
+        "off-5200106870384",
+        "off-20616168",
+        "off-5201083251395",
+        "off-5203149005386",
+        "off-5203176020123",
+        "off-5203183000088",
+        "off-5203190216106",
+        "off-5204615130021",
+        "off-5202336094448",
+        "off-5201083328295",
+        "off-5200385103265"
+      ],
+      "aliases": [
+        "Γιαούρτι λύκας",
+        "Marata",
+        "Γιαούρτι αγελάδος πλήρες",
+        "Φάρμα κουκάκη",
+        "Κουκακη αγελαδος παραδοσιακό γιαούρτι",
+        "Traditional Greek cow yogurt",
+        "Lidl",
+        "Παραδοσιακό ελληνικό αγελαδινό γιαούρτι",
+        "Γιαούρτι αγελάδας 3.85%",
+        "ΜΕΒΓΑΛ",
+        "Ροδόπη",
+        "Εβροφαρμα",
+        "Γιαούρτι αγελάδος 3.5%",
+        "Δημητρίου",
+        "Βω αγελαδινό γιαούρτι",
+        "Τρίκκη",
+        "Το Μαρκατι",
+        "Αβ γιαούρτι",
+        "Παραδοσιακό αγελαδινό γιαούρτι Οι Φάρμες Μας Βορείου Ελλάδος"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5208120000268",
+      "members": [
+        "off-5201168415711",
+        "off-4056489771456",
+        "off-5200122771849",
+        "off-5208014000084",
+        "off-5202258024547",
+        "off-5201083342222",
+        "off-0745178366748",
+        "off-4056489702825",
+        "off-5203149005379",
+        "off-5203176013354",
+        "off-5200141740154"
+      ],
+      "aliases": [
+        "Παραδοσιακό κατσικίσιο γιαούρτι",
+        "ΔΩΔΩΝΗ",
+        "Γαλπο",
+        "Δήμας κατσικίσιο",
+        "ΜΕΒΓΑΛ",
+        "Γιαννιώτη",
+        "Γιαούρτι κατσικίσιο γάλα",
+        "Organic goat yogurt",
+        "Rodopi",
+        "Βιολογικό κατσικίσιο γιαούρτι",
+        "ΕΒΡΟΦΑΡΜΑ",
+        "Araxos"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201083325256",
+      "members": [
+        "off-5200106870377",
+        "off-5202178040177",
+        "off-4056489465249",
+        "off-5204139001999",
+        "off-5208120000060",
+        "off-5203149005072",
+        "off-5200115540063",
+        "off-5202736400061",
+        "off-5203176013408",
+        "off-5200148780368"
+      ],
+      "aliases": [
+        "Kefir Farma Koukaki",
+        "Κεφίρ Φάρμα Κουκάκι",
+        "Olympos",
+        "Kefir noma",
+        "Θράκης",
+        "only",
+        "Evol",
+        "ΑΓΝΟ",
+        "Kefir 1.5%",
+        "Rodopi",
+        "Φαρμα ηλείας κεφιρ",
+        "Stamou kefir",
+        "Stamos",
+        "Στάμου Κεφίρ",
+        "Evrofarma",
+        "Θες κεφιρ κλασικό"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202336155712",
+      "members": [
+        "off-5201037508902",
+        "off-5202576302365",
+        "off-4056489190042",
+        "off-5202178050084",
+        "off-5208046089163",
+        "off-5202632002048",
+        "off-5204139001425",
+        "off-5207066131043",
+        "off-5204139001036",
+        "off-5201037509114",
+        "off-5200385103128",
+        "off-5203149001807",
+        "off-5204139001043",
+        "off-5208046090992",
+        "off-5202082000076",
+        "off-5201389400534",
+        "off-5207066114442",
+        "off-5200123950021",
+        "off-5203278056945",
+        "off-3451791340412",
+        "off-5202178000713",
+        "off-5202178080067",
+        "off-4056489628897",
+        "off-5212002255431",
+        "off-5200106870209",
+        "off-4056489108122",
+        "off-5201037508469",
+        "off-5201037508513",
+        "off-5206546002200",
+        "off-5203149001463",
+        "off-5201037508926",
+        "off-5201037509138",
+        "off-5201168116182",
+        "off-5201083347142",
+        "off-5205941084200",
+        "off-4056489125617",
+        "off-5203278036893",
+        "off-5212002253659",
+        "off-5202178000034",
+        "off-5203278056921",
+        "off-5200106871947",
+        "off-5200251590175",
+        "off-5202336168903",
+        "off-5200143060106",
+        "off-5203278062793",
+        "off-5212002255851",
+        "off-5201415200381"
+      ],
+      "aliases": [
+        "Milk, semi-skimmed 1.5%",
+        "γάλα ελαφρύ",
+        "φρέσκο γάλα 1.5%",
+        "ημιαποβουτυρωμένο γάλα",
+        "Delta",
+        "Elle Vire",
+        "Evol",
+        "Galpo",
+        "Marata",
+        "Olympos",
+        "Rodopi",
+        "ΔΕΛΤΑ",
+        "επιλογή μου",
+        "Μανδρέκας",
+        "Μαρατα",
+        "Νεογαλ",
+        "Οι Φάρμες Μας",
+        "Σεργαλ",
+        "ΣΠΥΡΑΓΓ ΤΖΩΡΤΖΑΤΟΣ ΣΙΑ Ε Ε",
+        "Cape Cod Railroad",
+        "Olympos Zois",
+        "Γάλα ζωής ελαφρύ 1.5% Όλυμπος",
+        "Milk, semi-skimmed, lactose-free, 1.5% fat",
+        "ημιαποβουτυρωμένο γάλα χωρίς λακτόζη",
+        "Milbona",
+        "without My Gusto",
+        "Ημι αποβουτυρωμένο γάλα χωρίς λακτόζη",
+        "Fresh milk light 1.5%",
+        "Koukaki",
+        "UHT milk 1.5%",
+        "Του τοπου μας - γάλα αγελαδινό 1.5%",
+        "ΓΑΛΑ ΒΙΟΛΟΓΙΚΟ ΤΟΥ ΤΟΠΟΥ ΜΑΣ ΚΕΡΚΙΝΗ 1.5% ΔΕΛΤΑ",
+        "Το ορεινό μας",
+        "Ροδόπη",
+        "Μεβγαλ",
+        "Mikres Farmes Tou Vounou",
+        "5% λιπαρά",
+        "ΓΑΛΠΟ",
+        "Mr.Grand",
+        "My Κατι",
+        "Milk farmas light 1.5%",
+        "Koukaki Farm",
+        "Pharmaceuticals 1",
+        "Συνεταιρισμός Καλαβρύτων",
+        "Φρέσκο γάλα ελληνικό ελαφρύ 1.5% λιπαρά",
+        "AB",
+        "Φρέσκο ημιαποβουτυρωμένο παστεριωμένο γάλα",
+        "Γιαννιώτικο",
+        "Από τον τόπο μας",
+        "Γάλα υψηλής θερμικής επεξεργασίας",
+        "ADORO"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201415204105",
+      "members": [
+        "off-4056489091585",
+        "off-5208046088821",
+        "off-5210044997661",
+        "off-5201415201180",
+        "off-5201415204143",
+        "off-5202336035144",
+        "off-5201054005323",
+        "off-5206546003115",
+        "off-5201953000375",
+        "off-5206851034446",
+        "off-8710912042907",
+        "off-5202336157112",
+        "off-5201953700091",
+        "off-5202576461215",
+        "off-4056489908180",
+        "off-5208086421190",
+        "off-5203278026177",
+        "off-5213003300069"
+      ],
+      "aliases": [],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5206546000503",
+      "members": [
+        "off-5410298056149",
+        "off-5203278022643"
+      ],
+      "aliases": [],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201415201197",
+      "members": [
+        "off-5204633002676",
+        "off-5204633003161",
+        "off-5202336132478",
+        "off-5207066120726",
+        "off-5206546000039",
+        "off-5200374702318",
+        "off-5202576302426",
+        "off-5200120920973"
+      ],
+      "aliases": [
+        "Έδαμ",
+        "Leader",
+        "Ένταμ",
+        "Edam germany",
+        "AB",
+        "Γερμανίας",
+        "Φέτα τυρί edam",
+        "Royal Edam",
+        "Artima",
+        "EDAM τυρί σε φέτες",
+        "Χαλκιαδάκης",
+        "Μικρή Ολλανδέζα",
+        "ΚΟΡΥΦΗ"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201168915020",
+      "members": [
+        "off-5200130812787"
+      ],
+      "aliases": [
+        "Bionaturels",
+        "Χαλούμι"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201049211425",
+      "members": [
+        "off-5201182029949",
+        "off-5203278051926",
+        "off-5207066128593"
+      ],
+      "aliases": [
+        "Tahini wholegrain, organic",
+        "Olympos",
+        "Ταχίνι ολικής αλέσεως",
+        "Βιολογικό",
+        "Whole wheat tahini",
+        "Masoutis",
+        "σιτάρι",
+        "Ταχίνι ολικής άλεσης",
+        "επιλογή μου"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5200112241055",
+      "members": [
+        "off-5202336145232",
+        "off-5200385111758",
+        "off-5200301806195",
+        "off-5207066126650"
+      ],
+      "aliases": [
+        "Φιστικοβούτυρο 100% σερρων",
+        "ΑΒ",
+        "Γλυκιά Παράδοση",
+        "Peanut butter crunchy",
+        "Mr&Mrs GREEK",
+        "Τραγανό φυστικοβούτυρο",
+        "βούτυρο",
+        "αράπικο φιστίκι",
+        "αραχίδα",
+        "Επιλογή Μου"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5212010300512",
+      "members": [
+        "off-5200132754825"
+      ],
+      "aliases": [
+        "Nutri Valley",
+        "Νιφάδες βρώμης",
+        "βρώμη"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202077003969",
+      "members": [
+        "off-2992818029404"
+      ],
+      "aliases": [
+        "Γαλοπούλα ψητή",
+        "Πασσιας"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5949065020514",
+      "members": [
+        "off-5203278034363",
+        "off-5205810503016",
+        "off-5202591012782"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "Γλυκό καλαμπόκι",
+        "Alterra",
+        "Εδεμ"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5700426231884",
+      "members": [
+        "off-3451790437960",
+        "off-5202576071711",
+        "off-5201054079492",
+        "off-5206851066928",
+        "off-30002432"
+      ],
+      "aliases": [
+        "UHT liquid whipping cream 35%",
+        "Elle & Vire",
+        "Υγρή κρέμα σαντιγί 35%",
+        "Κρέμα γάλακτος",
+        "ΜΑΡΑΤΑ",
+        "Heavy cream 35%",
+        "Fage",
+        "Νουνού κρέμα γάλακτος",
+        "Nounou",
+        "Cooking cream",
+        "Μαγειρική κρέμα"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5206830111199",
+      "members": [
+        "off-5206830200404"
+      ],
+      "aliases": [
+        "Smoked salmon trimmings",
+        "Ypsilon",
+        "κομμάτια καπνιστού σολομού"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5206546002286",
+      "name": "Cottage cheese, 13 g protein",
+      "members": [
+        "off-5203278040319",
+        "off-5207066124663",
+        "off-4001627050016",
+        "off-5760466401043",
+        "off-5202336157457"
+      ],
+      "aliases": [
+        "τυρί κότατζ",
+        "Royal",
+        "Mr. grand",
+        "εξοχικό σπίτι",
+        "Epilogi Mou",
+        "Cottage γαλαξιας 4%",
+        "Arla",
+        "Cottage cheese ab",
+        "Basilopoulos Brand"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202178009006",
+      "name": "Cottage cheese, 11 g protein",
+      "members": [
+        "off-5201054004906",
+        "off-5202336171040",
+        "off-5214000008101",
+        "off-5900531001512"
+      ],
+      "aliases": [
+        "τυρί",
+        "κότατζ",
+        "Olympus",
+        "Flair",
+        "AB",
+        "Family cottage cheese",
+        "Alpiland",
+        "Cottage cheese natural",
+        "Dairly",
+        "Φυσικό"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5206546005478",
+      "name": "Mozzarella, grated or sliced",
+      "members": [
+        "off-5203278045123",
+        "off-5200337312752",
+        "off-5200337312769",
+        "off-5410298152032"
+      ],
+      "aliases": [
+        "Μοτσαρέλα Φέτες",
+        "Royal",
+        "Mozzarella trimmeni",
+        "Masoutis",
+        "μοτσαρέλα τριμμένη",
+        "My market",
+        "Mozzarella trimmeni (kitrini)",
+        "Xyma Mymarket",
+        "Mix mozzarella",
+        "Gold Cheese",
+        "Μείγμα μοτσαρέλας",
+        "τυρί"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-8002670004205",
+      "name": "Mozzarella, fresh",
+      "members": [
+        "off-5202336157556"
+      ],
+      "aliases": [
+        "Μοτσαρέλα",
+        "Granarolo",
+        "Ab",
+        "Φρέσκια μοτσαρέλα"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201083321111",
+      "name": "Ariani",
+      "members": [
+        "off-5203176020352",
+        "off-5200385103159",
+        "off-5200106870063",
+        "off-5202178001154",
+        "off-5208120000053",
+        "off-5202082001080",
+        "off-5203149005058"
+      ],
+      "aliases": [
+        "Αριάνι",
+        "Μευγαλ",
+        "Ayran",
+        "Evrofarma",
+        "αϊράν",
+        "Οι Φάρμες Μας",
+        "Ariani.500ml",
+        "Farm Koukakis",
+        "αριάνι.500 ml",
+        "Όλυμπος",
+        "Ariani (lait battu)",
+        "Neogal",
+        "χτυπημένο γάλα",
+        "ΡΟΔΟΠΗ"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201083352016",
+      "name": "Yogurt, sheep milk, traditional, 6.7% fat",
+      "members": [
+        "off-5200106870100",
+        "off-5202632004011",
+        "off-0745114270429",
+        "off-5202258026329",
+        "off-5202178012396",
+        "off-5203149003191",
+        "off-5202736000117",
+        "off-5202736700000",
+        "off-5200106360038",
+        "off-0944444380000",
+        "off-5200105960000",
+        "off-5201168415704",
+        "off-5203149005355",
+        "off-5206291000599"
+      ],
+      "aliases": [
+        "Παραδοσιακό πρόβειο γιαούρτι",
+        "ΜΕΒΓΑΛ",
+        "Greek sheep yoghurt",
+        "Koukakis Farm",
+        "Ελληνικό πρόβειο γιαούρτι",
+        "ΣΕΡΓΑΛ",
+        "Λεντζάκη",
+        "Όλυμπος πρόβειο γιαούρτι",
+        "Βιολογικο προβειο παραδοσιακό γιαούρτι",
+        "ΡΟΔΟΠΗ",
+        "Γιαούρτι πρόβειο 500g",
+        "ΣΤΑΜΟΥ",
+        "Βάρος Βάρος",
+        "Μεράκι Ηλιάκη",
+        "Τζιφρης",
+        "Παγώνης",
+        "Γιαούρτι πρόβειο δωδώνη",
+        "Σταθωρη"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5200116030099",
+      "name": "Yogurt, sheep milk, 2% fat",
+      "members": [
+        "off-5204139001531",
+        "off-20881931",
+        "off-5202336095353"
+      ],
+      "aliases": [
+        "Γιαούρτι πρόβειο 2%",
+        "TZIFRIS",
+        "ΕΒΟΛ",
+        "Πρόβειο ελαφρύ",
+        "ΓΑΛΠΟ",
+        "AB"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201083328288",
+      "name": "Yogurt, sheep milk, 4% fat",
+      "members": [
+        "off-4056489771449"
+      ],
+      "aliases": [
+        "Πρόβειο γιαούρτι 4% Μεβγαλ",
+        "GALPO"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5200385107034",
+      "name": "Gouda, light, 17% fat",
+      "members": [
+        "off-5201953991536",
+        "off-4056489908203",
+        "off-4056489817727"
+      ],
+      "aliases": [
+        "τυρί",
+        "My Cheese",
+        "Martats",
+        "Φως",
+        "Gouda light by",
+        "Milbona",
+        "Gold",
+        "γκούντα τυρί"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201301120830",
+      "name": "Halloumi, high salt",
+      "members": [
+        "off-5202178011696",
+        "off-5202877000762"
+      ],
+      "aliases": [
+        "Χαλούμι",
+        "Ektos",
+        "Olympus",
+        "Silos"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-8002503241005",
+      "members": [
+        "off-8010721981306",
+        "off-4056489192930",
+        "off-5202336157334",
+        "off-5202336157358",
+        "off-4056489192923"
+      ],
+      "aliases": [
+        "Τριμμένο",
+        "παρμεζάνα",
+        "ρετζιάνο",
+        "Ambrosi parmeggiano",
+        "Τριμμένη ΑΒ",
+        "Parmigiano reggiano, grated",
+        "Parmareggio",
+        "Parmigiano reggiano PDO flakes",
+        "Milbona",
+        "Νιφάδες ΠΟΠ",
+        "Μάρκετ ΑΒ",
+        "Ab parmigiano reggiano",
+        "Grana Padano DOP rallado/ralado",
+        "LIDL",
+        "τριμμένο τυρί"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202178081262",
+      "name": "Kefalotyri",
+      "members": [
+        "off-4056489907909",
+        "off-5202178004001"
+      ],
+      "aliases": [
+        "Κεφαλοτυρι",
+        "Ολύμπος",
+        "Kefalotyri from sheep’s and goat’s milk",
+        "GALPO - Lidl",
+        "Κεφαλοτύρι από πρόβειο και κατσικίσιο γάλα",
+        "Κεφαλοτύρι τριμμένο"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201054070062",
+      "name": "Kefalotyri, 30 g protein",
+      "members": [
+        "off-5214000089384"
+      ],
+      "aliases": [
+        "Κεφαλοτύρι",
+        "ΦΑΓΕ",
+        "Κεφαλοτύρι τριμμένο",
+        "Alpiland"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201066441416",
+      "name": "Tomatoes, chopped or passata",
+      "members": [
+        "off-5202576097735",
+        "off-5201066018007",
+        "off-5201066171177",
+        "off-5202576099104",
+        "off-2000000121721",
+        "off-5212002209144",
+        "off-5201330410209",
+        "off-5203223411546"
+      ],
+      "aliases": [
+        "Ντομάτες ψιλοκομμένες",
+        "τομάτες",
+        "Κύκνος",
+        "Ψιλοκομμένες ντομάτες σε ελαφρά συμπυκνωμένο χυμό ντομάτας",
+        "Μαράτα",
+        "Τομάτα περαστή στο μύλο",
+        "my kouzina",
+        "πασάτα",
+        "ελαφρά συμπυκνωμένος χυμός τομάτας",
+        "Γκρέκα",
+        "Biofarma Dimfil"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201066111135",
+      "name": "Ketchup, 22 g sugar",
+      "members": [
+        "off-5202576630482",
+        "off-5202336092635"
+      ],
+      "aliases": [
+        "Κέτσαπ",
+        "Κλασικό κέτσαπ",
+        "Κύκνος",
+        "Μαράτα",
+        "AB"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-4056489907060",
+      "name": "Mustard, mild",
+      "members": [
+        "off-5202132010277",
+        "off-5203278023749",
+        "off-5203278023732",
+        "off-8410066147533"
+      ],
+      "aliases": [
+        "Μουστάρδα",
+        "Condito",
+        "Ήπια μουστάρδα",
+        "Classic mustard",
+        "Mr. Grand",
+        "Mustard pikantiki-hot",
+        "Μουστάρδα πικαντίκι καυτή",
+        "Heinz"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202336137534",
+      "name": "Mustard",
+      "members": [
+        "off-5201066012739"
+      ],
+      "aliases": [
+        "Μουστάρδα",
+        "ΑΒ",
+        "Mustard hot",
+        "Kyknos",
+        "Ζεστή μουστάρδα"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202132010123",
+      "name": "Mayonnaise, 67% fat",
+      "members": [
+        "off-5203278032697"
+      ],
+      "aliases": [
+        "μαγιονέζα",
+        "Condito mayonnaise"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-8722700498704",
+      "name": "Mayonnaise, light, 26% fat",
+      "members": [
+        "off-20207199",
+        "off-8722700498728",
+        "off-67466138"
+      ],
+      "aliases": [
+        "Μαγιονεζα light",
+        "Hellmann's",
+        "Kania",
+        "Μαγιονέζα ελαφριά",
+        "Light mayo",
+        "μαγιονέζες"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-4056489056010",
+      "name": "Black-eyed beans, dry",
+      "members": [
+        "off-5202336137756"
+      ],
+      "aliases": [
+        "Μαυρομάτικα φασόλια",
+        "Lidl",
+        "ΑΒ"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5204217905416",
+      "name": "Giant beans, dry",
+      "members": [
+        "off-5205941033048"
+      ],
+      "aliases": [
+        "Φασόλια γίγαντες",
+        "Ola bio"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5204217907014",
+      "name": "Flaxseed",
+      "members": [
+        "off-5200401300760",
+        "off-5200300107057"
+      ],
+      "aliases": [
+        "Λιναρόσπορος καφέ",
+        "Ola bio",
+        "Επιθεώρηση Λογοτεχνίας",
+        "Organic broken flaxseed",
+        "Bioagros",
+        "Βιολογικός Σπασμένος Λιναρόσπορος"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201049625505",
+      "name": "Quinoa, dry",
+      "members": [
+        "off-5204217902217",
+        "off-5200127870059",
+        "off-5204217903153"
+      ],
+      "aliases": [
+        "κινόα",
+        "Avoid Haitiglou",
+        "Bal Organics",
+        "Μαλλιά",
+        "Νιφάδες κινόα (ολικής άλεσης)",
+        "Ola Bio"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5200127870271",
+      "name": "Chia seeds",
+      "members": [
+        "off-5201049625000"
+      ],
+      "aliases": [
+        "Βιολογικοί σπόροι",
+        "τσία",
+        "Organic chia seeds",
+        "BDL"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202336122264",
+      "name": "Walnuts, shelled",
+      "members": [
+        "off-5208046135730",
+        "off-5205944020885"
+      ],
+      "aliases": [
+        "Καρυδόψιχα ωμή",
+        "ΑΒ",
+        "Καρύδια ψίχα αμερικής"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202576282582",
+      "name": "Corn flakes",
+      "members": [
+        "off-5200122110334",
+        "off-5202646000016"
+      ],
+      "aliases": [
+        "Νιφάδες καλαμποκιού",
+        "καλαμπόκι",
+        "cornflakes",
+        "kornflakes",
+        "κορνφλέικς",
+        "Millhouse"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201469000029",
+      "name": "Orange juice, 9 g sugar",
+      "members": [
+        "off-5202576043855",
+        "off-5200106870483",
+        "off-5201037404112",
+        "off-5201037404785"
+      ],
+      "aliases": [
+        "Χυμός Πορτοκάλι",
+        "Lakonia",
+        "Orange juice marata",
+        "Έτος χυμού πορτοκαλιού",
+        "Orange juice κουκακη 500ml",
+        "Koulaks",
+        "Δέλτα",
+        "Life 100% natural orange juice",
+        "100% φυσικός χυμός πορτοκαλιού"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5200131110028",
+      "name": "Pomegranate juice",
+      "members": [
+        "off-5206769330012"
+      ],
+      "aliases": [
+        "χυμός",
+        "ΦΑΡΡΩΝ",
+        "Οικογένεια Χριστοδούλου"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202535177058",
+      "name": "Strawberry jam",
+      "members": [
+        "off-3045320012149",
+        "off-5200113372604"
+      ],
+      "aliases": [
+        "Μαρμελάδα φράουλα",
+        "Healthy Habits",
+        "Bonne Manan",
+        "Χειροποίητη μαρμελάδα φράουλα",
+        "οι γουμένισσες"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202040080201",
+      "name": "Pasteli",
+      "members": [
+        "off-5201778003124",
+        "off-5202732007042"
+      ],
+      "aliases": [
+        "Παστέλι",
+        "Αφων Λάμπου",
+        "Παστέλ",
+        "Michel"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202576681767",
+      "name": "Spinach, frozen",
+      "members": [
+        "off-5201262090012",
+        "off-20616823"
+      ],
+      "aliases": [
+        "Σπανάκι",
+        "Sklaveniti",
+        "Μπάρμπα Στάθης",
+        "Lidl"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201262001360",
+      "name": "Green beans, frozen",
+      "members": [
+        "off-5205810508134",
+        "off-5201262001292",
+        "off-5201262120054"
+      ],
+      "aliases": [
+        "Φασολάκια",
+        "Μπάρμπα Στάθης",
+        "Alterra",
+        "Φασολάκια στρογγυλά",
+        "Φασολάκια πλατιά βιολογικές καλλιέργειες"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5201673005223",
+      "name": "Pita, wheat",
+      "members": [
+        "off-5201673005247",
+        "off-4056489907732",
+        "off-5200114123106",
+        "off-5201155001415"
+      ],
+      "aliases": [
+        "Μίνι πίτα από σιτάρι",
+        "ψωμί",
+        "Wheat mini pita bread",
+        "Pain pita",
+        "Από τον πατέρα",
+        "10 Pitas",
+        "Lidl",
+        "10 Πίτες",
+        "Home",
+        "Ποιος"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5200107230231",
+      "name": "Arabic pita",
+      "members": [
+        "off-4056489603719",
+        "off-4335619098329"
+      ],
+      "aliases": [
+        "Αραβική πίτα",
+        "Artopoulos",
+        "Χρυσός Μυλος",
+        "Lidl"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202336154944",
+      "name": "Mushrooms, white, packed",
+      "members": [
+        "off-8710431034315",
+        "off-5200128642068"
+      ],
+      "aliases": [
+        "Μανιτάρια",
+        "Gustona",
+        "Holco",
+        "Frescon"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5449000214799",
+      "name": "Cola, sugar free",
+      "members": [
+        "off-5449000133335",
+        "off-5449000233295",
+        "off-5449000131836",
+        "off-5449000133328",
+        "off-5449000169358",
+        "off-5449000050212",
+        "off-5449000283870",
+        "off-5201946900736",
+        "off-5201946900927",
+        "off-5201946900750",
+        "off-5201946900644",
+        "off-5201156039653",
+        "off-5202238120337",
+        "off-20883522",
+        "off-5206542003638",
+        "off-5000112652871",
+        "off-5449000227041"
+      ],
+      "aliases": [
+        "κόλα",
+        "Coke zero",
+        "COCA-COLA SERVICES SA/NV",
+        "Μηδενική ζάχαρη",
+        "Coca-Cola zero caffeine free",
+        "Χωρίς Καφεΐνη",
+        "Coca-Cola zero 500ml",
+        "Cocacola zero sugar",
+        "Coca-Cola light",
+        "Coca-Cola sans sucres sans colories",
+        "Χωρίς Ζάχαρα Χωρίς χρώματα",
+        "Vikos Cola zero sugar",
+        "ουρά",
+        "Βίκος cola",
+        "Βίκος Cola με στεβια",
+        "Pepsi max zéro sucre",
+        "μηδέν ζάχαρη",
+        "Lou cola zero",
+        "Loux",
+        "Freeway cola zero",
+        "Αυτοκινητόδρομος",
+        "Green cola",
+        "Πράσινη κόλλα",
+        "Αεριούχο Αναψυκτικό με λίγες θερμίδες Με γλυκαντικό Χωρίς ζάχαρη",
+        "330ml can",
+        "Κονσέρβα",
+        "Coca cola lemon zero sucres",
+        "λεμόνι"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5449000000439",
+      "name": "Cola",
+      "members": [
+        "off-5449000054227",
+        "off-5449000214911",
+        "off-54491472",
+        "off-5201946901115",
+        "off-5201946900330"
+      ],
+      "aliases": [
+        "κόλα",
+        "Coca-Cola",
+        "Coca-Cola original taste",
+        "COCA-COLA SERVICES SA/NV",
+        "Πρωτότυπο κοκ",
+        "Cocacola mini πρωτότυπη γεύση",
+        "Cola 500 ml",
+        "Βίκος cola",
+        "Bikos cola",
+        "αναψυκτικό τύπου κόλα"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5202632007173",
+      "name": "Milk, goat",
+      "members": [
+        "off-5200134060023",
+        "off-5202178082559",
+        "off-5202178000331"
+      ],
+      "aliases": [
+        "Κατσικίσιο γάλα",
+        "ΣΕΡΓΑΛ",
+        "Γάλα βιολογικό κατσικίσιο 3.7%",
+        "Όλυμπος"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5208086436149",
+      "name": "Peanut butter, sweetened",
+      "members": [
+        "off-5203278046557"
+      ],
+      "aliases": [
+        "Τραγανό φυστικοβούτυρο",
+        "βούτυρο",
+        "αράπικο φιστίκι",
+        "αραχίδα",
+        "φιστικοβούτυρο",
+        "Peanut butter crunchy",
+        "Mr.grand"
+      ],
+      "reason": "One type: every macro within 10% of this row, or within label rounding. Brands stay searchable."
+    },
+    {
+      "canonical": "off-5449000233332",
+      "members": [
+        "off-5449000335906"
+      ],
+      "aliases": [
+        "πορτοκάλι"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201491588021",
+      "members": [
+        "off-5201491102005"
+      ],
+      "aliases": [
+        "Τσακίρης Τσίπς"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201008005119",
+      "members": [
+        "off-5201008005133"
+      ],
+      "aliases": [
+        "Αμαρέτι"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5206851071496",
+      "members": [
+        "off-5206851071427",
+        "off-5206851071410",
+        "off-18664043",
+        "off-5206851102053",
+        "off-5206851101971",
+        "off-5206851067772",
+        "off-5206851065617",
+        "off-5206851102732",
+        "off-5206851101902"
+      ],
+      "aliases": [
+        "ΝΟΥΝΟΥ",
+        "Επιτόκιο 1",
+        "Στραγγιστό 1.5% χωρίς λακτόζη",
+        "Greek strained yoghurt 1.5%",
+        "Nounou",
+        "Ελληνικό στραγγιστό γιαούρτι 1",
+        "Greek strained yoghurt - lactose free",
+        "Yogurt"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5207353010280",
+      "members": [
+        "off-5207353010273"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5207353001356",
+      "members": [
+        "off-5207353001349"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5207353009284",
+      "members": [
+        "off-0007011820163",
+        "off-5207353009345"
+      ],
+      "aliases": [
+        "συμπληρώματα bodybuilding",
+        "σκόνες πρωτεΐνης"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201083351996",
+      "members": [
+        "off-5201083351972",
+        "off-5201083351958"
+      ],
+      "aliases": [
+        "Mevgal",
+        "Πουτίγκα με υψηλή περιεκτικότητα σε πρωτεΐνη"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5206851102336",
+      "members": [
+        "off-5206851102237",
+        "off-5206851102329",
+        "off-5206851102763",
+        "off-5206851102411"
+      ],
+      "aliases": [
+        "Δυναμικό μπολ",
+        "Nounou",
+        "γιαούρτια φρούτων"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5213005580063",
+      "members": [
+        "off-5213005580087",
+        "off-5213005581299",
+        "off-5213005581350",
+        "off-5213005581367",
+        "off-5213005581374"
+      ],
+      "aliases": [
+        "ISO Touch isolated + whey protein",
+        "Πρωτεΐνη ορού γάλακτος",
+        "ISO touch pure isolate protein"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5213004131822",
+      "members": [
+        "off-5213004130764"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201037713306",
+      "members": [
+        "off-5201037712033"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5200100943473",
+      "members": [
+        "off-0200100943473"
+      ],
+      "aliases": [
+        "Violanta",
+        "μπάρα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5144002614379",
+      "members": [
+        "off-5214002614379"
+      ],
+      "aliases": [
+        "γαλοπούλα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-4056489381846",
+      "members": [
+        "off-0056489381846"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-8000500071083",
+      "members": [
+        "off-80177616"
+      ],
+      "aliases": [
+        "Filled milk chocolate with A milky filling",
+        "ΓΕΜΙΣΤΗ ΣΟΚΟΛΑΤΑ ΓΑΛΑΚΤΟΣ ΜΕ ΓΑΛΑΚΤΙΚΗ ΓΕΜΙΣΗ",
+        "γάλα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-7622300336738",
+      "members": [
+        "off-7622202272691"
+      ],
+      "aliases": [
+        "OREO οικογενειακή συσκευασία"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-9002975301558",
+      "members": [
+        "off-9002975301268"
+      ],
+      "aliases": [
+        "Haribo żelki 175g",
+        "Αλεύρι τριχωτό 175γρ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5999884034209",
+      "members": [
+        "off-5999884034612"
+      ],
+      "aliases": [
+        "Hell energy drink ap 25cl",
+        "ενεργειακό ποτό"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5060575581842",
+      "members": [
+        "off-5060575581835",
+        "off-5060575581811"
+      ],
+      "aliases": [
+        "πρωτεΐνη ορού γάλακτος",
+        "100% ISO whey zero (banana)",
+        "100% Μπανάνα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201360567003",
+      "members": [
+        "off-5201360567713"
+      ],
+      "aliases": [
+        "7 days",
+        "Μίνι κρουασάν"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201127097002",
+      "members": [
+        "off-3800209838650"
+      ],
+      "aliases": [
+        "ION",
+        "αλείμματα κακάο και φουντουκιών"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202336074310",
+      "members": [
+        "off-5202336057337"
+      ],
+      "aliases": [
+        "ΑΒ Βασιλόπουλος"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201024531654",
+      "members": [
+        "off-5201024531685"
+      ],
+      "aliases": [
+        "Φουντούνια"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201037712545",
+      "members": [
+        "off-5201037712637",
+        "off-5201037712538",
+        "off-5201037707343"
+      ],
+      "aliases": [
+        "Greek yogurt",
+        "Delta Complet 2%",
+        "Ελληνικό γιαούρτι",
+        "Ολοκληρώθηκε"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201310004749",
+      "members": [
+        "off-5201310723220"
+      ],
+      "aliases": [
+        "esti",
+        "χούμους λεμόνι"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5207066127336",
+      "members": [
+        "off-5207066127350"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201004040626",
+      "members": [
+        "off-5201040404062"
+      ],
+      "aliases": [
+        "Papadopoulou",
+        "Κρέμα κρακερ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201004030191",
+      "members": [
+        "off-5201004030092"
+      ],
+      "aliases": [
+        "Papadopoulos",
+        "Μίνι μπισκότα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201004154835",
+      "members": [
+        "off-5201004190000"
+      ],
+      "aliases": [
+        "Μπαρ",
+        "γκρανόλα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201004020758",
+      "members": [
+        "off-5201004020956"
+      ],
+      "aliases": [
+        "Πεπτικό"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5740900401662",
+      "members": [
+        "off-5740900403772"
+      ],
+      "aliases": [
+        "Lurpak by Arla",
+        "βούτυρα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202178085772",
+      "members": [
+        "off-5202178082757"
+      ],
+      "aliases": [
+        "Olympus",
+        "Κεφίρ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201310000659",
+      "members": [
+        "off-5201310722780"
+      ],
+      "aliases": [
+        "Υφαντής",
+        "Κάστρο"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201882006660",
+      "members": [
+        "off-5201882005335"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5200104656010",
+      "members": [
+        "off-5200104656003"
+      ],
+      "aliases": [
+        "Augodiatrofiki",
+        "Κρέμα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201583188122",
+      "members": [
+        "off-5201583184513"
+      ],
+      "aliases": [
+        "Λάβδας",
+        "ΓΟΥΜΛΑ ΑΝΩ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201008422923",
+      "members": [
+        "off-5201008994000",
+        "off-5201008001104"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201037713009",
+      "members": [
+        "off-5201037713030"
+      ],
+      "aliases": [
+        "DELTA",
+        "ΠΟΥΤΙΝΓΚ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201106168204",
+      "members": [
+        "off-5201106167726"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5000159555715",
+      "members": [
+        "off-5000159555500"
+      ],
+      "aliases": [
+        "Mars"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201037702263",
+      "members": [
+        "off-5201037713450"
+      ],
+      "aliases": [
+        "Delta"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5213000780819",
+      "members": [
+        "off-5213000780857"
+      ],
+      "aliases": [
+        "mouveat",
+        "Μπισκότο"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201083352665",
+      "members": [
+        "off-5201083349375"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202576250437",
+      "members": [
+        "off-5202576032538"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5012501057006",
+      "members": [
+        "off-5205230006586"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-2959631005565",
+      "members": [
+        "off-2959631005305"
+      ],
+      "aliases": [
+        "Κοντινό"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5203278056433",
+      "members": [
+        "off-5203278053036"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201219046154",
+      "members": [
+        "off-5201219481146"
+      ],
+      "aliases": [
+        "Nestlé",
+        "στιγμιαίοι καφέδες"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201005083462",
+      "members": [
+        "off-5201005073104"
+      ],
+      "aliases": [
+        "διασκέδαση"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202234610948",
+      "members": [
+        "off-5202234610931"
+      ],
+      "aliases": [
+        "επιδόρπιο γιαουρτιού"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202234611174",
+      "members": [
+        "off-5202234611181"
+      ],
+      "aliases": [
+        "Κρι Κρι"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-3073781226331",
+      "members": [
+        "off-3073781192148"
+      ],
+      "aliases": [
+        "Laughing Cow",
+        "The That Screams",
+        "τυρί για επάλειψη"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201106270648",
+      "members": [
+        "off-5201106272789"
+      ],
+      "aliases": [
+        "Μαργαρίνη",
+        "Μινέρβα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201059010537",
+      "members": [
+        "off-5201059017437"
+      ],
+      "aliases": [
+        "Σόγια κιμάς πορτοκάλι χρώμα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201389305570",
+      "members": [
+        "off-5201389305556"
+      ],
+      "aliases": [
+        "Πόσιμο γιαούρτι high protein"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201054073490",
+      "members": [
+        "off-2261476003706"
+      ],
+      "aliases": [
+        "Τρικαλινό ημίσκληρο ήπειρος οικογενειακό ελαφρύ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202575007773",
+      "members": [
+        "off-0046567509013",
+        "off-5202575004505",
+        "off-5202575007711"
+      ],
+      "aliases": [
+        "Kapnisti galopoula me elaiolado",
+        "Kreata farm",
+        "Καπνιστή γαλοπούλα με ελαιόλαδο",
+        "Sliced cooked turkey fillet with olive oil",
+        "Φιλέτο γαλοπούλας ψημένη σε φέτες με ελαιόλαδο",
+        "Εν Ελλαδι"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5207353000045",
+      "members": [
+        "off-5207353000656"
+      ],
+      "aliases": [
+        "Whey protein",
+        "Πρωτεΐνη ορού γάλακτος"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-4335619303157",
+      "members": [
+        "off-4304493271845"
+      ],
+      "aliases": [
+        "πρωτεΐνη ορού γάλακτος"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201024865186",
+      "members": [
+        "off-0244040865186"
+      ],
+      "aliases": [
+        "Quaker nuts",
+        "Καρύδια"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201057012113",
+      "members": [
+        "off-7622202233876",
+        "off-76224904"
+      ],
+      "aliases": [
+        "Cacao chocolate",
+        "σοκολάτα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201127010155",
+      "members": [
+        "off-5012501010148",
+        "off-5012501068019"
+      ],
+      "aliases": [],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5012501013170",
+      "members": [
+        "off-5201127013095"
+      ],
+      "aliases": [
+        "Σοκολάτα φουντούκι",
+        "Υγρά"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5200413304862",
+      "members": [
+        "off-5200413302066"
+      ],
+      "aliases": [
+        "Choco myths mini milk chocolates",
+        "Greets",
+        "γάλα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5012501022042",
+      "members": [
+        "off-5012501022097"
+      ],
+      "aliases": [
+        "Milk chocolate with whole almonds",
+        "Σοκολάτα γάλακτος με Ολόκληρα Αμύγδαλα",
+        "γάλα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5202077002245",
+      "members": [
+        "off-0241071002245"
+      ],
+      "aliases": [
+        "Μπέικον"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201415200770",
+      "members": [
+        "off-2241315200770"
+      ],
+      "aliases": [
+        "Cottage cheese",
+        "Dirillo",
+        "τυρί",
+        "κότατζ"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201415204563",
+      "members": [
+        "off-2957395030472"
+      ],
+      "aliases": [
+        "Adoro light 10%",
+        "Λατρεύω το φως 10%"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5900783009496",
+      "members": [
+        "off-5000157076410"
+      ],
+      "aliases": [
+        "Σοβαρά καλή μαγιονέζα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-7613031467303",
+      "members": [
+        "off-7613033213342"
+      ],
+      "aliases": [
+        "Fitness céréales chocolat noir",
+        "σοκολάτα"
+      ],
+      "reason": "The same product under several barcodes."
+    },
+    {
+      "canonical": "off-5201193216369",
+      "members": [
+        "off-5201193216345",
+        "off-5201193216536"
+      ],
+      "aliases": [
+        "Λιγκουίνι",
+        "Σπαγγετονι",
+        "Μέλισσα",
+        "Melissa plexoudes",
+        "Μέλισσα Πλεξούδες"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5060575581620",
+      "members": [
+        "off-5905842133464"
+      ],
+      "aliases": [
+        "φράουλα",
+        "πρωτεΐνη σε σκόνη",
+        "Nt protein powder (strawberry)",
+        "Nt protein powder (vanilla)",
+        "βανίλια"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5902444702005",
+      "members": [
+        "off-5902444701992",
+        "off-5902444702036"
+      ],
+      "aliases": [
+        "Σοκολάτα",
+        "πρωτεΐνη σε σκόνη",
+        "Protein powder - chocolate",
+        "Protein powder - cookies",
+        "μπισκότα",
+        "Protein powder - strawberry",
+        "φράουλα"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5060575580135",
+      "members": [
+        "off-5060575581217",
+        "off-5060575581200"
+      ],
+      "aliases": [
+        "μπισκότα",
+        "κρέμα",
+        "Ultimate whey protein cookies and cream",
+        "Crème brûlée",
+        "Πρωτεΐνη ορού γάλακτος"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5201010015939",
+      "members": [
+        "off-0040010015946"
+      ],
+      "aliases": [
+        "Σπαγγέτι πρωτεΐνης",
+        "Protein spaghetti",
+        "Protein penne ριγκατε"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5201013020909",
+      "members": [
+        "off-5201013021012"
+      ],
+      "aliases": [
+        "Σπαγγέτι",
+        "Κριθαράκι"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-8001250120120",
+      "members": [
+        "off-8001250120236"
+      ],
+      "aliases": [
+        "Αρ 12",
+        "σπαγγέτι",
+        "De Cecco spaghetti nr. 12",
+        "Tortiglioni n° 23",
+        "ζυμαρικά τορτιλιόνι"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5201193202324",
+      "members": [
+        "off-5201193202331"
+      ],
+      "aliases": [
+        "σπαγγέτι χωρίς γλουτένη",
+        "ζυμαρικά",
+        "Melissa gf spaghetti",
+        "Gluten free fusili"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5200378300060",
+      "members": [
+        "off-5200378300077"
+      ],
+      "aliases": [
+        "ΒΥΤΙΝΑ ΜΠΙΔΕΣ",
+        "Bides BYTINA",
+        "Pennes Bytinas",
+        "Πέννες Βυτίνας"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-4008558402259",
+      "members": [
+        "off-8852707200656"
+      ],
+      "aliases": [
+        "Nt Indian mackerel in tomato & chilli sauce",
+        "Ινδικό σκουμπρί σε σάλτσα ντομάτας και τσίλι",
+        "ντομάτα",
+        "τομάτα"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5201083350050",
+      "members": [
+        "off-0520108335017",
+        "off-5201083350111"
+      ],
+      "aliases": [
+        "Ζελέ με γεύση φράουλα με κομμάτια φρούτων",
+        "Strawberry flavoured jelly with fruit pieces",
+        "Peach flavoured jelly with fruit pieces",
+        "Ζελέ με γεύση ροδάκινο με κομμάτια φρούτων",
+        "Zele recor",
+        "Record"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5900281000377",
+      "members": [
+        "off-5900281002982"
+      ],
+      "aliases": [
+        "Spicy lecsó with mushrooms",
+        "πικάντικο με μανιτάρια"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5201002002886",
+      "members": [
+        "off-5201002002893"
+      ],
+      "aliases": [
+        "σοκολάτα",
+        "Couvertoure drops - dark chocolate",
+        "Κουβερτούρα σε νιφάδες Γιώτης"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5941194000252",
+      "members": [
+        "off-5941194000740"
+      ],
+      "aliases": [
+        "Πίτσα κράκερ",
+        "Crackers pizza",
+        "Crackers ham",
+        "κράκερ με γεύση ζαμπόν"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5203064008400",
+      "members": [
+        "off-5203064008417"
+      ],
+      "aliases": [
+        "Αλλατίνη γεμάτα τραγανά φράουλα",
+        "Αλλατίνη γεμάτα τραγανά πορτοκάλι"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5999885747061",
+      "members": [
+        "off-5999885747085"
+      ],
+      "aliases": [
+        "φράουλα",
+        "τσάι",
+        "Xixo ice tea strawberry",
+        "Xoxo peach ice tea",
+        "μουστακακης",
+        "ροδάκινο"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5999571050598",
+      "members": [
+        "off-5999571051298"
+      ],
+      "aliases": [
+        "φρουτώδες",
+        "Xixo #tutti fruity",
+        "Xixo tutti fruti apple",
+        "Μήλο"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-4751037280731",
+      "members": [
+        "off-4751037281219"
+      ],
+      "aliases": [
+        "λεμόνι",
+        "τζίντζερ",
+        "πιπερόριζα",
+        "Rudy's Kombucha lemon & ginger",
+        "Rudy's kombucha rhubarb",
+        "Ραβέντι",
+        "Ραβέντι Κομπούχα του Ρούντι"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5204193847403",
+      "members": [
+        "off-5204193844402"
+      ],
+      "aliases": [
+        "Βαλσάμικο Ξίδι Καραμελωμένο Κρεμμύδι",
+        "ξύδι",
+        "Country chips - balsamic vinegar & caramelised onion",
+        "Country chips cheese",
+        "Τυρί"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5204193840930",
+      "members": [
+        "off-5204193843931"
+      ],
+      "aliases": [
+        "αλάτι",
+        "Φούρνου oven baked chips sea salt",
+        "Φούρνου oven baked chips barbeque λαχανικών veggies barbeque"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-8722700001232",
+      "members": [
+        "off-8712100619922",
+        "off-2000000121720",
+        "off-5601165005791",
+        "off-5063270103524"
+      ],
+      "aliases": [
+        "βανίλια",
+        "καραμέλα",
+        "Lipton vanilla caramel pyramide 20ps",
+        "CUVECO AS",
+        "Lipton earl grey 25ps",
+        "αρωματισμένα μαύρα τσάγια",
+        "Lipton intense mint",
+        "έντονη μέντα",
+        "LIPTON camomile infusion",
+        "φακελάκια τσαγιού"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5204057002351",
+      "members": [
+        "off-2000000121748"
+      ],
+      "aliases": [
+        "Υποβρύχιο πικραμύγδαλο",
+        "Υποβρύχιο μαστίχα",
+        "υποβρύχιο μαστίχα submarine sweet"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5205727996697",
+      "members": [
+        "off-5205727996680"
+      ],
+      "aliases": [
+        "Πλαστική",
+        "Plastry roślinne o smaku goudy",
+        "Plastry roślinne pomidor-bazylia"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-5202234140988",
+      "members": [
+        "off-5202234141541"
+      ],
+      "aliases": [
+        "γιαούρτι φράουλα",
+        "Strawberry yogurt",
+        "Aktiniaio"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "off-2210791005360",
+      "members": [
+        "off-2210791004967",
+        "off-2210633005084",
+        "off-2210633005107",
+        "off-5202884004586"
+      ],
+      "aliases": [
+        "Κοτομπουκιές προψημένες πανέ με νιφάδες καλαμποκιού",
+        "Κοτομπουκιές με κορν φλέικς",
+        "κοτόπουλο",
+        "Σνίτσελ κοτόπουλο πανε",
+        "Σνίτσελ Κοτόπουλου",
+        "Σνίτσελ Κοτόπουλο Πανέ Προψημένο Νωπό Σκλαβενίτης"
+      ],
+      "reason": "Flavours, shapes or labels of one product with every macro within 10%."
+    },
+    {
+      "canonical": "usda-172183",
+      "members": [
+        "ciqual-22001"
+      ],
+      "aliases": [
+        "Ασπράδι αυγού",
+        "ωμό",
+        "αυγό",
+        "αβγό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171493",
+      "members": [
+        "ciqual-36305"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171081",
+      "members": [
+        "ciqual-36300"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174347",
+      "members": [
+        "ciqual-34003"
+      ],
+      "aliases": [
+        "Κουνέλι",
+        "άγριο",
+        "κρέας",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174348",
+      "members": [
+        "ciqual-34004"
+      ],
+      "aliases": [
+        "Κουνέλι",
+        "άγριο",
+        "κρέας",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174470",
+      "members": [
+        "ciqual-36501"
+      ],
+      "aliases": [
+        "Χήνα",
+        "κρέας και δέρμα",
+        "ωμά"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172412",
+      "members": [
+        "ciqual-36503"
+      ],
+      "aliases": [
+        "roasted/baked",
+        "Χήνα",
+        "κρέας και δέρμα",
+        "ψητή ψητή"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168422",
+      "members": [
+        "ciqual-20103"
+      ],
+      "aliases": [
+        "Chanterelle or girolle mushroom",
+        "Μανιτάρι ή",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171015",
+      "members": [
+        "ciqual-16150"
+      ],
+      "aliases": [
+        "refined",
+        "Φοινικέλαιο",
+        "εξευγενισμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171456",
+      "members": [
+        "ciqual-40700"
+      ],
+      "aliases": [
+        "Γκίζα",
+        "κοτόπουλο",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171458",
+      "members": [
+        "ciqual-40054"
+      ],
+      "aliases": [
+        "Καρδιά",
+        "κοτόπουλο",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171484",
+      "members": [
+        "ciqual-40055"
+      ],
+      "aliases": [
+        "Καρδιά",
+        "γαλοπούλα",
+        "ωμή"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171486",
+      "members": [
+        "ciqual-40115"
+      ],
+      "aliases": [
+        "Συκώτι",
+        "γαλοπούλα",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171059",
+      "members": [
+        "ciqual-40056"
+      ],
+      "aliases": [
+        "Καρδιά",
+        "κοτόπουλο",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171485",
+      "members": [
+        "ciqual-40057"
+      ],
+      "aliases": [
+        "Καρδιά",
+        "γαλοπούλα",
+        "μαγειρεμένη"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171487",
+      "members": [
+        "ciqual-40118"
+      ],
+      "aliases": [
+        "Συκώτι",
+        "γαλοπούλα",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172189",
+      "members": [
+        "ciqual-22060"
+      ],
+      "aliases": [
+        "Αυγό πάπιας",
+        "ωμό",
+        "πάπια",
+        "αβγό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172190",
+      "members": [
+        "ciqual-22070"
+      ],
+      "aliases": [
+        "Αυγό χήνας ωμό",
+        "χήνα",
+        "αβγό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172191",
+      "members": [
+        "ciqual-22050"
+      ],
+      "aliases": [
+        "Αυγό ορτυκιού ωμό",
+        "αβγό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172192",
+      "members": [
+        "ciqual-22080"
+      ],
+      "aliases": [
+        "Αυγό γαλοπούλας ωμό",
+        "γαλοπούλα",
+        "αβγό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172419",
+      "members": [
+        "ciqual-36101"
+      ],
+      "aliases": [
+        "Ορτύκια",
+        "κρέας",
+        "ωμά"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174467",
+      "members": [
+        "ciqual-40121"
+      ],
+      "aliases": [
+        "Συκώτι",
+        "πάπια",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-175156",
+      "members": [
+        "ciqual-26068"
+      ],
+      "aliases": [
+        "Τόνος",
+        "ωμός"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-175159",
+      "members": [
+        "ciqual-26064"
+      ],
+      "aliases": [
+        "Κιτρινόπτερος τόνος",
+        "ωμός"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173706",
+      "members": [
+        "ciqual-26069"
+      ],
+      "aliases": [
+        "Atlantic bluefin tuna",
+        "Τόνος Ατλαντικού",
+        "ωμός"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169254",
+      "members": [
+        "ciqual-20011"
+      ],
+      "aliases": [
+        "Mushroom",
+        "all types",
+        "Μανιτάρια παντός τύπου",
+        "κονσέρβα",
+        "στραγγισμένα",
+        "μανιτάρι"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169252",
+      "members": [
+        "ciqual-20102"
+      ],
+      "aliases": [
+        "Button mushroom or cultivated mushroom",
+        "boiled/cooked in water",
+        "Κουμπωτό μανιτάρι ή μανιτάρι καλλιέργειας",
+        "βραστό μαγειρεμένο σε νερό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169743",
+      "members": [
+        "ciqual-9003"
+      ],
+      "aliases": [
+        "Σιτάρι Χορασάν"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169725",
+      "members": [
+        "ciqual-9011"
+      ],
+      "aliases": [
+        "raw",
+        "Σιτάρι φύτρωσε",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170283",
+      "members": [
+        "ciqual-9320"
+      ],
+      "aliases": [
+        "whole",
+        "raw",
+        "Κριθάρι",
+        "ολόκληρο",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170285",
+      "members": [
+        "ciqual-9322"
+      ],
+      "aliases": [
+        "boiled/cooked in water",
+        "unsalted",
+        "Μαργαριτάρι κριθάρι",
+        "βραστό μαγειρεμένο σε νερό",
+        "ανάλατο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168885",
+      "members": [
+        "ciqual-9530"
+      ],
+      "aliases": [
+        "type 170",
+        "Αλεύρι σίκαλης τύπου 170",
+        "σίκαλη"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171983",
+      "members": [
+        "ciqual-10019"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174249",
+      "members": [
+        "ciqual-10079"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-10084",
+      "members": [
+        "usda-171982"
+      ],
+      "aliases": [
+        "Mollusks",
+        "mixed species",
+        "cooked",
+        "Μαλάκια",
+        "καλαμάρια",
+        "μικτών ειδών",
+        "μαγειρευτά",
+        "τηγανητά",
+        "καλαμάρι"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172239",
+      "members": [
+        "ciqual-11029"
+      ],
+      "aliases": [
+        "Mint",
+        "Μέντα",
+        "αποξηραμένος"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170935",
+      "members": [
+        "ciqual-11037"
+      ],
+      "aliases": [
+        "dried",
+        "Φασκόμηλο",
+        "αποξηραμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170936",
+      "members": [
+        "ciqual-11062"
+      ],
+      "aliases": [
+        "dried",
+        "Αλμυρό",
+        "αποξηραμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172197",
+      "members": [
+        "ciqual-12815"
+      ],
+      "aliases": [
+        "dry",
+        "from goat's milk",
+        "Τυρί",
+        "ξερό",
+        "από κατσικίσιο γάλα"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-175298",
+      "members": [
+        "ciqual-14003"
+      ],
+      "aliases": [
+        "roasted/baked",
+        "Αγριογούρουνο",
+        "ψητό ψημένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170399",
+      "members": [
+        "ciqual-20122"
+      ],
+      "aliases": [
+        "Κουνουπίδι",
+        "κατεψυγμένο",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168396",
+      "members": [
+        "ciqual-20126"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170009",
+      "members": [
+        "ciqual-20133"
+      ],
+      "aliases": [
+        "Parsnip",
+        "Παστινάκι μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169984",
+      "members": [
+        "ciqual-20209"
+      ],
+      "aliases": [
+        "Carrot",
+        "Καρότο",
+        "κατεψυγμένο",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170093",
+      "members": [
+        "ciqual-4026",
+        "usda-170030",
+        "usda-170434",
+        "usda-170435"
+      ],
+      "aliases": [
+        "Potato",
+        "roasted/baked",
+        "Πατάτα ψητή ψητή",
+        "russet",
+        "Πατάτες",
+        "ροδάκινο",
+        "σάρκα και φλούδα",
+        "ψητές",
+        "white",
+        "λευκές",
+        "red",
+        "κόκκινες"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-175303",
+      "members": [
+        "ciqual-21800"
+      ],
+      "aliases": [
+        "Young goat",
+        "Γίδα νεαρή",
+        "ακατέργαστη"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-175304",
+      "members": [
+        "ciqual-21801"
+      ],
+      "aliases": [
+        "Young goat",
+        "Κατσικάκι",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172187",
+      "members": [
+        "ciqual-22502"
+      ],
+      "aliases": [
+        "with added fat",
+        "Αυγό ομελέτα με πρόσθετο λίπος",
+        "αβγό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172791",
+      "members": [
+        "ciqual-23445"
+      ],
+      "aliases": [
+        "Phyllo or filo dough",
+        "raw",
+        "Ζύμη ή",
+        "ωμή"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-175124",
+      "members": [
+        "ciqual-26026"
+      ],
+      "aliases": [
+        "roasted/baked",
+        "Κέφαλος",
+        "ψημένο ψημένο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174198",
+      "members": [
+        "ciqual-26126"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173698",
+      "members": [
+        "ciqual-26146"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173699",
+      "members": [
+        "ciqual-26147"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174194",
+      "members": [
+        "ciqual-27000"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172004",
+      "members": [
+        "ciqual-27006"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172938",
+      "members": [
+        "ciqual-30351"
+      ],
+      "aliases": [
+        "pure pork",
+        "Σαλάμι",
+        "σκέτο χοιρινό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172409",
+      "members": [
+        "ciqual-36200"
+      ],
+      "aliases": [
+        "roasted/baked",
+        "Πάπια",
+        "κρέας και δέρμα",
+        "ψητή ψητή"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171495",
+      "members": [
+        "ciqual-36310"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169903",
+      "members": [
+        "ciqual-36402"
+      ],
+      "aliases": [
+        "meat",
+        "roasted/baked",
+        "Φασιανός",
+        "κρέας",
+        "ψητός φούρνος"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169905",
+      "members": [
+        "ciqual-36602"
+      ],
+      "aliases": [
+        "Pigeon",
+        "meat",
+        "roasted/baked",
+        "Περιστέρι",
+        "κρέας",
+        "ψητό ψητό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171258",
+      "members": [
+        "ciqual-39400"
+      ],
+      "aliases": [
+        "without alcohol",
+        "Αυγολέμονο",
+        "χωρίς αλκοόλ"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172525",
+      "members": [
+        "ciqual-40002"
+      ],
+      "aliases": [
+        "Εγκέφαλος",
+        "αρνί",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172526",
+      "members": [
+        "ciqual-40003"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168264",
+      "members": [
+        "ciqual-40005"
+      ],
+      "aliases": [
+        "Εγκέφαλος",
+        "χοιρινό",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174351",
+      "members": [
+        "ciqual-40006"
+      ],
+      "aliases": [
+        "calf",
+        "Εγκέφαλος",
+        "μοσχάρι",
+        "ακατέργαστο"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174352",
+      "members": [
+        "ciqual-40007"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172527",
+      "members": [
+        "ciqual-40058"
+      ],
+      "aliases": [
+        "Καρδιά",
+        "αρνί",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172528",
+      "members": [
+        "ciqual-40059"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-167863",
+      "members": [
+        "ciqual-40113"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172539",
+      "members": [
+        "ciqual-40303"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-167860",
+      "members": [
+        "ciqual-40405"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170599",
+      "members": [
+        "ciqual-40502"
+      ],
+      "aliases": [
+        "Πατσάς",
+        "μοσχαρίσιος",
+        "ωμός",
+        "μοσχάρι",
+        "μοσχαρίσιο κρέας"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169308",
+      "members": [
+        "ciqual-53200"
+      ],
+      "aliases": [
+        "tuber",
+        "Ταρό",
+        "κόνδυλος",
+        "ακατέργαστος"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168486",
+      "members": [
+        "ciqual-53201"
+      ],
+      "aliases": [
+        "tuber",
+        "Ταρό",
+        "κόνδυλος",
+        "μαγειρευτό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173627",
+      "members": [
+        "ciqual-36019"
+      ],
+      "aliases": [
+        "Chicken high leg",
+        "Κοτόπουλο μπούτι",
+        "κρέας",
+        "ωμό"
+      ],
+      "reason": "CIQUAL and USDA rows for the same food, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169697",
+      "name": "Cornmeal, whole-grain",
+      "members": [
+        "usda-169750"
+      ],
+      "aliases": [
+        "Καλαμποκάλευρο",
+        "ολικής αλέσεως",
+        "κίτρινο",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170290",
+      "name": "Corn flour, whole-grain",
+      "members": [
+        "usda-169748"
+      ],
+      "aliases": [
+        "Κορν φλάουρ",
+        "ολικής αλέσεως",
+        "κίτρινο",
+        "καλαμπόκι",
+        "αλεύρι",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168929",
+      "name": "Cornmeal, degermed, unenriched",
+      "members": [
+        "usda-172015"
+      ],
+      "aliases": [
+        "Καλαμποκάλευρο",
+        "αποφλοιωμένο",
+        "μη εμπλουτισμένο",
+        "κίτρινο",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168870",
+      "name": "Cornmeal, self-rising, degermed, enriched",
+      "members": [
+        "usda-168925"
+      ],
+      "aliases": [
+        "Καλαμποκάλευρο",
+        "κίτρινο",
+        "που φουσκώνει",
+        "αποφλοιώνεται",
+        "εμπλουτισμένο",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168869",
+      "name": "Cornmeal, self-rising, bolted, with wheat flour added, enriched",
+      "members": [
+        "usda-168924"
+      ],
+      "aliases": [
+        "Καλαμποκάλευρο",
+        "κίτρινο",
+        "που φουσκώνει",
+        "με βίδες",
+        "με προσθήκη αλεύρου σίτου",
+        "εμπλουτισμένο",
+        "σιτάρι",
+        "αλεύρι",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169214",
+      "name": "Corn, sweet, canned, whole kernel, drained solids",
+      "members": [
+        "usda-169361"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "κίτρινο",
+        "σε κονσέρβα",
+        "ολόκληρος πυρήνας",
+        "στραγγισμένα στερεά",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168542",
+      "name": "Corn, sweet, canned, vacuum pack, regular pack",
+      "members": [
+        "usda-169216"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "λευκό",
+        "κονσέρβα",
+        "συσκευασία",
+        "κανονική συσκευασία",
+        "white",
+        "yellow",
+        "κίτρινο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169347",
+      "name": "Corn, sweet, canned, vacuum pack, no salt added",
+      "members": [
+        "usda-168543"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "κίτρινο",
+        "σε κονσέρβα",
+        "συσκευασία κενού αέρος",
+        "χωρίς προσθήκη αλατιού",
+        "αλάτι",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169346",
+      "name": "Corn, sweet, canned, cream style, no salt added",
+      "members": [
+        "usda-169363"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "κίτρινο",
+        "σε κονσέρβα",
+        "κρέμα",
+        "χωρίς αλάτι",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168399",
+      "name": "Corn, sweet, frozen, kernels cut off cob, boiled, drained, without salt",
+      "members": [
+        "usda-168545"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "κίτρινο",
+        "κατεψυγμένο",
+        "ψίχα κομμένο στάχυ",
+        "βραστό",
+        "στραγγισμένο",
+        "χωρίς αλάτι",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168401",
+      "name": "Corn, sweet, frozen, kernels on cob, cooked, boiled, drained, without salt",
+      "members": [
+        "usda-169366"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "κίτρινο",
+        "κατεψυγμένο",
+        "κόκκους σε στάχυ",
+        "ψημένο",
+        "βρασμένο",
+        "στραγγισμένο",
+        "χωρίς αλάτι",
+        "yellow",
+        "white",
+        "λευκό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168400",
+      "name": "Corn, sweet, frozen, kernels on cob, unprepared",
+      "members": [
+        "usda-169365"
+      ],
+      "aliases": [
+        "Καλαμπόκι",
+        "γλυκό",
+        "κίτρινο",
+        "κατεψυγμένο",
+        "πυρήνες σε στάχυ",
+        "απροετοίμαστο",
+        "yellow",
+        "white",
+        "άσπρο",
+        "κόκκους σε στάχυ"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170429",
+      "name": "Peppers, sweet, canned, solids and liquids",
+      "members": [
+        "usda-168546"
+      ],
+      "aliases": [
+        "Πιπεριές",
+        "γλυκές",
+        "πράσινες",
+        "κονσέρβες",
+        "στερεές και υγρές",
+        "green",
+        "red",
+        "κόκκινες"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169963",
+      "name": "Beans, snap, frozen, drained without salt, cooked, boiled",
+      "members": [
+        "usda-169326"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "πράσινα",
+        "κατεψυγμένα",
+        "βρασμένα",
+        "βραστά",
+        "στραγγισμένα χωρίς αλάτι",
+        "green",
+        "yellow",
+        "κίτρινα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169143",
+      "name": "Beans, snap, canned, regular pack, drained solids",
+      "members": [
+        "usda-169374"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "πράσινα",
+        "σε κονσέρβα",
+        "κανονική συσκευασία",
+        "στραγγισμένα στερεά",
+        "green",
+        "yellow",
+        "κίτρινα",
+        "κονσέρβες"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168505",
+      "name": "Beans, snap, canned, no salt added, drained solids",
+      "members": [
+        "usda-169375"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "πράσινα",
+        "κονσερβοποιημένα",
+        "χωρίς προσθήκη αλατιού",
+        "στραγγισμένα στερεά",
+        "αλάτι",
+        "green",
+        "yellow",
+        "κίτρινα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168502",
+      "name": "Beans, snap, canned, no salt added, solids and liquids",
+      "members": [
+        "usda-168504"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "πράσινα",
+        "σε κονσέρβα",
+        "χωρίς προσθήκη αλατιού",
+        "στερεά και υγρά",
+        "αλάτι",
+        "green",
+        "yellow",
+        "κίτρινα",
+        "κονσερβοποιημένα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169335",
+      "name": "Cabbage, common (danish, domestic, and pointed types), raw",
+      "members": [
+        "usda-169336"
+      ],
+      "aliases": [
+        "Λάχανο",
+        "κοινό δανικά",
+        "οικιακά και μυτερά",
+        "νωπής συγκομιδής",
+        "ακατέργαστο",
+        "freshly harvest",
+        "stored",
+        "αποθηκευμένα",
+        "ωμά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169330",
+      "name": "Broccoli, flower clusters or leaves, raw",
+      "members": [
+        "usda-169329"
+      ],
+      "aliases": [
+        "Μπρόκολο",
+        "συστάδες λουλουδιών",
+        "ωμό",
+        "φύλλα",
+        "ωμά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168930",
+      "name": "Rice, white, short or medium-grain, unenriched, cooked",
+      "members": [
+        "usda-168932"
+      ],
+      "aliases": [
+        "Ρύζι",
+        "λευκό",
+        "μέτριο",
+        "μαγειρεμένο",
+        "μη εμπλουτισμένο",
+        "κοντόκοκκο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169760",
+      "name": "Rice, white, short or medium-grain, unenriched, raw",
+      "members": [
+        "usda-168931"
+      ],
+      "aliases": [
+        "Ρύζι",
+        "λευκό",
+        "μέτριο",
+        "ωμό",
+        "μη εμπλουτισμένο",
+        "κοντόκοκκο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169704",
+      "name": "Rice, brown, medium or long-grain, cooked (includes foods for USDA's food distribution program)",
+      "members": [
+        "usda-168875"
+      ],
+      "aliases": [
+        "Ρύζι",
+        "καστανό",
+        "μακρόκοκκο",
+        "μαγειρεμένο Περιλαμβάνει τρόφιμα για το Πρόγραμμα Διανομής Τροφίμων του",
+        "μεσαίου κόκκου"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169703",
+      "name": "Rice, brown, medium or long-grain, raw (includes foods for USDA's food distribution program)",
+      "members": [
+        "usda-169706"
+      ],
+      "aliases": [
+        "Ρύζι",
+        "καστανό",
+        "μακρόκοκκο",
+        "ωμό Περιλαμβάνει τρόφιμα για το Πρόγραμμα Διανομής Τροφίμων του",
+        "μεσαίου κόκκου"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172828",
+      "name": "English muffins, plain, unenriched",
+      "members": [
+        "usda-173238"
+      ],
+      "aliases": [
+        "Αγγλικά μάφιν",
+        "σκέτα",
+        "μη εμπλουτισμένα",
+        "με προπιονικό ασβέστιο περιλαμβάνεται προζύμι",
+        "with calcium propionate (includes sourdough)",
+        "without calcium propionate (includes sourdough)",
+        "χωρίς προπιονικό ασβέστιο περιλαμβάνεται προζύμι"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169067",
+      "members": [
+        "usda-169888"
+      ],
+      "aliases": [
+        "Vegetarian meatloaf or patties",
+        "Κρεατοφάρμακα ή μπιφτέκια για χορτοφάγους"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171100",
+      "members": [
+        "usda-172929"
+      ],
+      "aliases": [
+        "Πατέ",
+        "συκώτι χήνας",
+        "καπνιστό",
+        "κονσέρβα",
+        "χήνα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171891",
+      "members": [
+        "usda-174125"
+      ],
+      "aliases": [
+        "decaffeinated",
+        "Ποτά",
+        "καφές",
+        "παρασκευασμένα",
+        "εσπρέσο",
+        "παρασκευασμένα σε εστιατόριο",
+        "χωρίς καφεΐνη"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171890",
+      "members": [
+        "usda-171889"
+      ],
+      "aliases": [
+        "decaffeinated",
+        "Ποτά",
+        "καφές",
+        "παρασκευασμένα με νερό βρύσης",
+        "ντεκαφεϊνέ"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171917",
+      "name": "Beverages, tea, green, brewed",
+      "members": [
+        "usda-171910"
+      ],
+      "aliases": [
+        "Ποτά",
+        "τσάι",
+        "πράσινο",
+        "παρασκευασμένο",
+        "κανονικό",
+        "without sugar",
+        "βρασμένο",
+        "χωρίς ζάχαρη",
+        "regular",
+        "decaffeinated",
+        "Ροφήματα",
+        "πράσινα",
+        "παρασκευασμένα",
+        "χωρίς καφεΐνη"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173905",
+      "members": [
+        "usda-171675"
+      ],
+      "aliases": [
+        "regular and quick and instant",
+        "Δημητριακά",
+        "βρώμη",
+        "κανονικά και γρήγορα και στιγμιαία",
+        "μη εμπλουτισμένα",
+        "μαγειρεμένα με νερό περιλαμβάνει βράσιμο και φούρνο μικροκυμάτων",
+        "με αλάτι"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174815",
+      "members": [
+        "usda-174817",
+        "usda-174818"
+      ],
+      "aliases": [
+        "Αλκοολούχο ποτό",
+        "αποσταγμένο",
+        "ρούμι",
+        "βότκα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173734",
+      "members": [
+        "usda-175186"
+      ],
+      "aliases": [
+        "black turtle",
+        "Φασόλια",
+        "μαύρη χελώνα",
+        "ώριμοι σπόροι",
+        "ωμοί"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173740",
+      "members": [
+        "usda-175194"
+      ],
+      "aliases": [
+        "red",
+        "Φασόλια",
+        "νεφρόσχημα",
+        "κόκκινα",
+        "σπόροι ώριμοι",
+        "βραστά",
+        "χωρίς αλάτι"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173742",
+      "name": "Beans, kidney, california or royal red, mature seeds, raw",
+      "members": [
+        "usda-175196"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "νεφρόσχημα",
+        "ώριμοι σπόροι",
+        "ωμοί",
+        "βασιλικό κόκκινο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173743",
+      "name": "Beans, kidney, california or royal red, mature seeds, cooked, boiled, without salt",
+      "members": [
+        "usda-175197"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "νεφρόσχημα",
+        "ώριμοι σπόροι",
+        "βραστά",
+        "χωρίς αλάτι",
+        "βασιλικό κόκκινο",
+        "μαγειρευτά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174285",
+      "members": [
+        "usda-175243"
+      ],
+      "aliases": [
+        "rinsed in tap water",
+        "Φασόλια",
+        "νεφρόσχημα",
+        "κόκκινοι",
+        "ώριμοι σπόροι",
+        "κονσέρβες",
+        "στραγγισμένα στερεά",
+        "ξεπλυμένα σε νερό βρύσης"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173800",
+      "members": [
+        "usda-173801"
+      ],
+      "aliases": [
+        "rinsed in tap water",
+        "Ρεβύθια φασόλια",
+        "γραμμάριο Βεγγάλης",
+        "ώριμοι σπόροι",
+        "σε κονσέρβα",
+        "στραγγισμένα",
+        "ξεπλυμένα σε νερό βρύσης",
+        "ρεβίθια"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173747",
+      "name": "Beans, navy or white, mature seeds, canned",
+      "members": [
+        "usda-175204"
+      ],
+      "aliases": [
+        "Φασόλια",
+        "μικρά λευκά",
+        "ώριμοι σπόροι",
+        "σε κονσέρβα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170026",
+      "members": [
+        "usda-170028",
+        "usda-170029"
+      ],
+      "aliases": [
+        "white",
+        "Πατάτες",
+        "λευκές",
+        "με σάρκα και φλούδα",
+        "ωμές",
+        "red",
+        "κόκκινες"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170438",
+      "members": [
+        "usda-170440"
+      ],
+      "aliases": [
+        "Πατάτες βραστές",
+        "ψημένες χωρίς πέτσα",
+        "σάρκα",
+        "χωρίς αλάτι"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170094",
+      "members": [
+        "usda-170441"
+      ],
+      "aliases": [
+        "Πατάτες μικροκυμάτων μαγειρεμένες με φλούδα",
+        "σάρκα",
+        "χωρίς αλάτι"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170436",
+      "members": [
+        "usda-170437"
+      ],
+      "aliases": [
+        "oven-heated",
+        "Πατάτες",
+        "τηγανητές τηγανητές",
+        "τσακισμένες ή κανονικές κομμένες",
+        "αλάτι προστιθέμενο κατά την επεξεργασία",
+        "κατεψυγμένες",
+        "θερμαινόμενες στο φούρνο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169763",
+      "name": "Potatoes, salt added in processing, frozen, roasted, unprepared",
+      "members": [
+        "usda-170031"
+      ],
+      "aliases": [
+        "Πατάτες",
+        "με κίτρινη σάρκα",
+        "ψητές",
+        "αλάτι προστιθέμενο στην επεξεργασία",
+        "κατεψυγμένες",
+        "απροετοίμαστες",
+        "yellow fleshed"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170411",
+      "name": "Onions, frozen, chopped or whole, cooked, boiled, drained, without salt",
+      "members": [
+        "usda-170413"
+      ],
+      "aliases": [
+        "Κρεμμύδια",
+        "κατεψυγμένα",
+        "ψιλοκομμένα",
+        "μαγειρεμένα",
+        "βραστά",
+        "στραγγισμένα",
+        "χωρίς αλάτι",
+        "ολόκληρα",
+        "βρασμένα"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171448",
+      "members": [
+        "usda-171063"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171449",
+      "members": [
+        "usda-173616",
+        "usda-173624",
+        "usda-173611"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171459",
+      "name": "Chicken, broilers or fryers, light meat, drumstick or thigh, meat and skin, batter, cooked, fried",
+      "members": [
+        "usda-172374",
+        "usda-172386",
+        "usda-173615"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171470",
+      "name": "Chicken, broilers or fryers, back, neck or wing, meat and skin, batter, cooked, fried",
+      "members": [
+        "usda-173620",
+        "usda-173628"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173621",
+      "name": "Chicken, broilers or fryers, neck or wing, meat and skin, flour, cooked, fried",
+      "members": [
+        "usda-173629"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171053",
+      "members": [
+        "usda-172379",
+        "usda-172387"
+      ],
+      "aliases": [
+        "leg",
+        "Κοτόπουλο",
+        "κρεατοπαραγωγής",
+        "μπούτι",
+        "κρέας μόνο",
+        "μαγειρεμένο",
+        "τηγανητό",
+        "thigh",
+        "κοτόπουλα κρεατοπαραγωγής"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172378",
+      "name": "Chicken, broilers or fryers, leg or thigh, meat and skin, raw",
+      "members": [
+        "usda-172385"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172407",
+      "name": "Chicken, capons, meat and skin, cooked, roasted",
+      "members": [
+        "usda-173646",
+        "ciqual-36051"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171128",
+      "name": "Turkey, dark meat, meat only, with added solution, cooked, roasted",
+      "members": [
+        "usda-171131",
+        "usda-174508"
+      ],
+      "aliases": [
+        "Γαλοπούλα",
+        "κοπανάκι",
+        "από ολόκληρο πουλί",
+        "μόνο κρέας",
+        "με προσθήκη διαλύματος",
+        "ψητή",
+        "drumstick",
+        "from whole bird",
+        "thigh",
+        "μπούτι",
+        "σκούρο κρέας",
+        "μαγειρεμένο",
+        "ψητό"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171526",
+      "name": "Turkey, light meat, meat only, with added solution, raw",
+      "members": [
+        "usda-172876",
+        "usda-172864"
+      ],
+      "aliases": [
+        "Γαλοπούλα",
+        "φτερό",
+        "από ολόκληρο πουλί",
+        "μόνο κρέας",
+        "με προσθήκη διαλύματος",
+        "ωμό",
+        "wing",
+        "from whole bird",
+        "breast",
+        "στήθος",
+        "ελαφρύ κρέας"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171527",
+      "name": "Turkey, light meat or back, meat only, with added solution, cooked, roasted",
+      "members": [
+        "usda-172865",
+        "usda-174519",
+        "usda-174521"
+      ],
+      "aliases": [
+        "Γαλοπούλα",
+        "φτερούγα",
+        "από ολόκληρο πουλί",
+        "μόνο κρέας",
+        "με προσθήκη διαλύματος",
+        "ψητή",
+        "wing",
+        "from whole bird",
+        "Γαλοπούλα από ολόκληρα",
+        "ελαφρύ κρέας",
+        "ψημένη",
+        "breast",
+        "στήθος",
+        "ψητό",
+        "πίσω"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171491",
+      "name": "Turkey, whole or light meat, meat only, cooked, roasted",
+      "members": [
+        "usda-171498",
+        "usda-171496"
+      ],
+      "aliases": [
+        "Γαλοπούλα",
+        "όλες τις κατηγορίες",
+        "ελαφρύ κρέας",
+        "μαγειρευτό",
+        "ψητό",
+        "all classes",
+        "ολόκληρη",
+        "μόνο κρέας",
+        "ψητή",
+        "wing",
+        "φτερούγα",
+        "breast",
+        "στήθος"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174473",
+      "members": [
+        "usda-174474",
+        "usda-172417"
+      ],
+      "aliases": [
+        "breast",
+        "Φασιανός",
+        "στήθος",
+        "κρέας μόνο",
+        "ωμό",
+        "leg",
+        "μπούτι"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174206",
+      "name": "Crustaceans, crayfish, mixed species, raw",
+      "members": [
+        "usda-175169"
+      ],
+      "aliases": [
+        "Καρκινοειδή",
+        "καραβίδες",
+        "μικτά είδη",
+        "άγρια",
+        "ακατέργαστα",
+        "wild",
+        "farmed",
+        "εκτρεφόμενα",
+        "ωμά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174207",
+      "name": "Crustaceans, crayfish, mixed species, cooked, moist heat",
+      "members": [
+        "usda-175170"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170900",
+      "name": "Cheese, mozzarella, low moisture, part-skim",
+      "members": [
+        "usda-171244"
+      ],
+      "aliases": [
+        "Τυρί",
+        "μοτσαρέλα",
+        "χαμηλής υγρασίας",
+        "μερικώς αποβουτυρωμένο",
+        "τριμμένο",
+        "shredded"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172349",
+      "name": "Margarine, regular, composite, 80% fat, without salt",
+      "members": [
+        "usda-173585"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170877",
+      "name": "Milk, dry, without added vitamin A and vitamin D, fat free",
+      "members": [
+        "usda-172196"
+      ],
+      "aliases": [
+        "Γάλα",
+        "ξηρό",
+        "μη λιπαρό",
+        "κανονικό",
+        "χωρίς προσθήκη βιταμίνης Α και βιταμίνης",
+        "regular",
+        "instant",
+        "στιγμιαίο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172514",
+      "name": "Lamb, New Zealand, imported, shank, separable lean and fat, cooked, braised",
+      "members": [
+        "usda-172632"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174340",
+      "name": "Lamb, New Zealand, imported, shank, separable lean only, raw",
+      "members": [
+        "usda-174454"
+      ],
+      "aliases": [
+        "Αρνί",
+        "Νέα Ζηλανδία",
+        "εισαγόμενο",
+        "μπροστινό",
+        "άπαχο μόνο διαχωριστικό",
+        "ακατέργαστο",
+        "fore-shank",
+        "hind-shank",
+        "οπίσθιο κότσι",
+        "μόνο άπαχο κρέας"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172513",
+      "name": "Lamb, New Zealand, imported, shank, separable lean and fat, raw",
+      "members": [
+        "usda-172633"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174341",
+      "name": "Lamb, New Zealand, imported, shank, separable lean only, cooked, braised",
+      "members": [
+        "usda-174453"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174875",
+      "name": "Lamb, New Zealand, imported, square-cut shoulder, separable lean and fat, raw",
+      "members": [
+        "usda-175262"
+      ],
+      "aliases": [
+        "Αρνί",
+        "Νέα Ζηλανδία",
+        "εισαγόμενο",
+        "τετράγωνα παϊδάκια",
+        "χωριζόμενα άπαχα και λιπαρά",
+        "ακατέργαστα",
+        "square-cut shoulder chops",
+        "τετράγωνη ωμοπλάτη",
+        "άπαχο κρέας και λίπος",
+        "ακατέργαστο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172636",
+      "name": "Lamb, New Zealand, imported, neck or shoulder chops, separable lean and fat, cooked, braised",
+      "members": [
+        "usda-174874"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172638",
+      "name": "Lamb, New Zealand, imported, shoulder, separable lean and fat, cooked, slow roasted",
+      "members": [
+        "usda-174876"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172627",
+      "name": "Lamb, New Zealand, imported, shoulder, separable lean only, cooked, slow roasted",
+      "members": [
+        "usda-174458"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172626",
+      "name": "Lamb, New Zealand, imported, neck or shoulder chops, separable lean only, cooked, braised",
+      "members": [
+        "usda-174449"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174455",
+      "name": "Lamb, New Zealand, imported, neck, breast, loin or shoulder, separable lean only, raw",
+      "members": [
+        "usda-172611",
+        "usda-173810",
+        "usda-175264"
+      ],
+      "aliases": [
+        "Αρνί",
+        "Νέα Ζηλανδία",
+        "εισαγόμενο",
+        "μπριζόλες λαιμού",
+        "μόνο άπαχο χωριζόμενο",
+        "ωμό",
+        "neck chops",
+        "στήθος",
+        "μόνο άπαχο κρέας",
+        "loin chop",
+        "μπριζόλα φιλέτου",
+        "square-cut shoulder",
+        "τετράγωνη ωμοπλάτη",
+        "ακατέργαστο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-172640",
+      "name": "Lamb, New Zealand, imported, rack, cooked, fast roasted",
+      "members": [
+        "usda-175261"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-174456",
+      "name": "Lamb, New Zealand, imported, rack, separable lean only, raw",
+      "members": [
+        "usda-175260"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173099",
+      "name": "Beef, New Zealand, imported, chuck, brisket or flat, separable lean and fat, cooked, braised",
+      "members": [
+        "usda-174741",
+        "usda-174747"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173080",
+      "name": "Beef, New Zealand, imported, flat, oyster blade or striploin, separable lean only, raw",
+      "members": [
+        "usda-173088",
+        "usda-174734"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173103",
+      "name": "Beef, New Zealand, imported, flat or oyster blade, separable lean and fat, raw",
+      "members": [
+        "usda-174735"
+      ],
+      "aliases": [],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-167776",
+      "name": "Pears, bartlett, bosc or green anjou (includes foods for USDA's food distribution program), raw",
+      "members": [
+        "usda-167778",
+        "usda-167779"
+      ],
+      "aliases": [
+        "Αχλάδια",
+        "ωμά",
+        "Περιλαμβάνει τρόφιμα για το Πρόγραμμα Διανομής Τροφίμων του",
+        "πράσινο ανζού Περιλαμβάνει τρόφιμα για το Πρόγραμμα Διανομής Τροφίμων του"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173028",
+      "members": [
+        "usda-173029"
+      ],
+      "aliases": [
+        "extra heavy syrup",
+        "Κοκτέιλ φρούτων",
+        "ροδάκινο και ανανάς και αχλάδι και σταφύλι και κεράσι",
+        "σε κονσέρβα",
+        "πολύ βαρύ σιρόπι",
+        "στερεά και υγρά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-169112",
+      "members": [
+        "usda-169114"
+      ],
+      "aliases": [
+        "spiced",
+        "Ροδάκινα",
+        "καρυκεύματα",
+        "σε κονσέρβα",
+        "βαρύ σιρόπι",
+        "στερεά και υγρά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-171699",
+      "members": [
+        "usda-171700"
+      ],
+      "aliases": [
+        "without skin",
+        "Βερίκοκα",
+        "κονσέρβα",
+        "βαρύ σιρόπι συσκευασίας",
+        "χωρίς δέρμα",
+        "στερεά και υγρά"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-168555",
+      "members": [
+        "usda-170040"
+      ],
+      "aliases": [
+        "dehydrated",
+        "prepared from granules without milk",
+        "Πατάτες",
+        "πουρέ",
+        "αφυδατωμένες",
+        "παρασκευασμένες από κόκκους χωρίς γάλα",
+        "πλήρες γάλα και προσθήκη βουτύρου",
+        "βούτυρο"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-173807",
+      "name": "Peanuts, spanish or valencia, oil-roasted, without salt",
+      "members": [
+        "usda-173808"
+      ],
+      "aliases": [
+        "Φιστίκια",
+        "ισπανικά",
+        "ψημένα στο λάδι",
+        "χωρίς αλάτι",
+        "αράπικα φιστίκια",
+        "αραχίδες",
+        "Φιστίκια βαλένθια"
+      ],
+      "reason": "USDA near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "usda-170840",
+      "name": "Beef, rib eye steak/roast, lean only, raw",
+      "members": [
+        "usda-170838",
+        "usda-170839",
+        "usda-170841",
+        "usda-171234",
+        "usda-171235",
+        "usda-172143"
+      ],
+      "aliases": [
+        "Μοσχαρίσιο κρέας",
+        "χωρίς κόκαλα",
+        "ωμό",
+        "μοσχάρι",
+        "ψητό",
+        "με κόκκαλο",
+        "επιλεγμένο",
+        "όλων των ποιοτήτων",
+        "Μοσχαρίσιο",
+        "lip-on",
+        "lip off",
+        "μπριζόλα"
+      ],
+      "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
+    },
+    {
+      "canonical": "usda-173389",
+      "name": "Beef, rib eye steak/roast, lean and fat, raw",
+      "members": [
+        "usda-172151",
+        "usda-172152",
+        "usda-172156",
+        "usda-173393",
+        "usda-173403"
+      ],
+      "aliases": [
+        "Μοσχαρίσιο κρέας",
+        "ψητό",
+        "επιλεγμένο",
+        "ωμό",
+        "μοσχάρι",
+        "με κόκαλα",
+        "όλων των ποιοτήτων",
+        "Μοσχαρίσιο",
+        "χωρίς κόκαλα",
+        "lip-on",
+        "lip off",
+        "μπριζόλα"
+      ],
+      "reason": "US meat cuts of one animal, cut and raw or cooked state, every macro within 10%"
+    },
+    {
+      "canonical": "ciqual-2077",
+      "members": [
+        "ciqual-2072",
+        "ciqual-2004"
+      ],
+      "aliases": [
+        "pure juice (average)",
+        "Χυμός φρούτων",
+        "καθαρός χυμός μέσος όρος"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-18019",
+      "members": [
+        "ciqual-18048"
+      ],
+      "aliases": [
+        "carbonated (fruit juice content unknown)",
+        "Αναψυκτικό φρούτων",
+        "ανθρακούχο άγνωστη περιεκτικότητα σε χυμό φρούτων",
+        "με ζάχαρη",
+        "χυμός"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-19671",
+      "members": [
+        "ciqual-19675"
+      ],
+      "aliases": [
+        "w sweetener (average)",
+        "Γιαούρτι",
+        "γάλα που έχει υποστεί ζύμωση ή σπεσιαλιτέ γαλακτοκομικών",
+        "με φρούτα ή αρωματικά",
+        "γλυκαντικό μέσος όρος"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-19676",
+      "members": [
+        "ciqual-19672",
+        "ciqual-19677",
+        "ciqual-19682"
+      ],
+      "aliases": [
+        "no 0% fat (average)",
+        "Γιαούρτι",
+        "γάλα που έχει υποστεί ζύμωση ή σπεσιαλιτέ γαλακτοκομικών",
+        "με φρούτα ή αρωματικά",
+        "χωρίς 0% λιπαρά μέσος όρος",
+        "με ζάχαρη",
+        "με φρούτα ή αρωματισμένα μέσος όρος"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-20502",
+      "name": "Haricot or flageolet bean, boiled/cooked in water",
+      "members": [
+        "ciqual-20513"
+      ],
+      "aliases": [
+        "Φασόλι φασολάκι",
+        "βρασμένο μαγειρεμένο σε νερό"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-8331",
+      "members": [
+        "ciqual-8324"
+      ],
+      "aliases": [
+        "duck's liver",
+        "30% pieces",
+        "Φουά γκρα",
+        "συκώτι πάπιας",
+        "30% τεμάχια",
+        "πάπια"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-14000",
+      "name": "Venison, roasted/baked",
+      "members": [
+        "ciqual-14007"
+      ],
+      "aliases": [
+        "Ελάφι κακοφάγος",
+        "ψητό ψημένο",
+        "Venison (roebuck)",
+        "Venison (hart)",
+        "Ελαφάκι"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-6523",
+      "name": "Veal, tenderloin, cooked",
+      "members": [
+        "ciqual-6524"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-21524",
+      "members": [
+        "ciqual-21522"
+      ],
+      "aliases": [
+        "cooked (average)",
+        "Αρνί",
+        "ψιλοκομμένο",
+        "μαγειρεμένο μέσος όρος"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-36017",
+      "members": [
+        "ciqual-36039"
+      ],
+      "aliases": [],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-36018",
+      "members": [
+        "ciqual-36041"
+      ],
+      "aliases": [
+        "organic",
+        "Κοτόπουλο",
+        "στήθος",
+        "χωρίς πέτσα",
+        "μαγειρεμένο",
+        "βιολογικό"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-28902",
+      "members": [
+        "ciqual-28900",
+        "ciqual-28906"
+      ],
+      "aliases": [
+        "Ζαμπόν μαγειρεμένο",
+        "ανώτερης ποιότητας",
+        "rind less and fatless",
+        "λιγότερο φλούδα και χωρίς λιπαρά"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-26040",
+      "members": [
+        "ciqual-26034"
+      ],
+      "aliases": [
+        "Σαρδέλα ευρωπαϊκή ή σαρδέλα",
+        "σε λάδι",
+        "κονσέρβα",
+        "στραγγισμένη"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-9440",
+      "members": [
+        "ciqual-9436"
+      ],
+      "aliases": [
+        "type 55 (for bread)",
+        "Αλεύρι σίτου τύπου 55 για ψωμί",
+        "σιτάρι"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-20303",
+      "name": "Broccoli, boiled/cooked in water",
+      "members": [
+        "ciqual-20302"
+      ],
+      "aliases": [
+        "Μπρόκολο",
+        "βραστό μαγειρεμένο σε νερό",
+        "τρυφερό",
+        "tender",
+        "crunchy",
+        "τραγανό"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-18062",
+      "members": [
+        "ciqual-18075"
+      ],
+      "aliases": [
+        "flavoured",
+        "Αναψυκτικό ακόμα με εκχύλισμα τσαγιού",
+        "αρωματισμένο",
+        "με ζάχαρη",
+        "τσάι"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-19041",
+      "name": "Milk, semi-skimmed",
+      "members": [
+        "ciqual-19042"
+      ],
+      "aliases": [
+        "Γάλα",
+        "ημιαποβουτυρωμένο",
+        "UHT",
+        "pasteurised",
+        "παστεριωμένο"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-12021",
+      "name": "Brie de Meaux or Brie de Melun cheese, from cow's milk",
+      "members": [
+        "ciqual-12022"
+      ],
+      "aliases": [
+        "Τυρί",
+        "από αγελαδινό γάλα",
+        "μπρι"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
+    },
+    {
+      "canonical": "ciqual-26249",
+      "members": [
+        "ciqual-26250"
+      ],
+      "aliases": [
+        "Marine fish",
+        "Θαλασσινό ψάρι",
+        "λευκό",
+        "χωρίς πέτσα",
+        "μαγειρεμένο"
+      ],
+      "reason": "CIQUAL near-twins, every macro within 10%."
     }
   ],
   "dropGroups": {
@@ -16911,7 +21777,6 @@
     "usda-171646",
     "usda-171654",
     "usda-171670",
-    "usda-171675",
     "usda-171688",
     "usda-171824",
     "usda-171826",
@@ -16923,12 +21788,10 @@
     "usda-171867",
     "usda-171869",
     "usda-171881",
-    "usda-171889",
     "usda-171890",
     "usda-171891",
     "usda-171893",
     "usda-171908",
-    "usda-171910",
     "usda-171917",
     "usda-171942",
     "usda-171993",
@@ -16987,7 +21850,6 @@
     "usda-172886",
     "usda-172927",
     "usda-172928",
-    "usda-172929",
     "usda-172930",
     "usda-172936",
     "usda-172938",
@@ -17038,7 +21900,6 @@
     "usda-174091",
     "usda-174108",
     "usda-174120",
-    "usda-174125",
     "usda-174156",
     "usda-174158",
     "usda-174182",
@@ -17064,8 +21925,6 @@
     "usda-174760",
     "usda-174796",
     "usda-174815",
-    "usda-174817",
-    "usda-174818",
     "usda-174831",
     "usda-174832",
     "usda-174837",
@@ -17145,8 +22004,6 @@
     "usda-168928",
     "usda-168929",
     "usda-168930",
-    "usda-168931",
-    "usda-168932",
     "usda-168933",
     "usda-168935",
     "usda-169100",
@@ -17174,8 +22031,6 @@
     "usda-171695",
     "usda-171914",
     "usda-172014",
-    "usda-172015",
-    "usda-172196",
     "usda-172205",
     "usda-172208",
     "usda-172217",
@@ -17186,14 +22041,12 @@
     "usda-172820",
     "usda-172824",
     "usda-173042",
-    "usda-173238",
     "usda-173432",
     "usda-173441",
     "usda-173445",
     "usda-173451",
     "usda-173454",
     "usda-173582",
-    "usda-173585",
     "usda-173933",
     "usda-173934",
     "usda-173935",
@@ -17204,28 +22057,6 @@
     "ciqual-32109"
   ],
   "profileDuplicates": [
-    {
-      "canonical": "off-5202178000713",
-      "name": "Milk, semi-skimmed, 1.5% fat (Olympos Zois)",
-      "maxRelativeDifference": 0.05,
-      "expectedRows": {
-        "off-5202178000713": "a3a081444a6f28c5a7fd55a3f05ca4a2a0b489a365c7213c006b3e36e8005b44",
-        "off-5202178080067": "0c1276911b4f585f6338a71a30014a4d04a3d8ac09ba372ad49ecb8bfddc5e19"
-      },
-      "expectedProducts": {
-        "off-5202178000713": "3054a1eb34ad91dc4bd5f95c39f0fc3815f488c82168aec6a46ea5c07b82d77c",
-        "off-5202178080067": "b37d480259cc51cc3b82b539891dfe3735a776b03bc344a79e1b0e70b6a3dd72"
-      },
-      "expectedNutrition": {
-        "off-5202178000713": "3a4a2f34fc56fde8267d08e32ba7e20a7d495b14eedec6b838608673b472804f",
-        "off-5202178080067": "558dc393025af1f479e1986592679e7cf53761015f9e5cd361955dea75d2d2bb"
-      },
-      "aliases": [
-        "Γάλα ζωής ελαφρύ 1.5% (Όλυμπος)",
-        "Ζωής γάλα 1.5% (Όλυμπος)"
-      ],
-      "reason": "User-approved similar product type; all 45 reported catalogue nutrients and source fat/carbohydrate within 5%, checked pairwise. Keep one complete profile."
-    },
     {
       "canonical": "off-5949065020514",
       "name": "Sweet corn",
@@ -17387,28 +22218,6 @@
       "reason": "User-approved similar product type; all 45 reported catalogue nutrients and source fat/carbohydrate within 5%, checked pairwise. Keep one complete profile."
     },
     {
-      "canonical": "off-5201083328295",
-      "name": "Yogurt, cow milk, traditional",
-      "maxRelativeDifference": 0.05,
-      "expectedRows": {
-        "off-5201083328295": "e89f1a8672b87c1de1498923d1e14b0b9e5b68fd3fde626cfa5b8ed90ff9a920",
-        "off-5200385103265": "870cb2dc78e94b7453734132c1e02fac9b8243c895837ab573bbc8aa72f09194"
-      },
-      "expectedProducts": {
-        "off-5201083328295": "5393c5df641d0da5e4229f2cb4a4de6a46167ae00612fa0dabb821f6b15c3610",
-        "off-5200385103265": "c08357ff42f0b39c4e4551a2c1902604c171ab3d2776669201f5f2af2677ab58"
-      },
-      "expectedNutrition": {
-        "off-5201083328295": "69be4492f25a7c8c002ad22a210e1e4e1e06003fc618db58682b82a61456c6b4",
-        "off-5200385103265": "7ef849fc539c202a37cb146a226269e7fa07de8a1c42a26136914dc51534b2e8"
-      },
-      "aliases": [
-        "Παραδοσιακό αγελαδινό γιαούρτι (Μεβγάλ)",
-        "Παραδοσιακό αγελαδινό γιαούρτι (Οι Φάρμες Μας Βορείου Ελλάδος)"
-      ],
-      "reason": "User-approved similar product type; all 45 reported catalogue nutrients and source fat/carbohydrate within 5%, checked pairwise. Keep one complete profile."
-    },
-    {
       "canonical": "off-5200148780030",
       "name": "Pudding, vanilla",
       "maxRelativeDifference": 0.05,
@@ -17428,31 +22237,6 @@
         "Vanilla pudding (Θες γάλα)",
         "βανίλια",
         "Vanilla pudding (Μασουρης)"
-      ],
-      "reason": "User-approved similar product type; all 45 reported catalogue nutrients and source fat/carbohydrate within 5%, checked pairwise. Keep one complete profile."
-    },
-    {
-      "canonical": "off-4056489628897",
-      "name": "Milk, semi-skimmed, lactose-free, 1.5% fat",
-      "maxRelativeDifference": 0.05,
-      "expectedRows": {
-        "off-4056489628897": "5f35b8c10b125f6e6a4874caaa0ae723c6ce0f128682c522f7ad4009763720bf",
-        "off-5212002255431": "10003bdf5d0f94b1b83ac4da86b91800ad9fbf04d72d401f08cfd4745011e112"
-      },
-      "expectedProducts": {
-        "off-4056489628897": "7c864da083a5ba77d6505537baecb554f45c8faae26f368577915191e99ad051",
-        "off-5212002255431": "3baede30b3794d720ec54d5c592eb8c453e238f46483e939f4c1c18ea46602b5"
-      },
-      "expectedNutrition": {
-        "off-4056489628897": "2987c979321938fc2e56eee9d2a1a40334a033b1f2ac999b20c70ed5bc96a508",
-        "off-5212002255431": "c55782c1eaacef0be83d983f4cb8a1b2db4f6e0c557208b7328a3a53a4675542"
-      },
-      "aliases": [
-        "Semi skimmed milk lactose free (Milbona)",
-        "ημιαποβουτυρωμένο γάλα χωρίς λακτόζη",
-        "γάλα",
-        "Semi-Skimmed milk without lactose (My Gusto)",
-        "Ημι αποβουτυρωμένο γάλα χωρίς λακτόζη"
       ],
       "reason": "User-approved similar product type; all 45 reported catalogue nutrients and source fat/carbohydrate within 5%, checked pairwise. Keep one complete profile."
     },
@@ -17687,7 +22471,7 @@
     },
     {
       "canonical": "off-8002503241005",
-      "name": "Parmigiano Reggiano, grated",
+      "name": "Parmigiano reggiano",
       "maxRelativeDifference": 0.05,
       "expectedRows": {
         "off-8002503241005": "b9a3ce4de2f07e033d736f7b9c25371ab364e5d167a9bf3e56cf7756ece95ad9",
@@ -17975,30 +22759,6 @@
         "Greek yogurt 3.9% (MyGusto)"
       ],
       "reason": "User approved on 2026-11-19, retaining the 5% limit for every nutrient. The cow-milk yogurt package confirms 3.9% fat, matching the other title and source total fat; all reported nutrition is identical."
-    },
-    {
-      "canonical": "off-5201037711807",
-      "name": "Yogurt, strained, 10% fat (Delta)",
-      "maxRelativeDifference": 0.05,
-      "expectedRows": {
-        "off-5201037711807": "2ea390bf7d20646ee81470a1f488cbcd07a5cfb804f5900129ef0794f7431cb5",
-        "off-5201033274573": "d32d869bbbf86f3a00e0e76db7386ce5351e8e23b192add9aca6b241b96c36dc"
-      },
-      "expectedProducts": {
-        "off-5201037711807": "d64a210111d55bec57a49032140ec3e0fac282ba94309a1b2fa2e60f4d4d9f72",
-        "off-5201033274573": "86008702b2f272458079b931dd5c77dc9d34312d426ad4cbc8a438709e2fac26"
-      },
-      "expectedNutrition": {
-        "off-5201037711807": "0262ec05cb01fbcf8094348a1664fb78004af8744acca3b12145d5e589e7b49d",
-        "off-5201033274573": "9021a00b52a1078d0e5b4308f0659c2c510f7cba8aa6685c2981803710ac915a"
-      },
-      "aliases": [
-        "Straggisto mikres oikogeneiakes farmes (Delta)",
-        "στραγγιστό γιαούρτι",
-        "Yaourt grec (Delta grand frais)",
-        "Ελληνικό γιαούρτι"
-      ],
-      "reason": "User approved on 2026-11-19, retaining the 5% limit for every nutrient. Two Delta plain Greek/strained yogurt listings with identical reported nutrition and 10% source fat. Preserve the brand-specific shared profile."
     },
     {
       "canonical": "off-5202336111480",

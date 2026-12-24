@@ -91414,7 +91414,9 @@
         "Κοτόπουλο",
         "στήθος",
         "χωρίς πέτσα",
-        "ωμό"
+        "ωμό",
+        "organic",
+        "βιολογικό"
       ]
     },
     "ciqual-36031": {
@@ -91658,13 +91660,15 @@
       ]
     },
     "ciqual-6523": {
-      "name": "Veal, tenderloin, grilled/pan-fried",
+      "name": "Veal, tenderloin, cooked",
       "keywords": [
         "Μοσχαράκι",
         "φιλέτο",
         "ψητό τηγανητό",
         "μοσχάρι",
-        "μοσχαρίσιο κρέας"
+        "μοσχαρίσιο κρέας",
+        "grilled/pan-fried",
+        "roasted"
       ]
     },
     "ciqual-6524": {
@@ -91881,7 +91885,8 @@
     "off-4056489381846": {
       "name": "Cordon Blue (Lidl)",
       "keywords": [
-        "κορντόν μπλε"
+        "κορντόν μπλε",
+        "Παναρισμένο κοτόπουλο"
       ]
     },
     "off-4056489655664": {
@@ -92108,7 +92113,9 @@
     "off-5201008422923": {
       "name": "Serenata (Tottid)",
       "keywords": [
-        "γκοφρέτα"
+        "γκοφρέτα",
+        "Σερενάτα",
+        "μαρινοπουλος"
       ]
     },
     "off-5201008425825": {
@@ -92348,7 +92355,33 @@
     "off-5201415204105": {
       "name": "Gouda Slices (My Market)",
       "keywords": [
-        "γκούντα τυρί"
+        "γκούντα τυρί",
+        "Gouda cheese",
+        "Milbona",
+        "Gouda Νουνού φέτες",
+        "Gouda σε φέτες",
+        "OK!",
+        "Adoro gouda",
+        "επεξεργασμένο τυρί σε φέτες",
+        "Gouda grated",
+        "My Market",
+        "Τυρί gooda",
+        "ΑΒ Βασιλόπουλος",
+        "Gouda sliced semi-hard cheese",
+        "Fage",
+        "Ημίσκληρο τυρί γκούντα σε φέτες",
+        "Royal Gouda",
+        "Artima",
+        "NouNou",
+        "GOUDA φετες νουβου 340γρ",
+        "Taste&Smile",
+        "γκούντα τριμμένη",
+        "Gooda cheese shredded",
+        "Τριμμένο τυρί",
+        "Semi-hard gouda cheese, in slices",
+        "Αγρόκτημα",
+        "Mr. Grand",
+        "Grande"
       ]
     },
     "off-5201485009181": {
@@ -92637,7 +92670,11 @@
     "off-5206546000503": {
       "name": "Gouda Light (Royal By Artima)",
       "keywords": [
-        "γκούντα τυρί"
+        "γκούντα τυρί",
+        "Gouda light 17%",
+        "Σκλαβενίτης",
+        "Gouda light σε φέτες",
+        "Mr. Grand"
       ]
     },
     "off-5206546001203": {
@@ -93343,7 +93380,7 @@
       ]
     },
     "usda-167818": {
-      "name": "Pork, loin, lean and fat, raw (198 kcal)",
+      "name": "Pork, loin, whole, lean and fat, 13% fat, raw",
       "keywords": [
         "whole",
         "Χοιρινό",
@@ -93362,7 +93399,7 @@
       ]
     },
     "usda-167826": {
-      "name": "Pork, loin, cooked (242 kcal)",
+      "name": "Pork, loin, 14% fat, cooked",
       "keywords": [
         "center",
         "lean and fat",
@@ -93413,7 +93450,7 @@
       ]
     },
     "usda-167839": {
-      "name": "Pork, loin, raw (155 kcal)",
+      "name": "Pork, loin, 7% fat, raw",
       "keywords": [
         "top",
         "lean and fat",
@@ -93561,7 +93598,10 @@
         "εντόσθια και παραπροϊόντα κρέατος",
         "νεφρά",
         "μαγειρευτά",
-        "σιγομαγειρεμένο"
+        "σιγομαγειρεμένο",
+        "Kidney",
+        "Νεφρί",
+        "μαγειρευτό"
       ]
     },
     "usda-167863": {
@@ -93696,7 +93736,7 @@
       ]
     },
     "usda-167898": {
-      "name": "Pork, loin, cooked (171 kcal)",
+      "name": "Pork, loin, 5% fat, cooked",
       "keywords": [
         "sirloin",
         "lean and fat",
@@ -94089,7 +94129,7 @@
       ]
     },
     "usda-168233": {
-      "name": "Pork, loin, cooked (209 kcal)",
+      "name": "Pork, loin, 10% fat, cooked",
       "keywords": [
         "whole",
         "lean only",
@@ -94166,7 +94206,7 @@
       ]
     },
     "usda-168237": {
-      "name": "Pork, loin, cooked (217 kcal)",
+      "name": "Pork, loin, 12% fat, cooked",
       "keywords": [
         "blade",
         "lean only",
@@ -94420,7 +94460,7 @@
       ]
     },
     "usda-168308": {
-      "name": "Pork, loin, raw (133 kcal)",
+      "name": "Pork, loin, 4% fat, raw",
       "keywords": [
         "sirloin",
         "lean and fat",
@@ -94751,7 +94791,10 @@
         "Φασόλια",
         "ανώριμοι σπόροι",
         "ωμοί",
-        "φασόλια λίμα"
+        "φασόλια λίμα",
+        "Lima bean",
+        "Φασόλι Λίμα",
+        "ωμό"
       ]
     },
     "usda-168402": {
@@ -95079,7 +95122,7 @@
       ]
     },
     "usda-168670": {
-      "name": "Beef, chuck, lean and fat, raw (239 kcal)",
+      "name": "Beef, chuck, arm pot roast, lean and fat, 17% fat, raw",
       "keywords": [
         "arm pot roast",
         "Μοσχαρίσιο κρέας",
@@ -95106,7 +95149,7 @@
       ]
     },
     "usda-168694": {
-      "name": "Beef, round, lean and fat, raw (195 kcal)",
+      "name": "Beef, round, lean and fat, 12% fat, raw",
       "keywords": [
         "full cut",
         "Μοσχαρίσιο κρέας",
@@ -95140,7 +95183,7 @@
       ]
     },
     "usda-168703": {
-      "name": "Beef, round, lean and fat, raw (160 kcal)",
+      "name": "Beef, round, lean and fat, 8% fat, raw",
       "keywords": [
         "eye of",
         "roast",
@@ -95166,7 +95209,7 @@
       ]
     },
     "usda-168704": {
-      "name": "Beef, round, cooked (204 kcal)",
+      "name": "Beef, round, 9% fat, cooked",
       "keywords": [
         "eye of",
         "roast",
@@ -95240,7 +95283,7 @@
       ]
     },
     "usda-168727": {
-      "name": "Beef, top sirloin, steak, lean and fat, cooked, broiled (243 kcal)",
+      "name": "Beef, top sirloin, steak, lean and fat, 14% fat, cooked, broiled",
       "keywords": [
         "Μοσχαρίσιο κρέας",
         "κορυφαίο φιλέτο",
@@ -95254,7 +95297,7 @@
       ]
     },
     "usda-168730": {
-      "name": "Beef, chuck, cooked (172 kcal)",
+      "name": "Beef, chuck, 6% fat, cooked",
       "keywords": [
         "clod roast",
         "lean only",
@@ -95823,7 +95866,7 @@
       ]
     },
     "usda-169457": {
-      "name": "Beef, top sirloin, steak, lean and fat, cooked, broiled (212 kcal)",
+      "name": "Beef, top sirloin, steak, lean and fat, 10% fat, cooked, broiled",
       "keywords": [
         "Μοσχαρίσιο",
         "κορυφαίο κομμάτι sirloin",
@@ -96462,7 +96505,7 @@
       ]
     },
     "usda-170205": {
-      "name": "Beef, chuck, raw (170 kcal)",
+      "name": "Beef, chuck, 10% fat, raw",
       "keywords": [
         "under blade center steak",
         "Denver Cut",
@@ -96520,7 +96563,7 @@
       ]
     },
     "usda-170214": {
-      "name": "Beef, chuck, lean and fat, cooked, braised (288 kcal)",
+      "name": "Beef, chuck, pot roast, lean and fat, 19% fat, cooked, braised",
       "keywords": [
         "under blade pot roast",
         "Μοσχαρίσιο κρέας",
@@ -96543,7 +96586,7 @@
       ]
     },
     "usda-170216": {
-      "name": "Beef, chuck, lean only, cooked, braised (231 kcal)",
+      "name": "Beef, chuck, lean only, 11% fat, cooked, braised",
       "keywords": [
         "under blade pot roast",
         "Μοσχαρίσιο κρέας",
@@ -96561,7 +96604,7 @@
       ]
     },
     "usda-170225": {
-      "name": "Beef, round, cooked (217 kcal)",
+      "name": "Beef, round, 8% fat, cooked",
       "keywords": [
         "bottom",
         "steak",
@@ -96799,7 +96842,7 @@
       ]
     },
     "usda-170616": {
-      "name": "Beef, chuck, lean only, cooked, braised (195 kcal)",
+      "name": "Beef, chuck, lean only, 6% fat, cooked, braised",
       "keywords": [
         "arm pot roast",
         "Μοσχαρίσιο",
@@ -96868,7 +96911,7 @@
       ]
     },
     "usda-170814": {
-      "name": "Beef, chuck, lean and fat, raw (202 kcal)",
+      "name": "Beef, chuck, lean and fat, 14% fat, raw",
       "keywords": [
         "under blade pot roast or steak",
         "Μοσχαρίσιο κρέας",
@@ -96911,7 +96954,7 @@
       ]
     },
     "usda-170825": {
-      "name": "Beef, chuck, lean and fat, cooked, braised (287 kcal)",
+      "name": "Beef, chuck, short ribs, lean and fat, 20% fat, cooked, braised",
       "keywords": [
         "short ribs",
         "Μοσχαρίσιο κρέας",
@@ -96927,7 +96970,7 @@
       ]
     },
     "usda-170828": {
-      "name": "Beef, chuck, lean and fat, raw (227 kcal)",
+      "name": "Beef, chuck, short ribs, lean and fat, 17% fat, raw",
       "keywords": [
         "short ribs",
         "Μοσχαρίσιο κρέας",
@@ -97119,7 +97162,8 @@
         "braised",
         "μπούτι",
         "ψημένα",
-        "κοκκινιστά"
+        "κοκκινιστά",
+        "κρέας και δέρμα"
       ]
     },
     "usda-171071": {
@@ -97458,7 +97502,7 @@
       ]
     },
     "usda-171219": {
-      "name": "Beef, chuck, lean and fat, cooked, braised (261 kcal)",
+      "name": "Beef, chuck, lean and fat, 16% fat, cooked, braised",
       "keywords": [
         "under blade steak",
         "Μοσχαρίσιο κρέας",
@@ -97475,7 +97519,7 @@
       ]
     },
     "usda-171220": {
-      "name": "Beef, chuck, raw (131 kcal)",
+      "name": "Beef, chuck, 5% fat, raw",
       "keywords": [
         "mock tender steak",
         "lean and fat",
@@ -97593,7 +97637,9 @@
         "κρέας και πέτσα",
         "μαγειρεμένο",
         "τηγανητό",
-        "κουρκούτι"
+        "κουρκούτι",
+        "dark meat",
+        "σκουρόχρωμο κρέας"
       ]
     },
     "usda-171449": {
@@ -97604,7 +97650,14 @@
         "κρέας και πέτσα",
         "μαγειρεμένο",
         "τηγανητό",
-        "αλεύρι"
+        "αλεύρι",
+        "leg",
+        "μπούτι",
+        "thigh",
+        "μαγειρευτά",
+        "τηγανητά",
+        "drumstick",
+        "κοπανάκι"
       ]
     },
     "usda-171450": {
@@ -97642,7 +97695,7 @@
       ]
     },
     "usda-171459": {
-      "name": "Chicken, broilers or fryers, light meat, meat and skin, cooked, fried, batter",
+      "name": "Chicken, broilers or fryers, light meat, drumstick or thigh, meat and skin, batter, cooked, fried",
       "keywords": [
         "Κοτόπουλο",
         "κρεατοπαραγωγής",
@@ -97650,7 +97703,12 @@
         "κρέας και πέτσα",
         "μαγειρεμένο",
         "τηγανητό",
-        "κουρκούτι"
+        "κουρκούτι",
+        "κοπανάκι",
+        "μπούτι",
+        "μαγειρευτά",
+        "τηγανητά",
+        "leg"
       ]
     },
     "usda-171461": {
@@ -97693,7 +97751,7 @@
       ]
     },
     "usda-171470": {
-      "name": "Chicken, broilers or fryers, back, meat and skin, cooked, fried, batter",
+      "name": "Chicken, broilers or fryers, back, neck or wing, meat and skin, batter, cooked, fried",
       "keywords": [
         "Κοτόπουλο",
         "κρεατοπαραγωγής",
@@ -97701,7 +97759,11 @@
         "κρέας και πέτσα",
         "μαγειρεμένο",
         "τηγανητό",
-        "κουρκούτι"
+        "κουρκούτι",
+        "λαιμός",
+        "φτερούγες",
+        "μαγειρευτά",
+        "τηγανητά"
       ]
     },
     "usda-171474": {
@@ -97794,7 +97856,8 @@
         "όλες τις κατηγορίες",
         "μπούτι",
         "κρέας και πέτσα",
-        "ωμό"
+        "ωμό",
+        "ωμά"
       ]
     },
     "usda-171494": {
@@ -97815,7 +97878,9 @@
         "όλες τις κατηγορίες",
         "φτερούγες",
         "κρέας και πέτσα",
-        "ωμό"
+        "ωμό",
+        "πτερύγιο",
+        "ακατέργαστο"
       ]
     },
     "usda-171501": {
@@ -98244,7 +98309,8 @@
         "Μαλάκια",
         "ακατέργαστα",
         "ακαθόριστα",
-        "θαλάσσιο σαλιγκάρι whelk"
+        "θαλάσσιο σαλιγκάρι whelk",
+        "ακατέργαστο"
       ]
     },
     "usda-171984": {
@@ -98406,7 +98472,9 @@
         "μικτά είδη",
         "μαγειρευτά",
         "μαγείρεμα με ξηρή θερμότητα",
-        "πέστροφα"
+        "πέστροφα",
+        "roasted/baked",
+        "Πέστροφα ψητή ψητή"
       ]
     },
     "usda-172005": {
@@ -98486,7 +98554,7 @@
       ]
     },
     "usda-172131": {
-      "name": "Beef, round, cooked (168 kcal)",
+      "name": "Beef, round, 5% fat, cooked",
       "keywords": [
         "knuckle",
         "tip side",
@@ -98702,14 +98770,17 @@
       ]
     },
     "usda-172349": {
-      "name": "Margarine, regular, 80% fat, composite, tub, without salt",
+      "name": "Margarine, regular, composite, 80% fat, without salt",
       "keywords": [
         "Μαργαρίνη κανονική",
         "80% λιπαρά",
         "σύνθετη",
         "κεσεδάκι",
         "χωρίς αλάτι",
-        "αλάτι"
+        "αλάτι",
+        "tub",
+        "stick",
+        "στικ"
       ]
     },
     "usda-172350": {
@@ -98776,7 +98847,7 @@
       ]
     },
     "usda-172378": {
-      "name": "Chicken, broilers or fryers, leg, meat and skin, raw",
+      "name": "Chicken, broilers or fryers, leg or thigh, meat and skin, raw",
       "keywords": [
         "Κοτόπουλο",
         "κοτόπουλα κρεατοπαραγωγής",
@@ -98867,13 +98938,20 @@
       ]
     },
     "usda-172407": {
-      "name": "Chicken, capons, meat and skin and giblets and neck, cooked, roasted",
+      "name": "Chicken, capons, meat and skin, cooked, roasted",
       "keywords": [
         "Κοτόπουλο",
         "καπόνια",
         "κρέας και πέτσα και εντόσθια και λαιμός",
         "μαγειρεμένα",
-        "ψητά"
+        "ψητά",
+        "meat and skin and giblets and neck",
+        "μαγειρευτά",
+        "Capon",
+        "roasted/baked",
+        "Καπόν",
+        "κρέας και δέρμα",
+        "ψητό ψημένο"
       ]
     },
     "usda-172422": {
@@ -98890,7 +98968,7 @@
       ]
     },
     "usda-172482": {
-      "name": "Lamb, foreshank, lean and fat, cooked, braised (243 kcal)",
+      "name": "Lamb, foreshank, lean and fat, 13% fat, cooked, braised",
       "keywords": [
         "Αρνί",
         "κότσι",
@@ -98944,7 +99022,7 @@
       ]
     },
     "usda-172498": {
-      "name": "Lamb, shoulder, lean only, cooked (210 kcal)",
+      "name": "Lamb, shoulder, lean only, 10% fat, cooked",
       "keywords": [
         "whole",
         "broiled",
@@ -98977,7 +99055,7 @@
       ]
     },
     "usda-172504": {
-      "name": "Lamb, shoulder, lean and fat, raw (259 kcal)",
+      "name": "Lamb, shoulder, US, lean and fat, 21% fat, raw",
       "keywords": [
         "blade",
         "Αρνί",
@@ -99023,18 +99101,21 @@
       ]
     },
     "usda-172513": {
-      "name": "Lamb, New Zealand, imported, fore-shank, separable lean and fat, raw",
+      "name": "Lamb, New Zealand, imported, shank, separable lean and fat, raw",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
         "εισαγόμενο",
         "μπροστινό κότσι",
         "άπαχο κρέας και λίπος",
-        "ακατέργαστο"
+        "ακατέργαστο",
+        "fore-shank",
+        "hind-shank",
+        "οπίσθιο κότσι"
       ]
     },
     "usda-172514": {
-      "name": "Lamb, New Zealand, imported, fore-shank, separable lean and fat, cooked, braised",
+      "name": "Lamb, New Zealand, imported, shank, separable lean and fat, cooked, braised",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -99042,7 +99123,10 @@
         "μπροστινό κότσι",
         "άπαχο κρέας και λίπος",
         "μαγειρεμένο",
-        "σιγομαγειρεμένο"
+        "σιγομαγειρεμένο",
+        "fore-shank",
+        "hind-shank",
+        "οπίσθιο κότσι"
       ]
     },
     "usda-172515": {
@@ -99128,7 +99212,9 @@
         "εντόσθια και παραπροϊόντα κρέατος",
         "πάγκρεας",
         "μαγειρεμένο",
-        "σιγομαγειρεμένο"
+        "σιγομαγειρεμένο",
+        "Sweetbread",
+        "γλυκάδια"
       ]
     },
     "usda-172541": {
@@ -99230,7 +99316,7 @@
       ]
     },
     "usda-172595": {
-      "name": "Lamb, shoulder, lean and fat, cooked (291 kcal)",
+      "name": "Lamb, shoulder, lean and fat, 22% fat, cooked",
       "keywords": [
         "blade",
         "broiled",
@@ -99260,7 +99346,7 @@
       ]
     },
     "usda-172597": {
-      "name": "Lamb, shoulder, lean only, cooked (231 kcal)",
+      "name": "Lamb, shoulder, lean only, 14% fat, cooked",
       "keywords": [
         "blade",
         "broiled",
@@ -99380,7 +99466,7 @@
       ]
     },
     "usda-172626": {
-      "name": "Lamb, New Zealand, imported, neck chops, separable lean only, cooked, braised",
+      "name": "Lamb, New Zealand, imported, neck or shoulder chops, separable lean only, cooked, braised",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -99388,11 +99474,13 @@
         "μπριζόλες λαιμού",
         "μόνο άπαχο κρέας",
         "μαγειρεμένο",
-        "σιγομαγειρεμένο"
+        "σιγομαγειρεμένο",
+        "square-cut shoulder chops",
+        "παϊδάκια τετράγωνα"
       ]
     },
     "usda-172627": {
-      "name": "Lamb, New Zealand, imported, netted shoulder, rolled, boneless, separable lean only, cooked, slow roasted",
+      "name": "Lamb, New Zealand, imported, shoulder, separable lean only, cooked, slow roasted",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -99402,7 +99490,12 @@
         "χωρίς κόκαλα",
         "μόνο άπαχο κρέας",
         "μαγειρεμένο",
-        "αργό ψητό"
+        "αργό ψητό",
+        "netted shoulder",
+        "rolled",
+        "boneless",
+        "square-cut shoulder",
+        "τετράγωνη ωμοπλάτη"
       ]
     },
     "usda-172628": {
@@ -99479,7 +99572,7 @@
       ]
     },
     "usda-172636": {
-      "name": "Lamb, New Zealand, imported, neck chops, separable lean and fat, cooked, braised",
+      "name": "Lamb, New Zealand, imported, neck or shoulder chops, separable lean and fat, cooked, braised",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -99487,11 +99580,15 @@
         "μπριζόλες λαιμού",
         "άπαχο κρέας και λίπος",
         "μαγειρεμένο",
-        "σιγομαγειρεμένο"
+        "σιγομαγειρεμένο",
+        "square-cut shoulder chops",
+        "παϊδάκια τετράγωνα",
+        "χωριζόμενα άπαχα και λιπαρά",
+        "ψημένα"
       ]
     },
     "usda-172638": {
-      "name": "Lamb, New Zealand, imported, netted shoulder, rolled, boneless, separable lean and fat, cooked, slow roasted",
+      "name": "Lamb, New Zealand, imported, shoulder, separable lean and fat, cooked, slow roasted",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -99501,11 +99598,16 @@
         "χωρίς κόκαλα",
         "άπαχο κρέας και λίπος",
         "μαγειρεμένο",
-        "αργό ψητό"
+        "αργό ψητό",
+        "netted shoulder",
+        "rolled",
+        "boneless",
+        "square-cut shoulder",
+        "τετράγωνη ωμοπλάτη"
       ]
     },
     "usda-172640": {
-      "name": "Lamb, New Zealand, imported, rack - fully frenched, separable lean and fat, cooked, fast roasted",
+      "name": "Lamb, New Zealand, imported, rack, cooked, fast roasted",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -99513,7 +99615,13 @@
         "σχάρα πλήρως τηγανισμένο",
         "άπαχο κρέας και λίπος",
         "μαγειρεμένο",
-        "γρήγορα ψητό"
+        "γρήγορα ψητό",
+        "rack - fully frenched",
+        "separable lean and fat",
+        "rack - partly frenched",
+        "separable lean only",
+        "σχάρα μερικώς γαλλικό",
+        "μόνο άπαχο κρέας"
       ]
     },
     "usda-172641": {
@@ -99857,7 +99965,7 @@
       ]
     },
     "usda-173070": {
-      "name": "Beef, loin, cooked (184 kcal)",
+      "name": "Beef, loin, 7% fat, cooked",
       "keywords": [
         "top steak",
         "lip on",
@@ -99966,7 +100074,7 @@
       ]
     },
     "usda-173080": {
-      "name": "Beef, New Zealand, imported, flat, separable lean only, raw",
+      "name": "Beef, New Zealand, imported, flat, oyster blade or striploin, separable lean only, raw",
       "keywords": [
         "Βόειο κρέας",
         "Νέα Ζηλανδία",
@@ -99975,7 +100083,8 @@
         "μόνο άπαχο κρέας",
         "ωμό",
         "μοσχάρι",
-        "μοσχαρίσιο κρέας"
+        "μοσχαρίσιο κρέας",
+        "ωμοπλάτη στρειδιών"
       ]
     },
     "usda-173085": {
@@ -100031,7 +100140,7 @@
       ]
     },
     "usda-173099": {
-      "name": "Beef, New Zealand, imported, chuck eye roll, separable lean and fat, cooked, braised",
+      "name": "Beef, New Zealand, imported, chuck, brisket or flat, separable lean and fat, cooked, braised",
       "keywords": [
         "Μοσχαρίσιο κρέας",
         "Νέα Ζηλανδία",
@@ -100040,7 +100149,11 @@
         "άπαχο κρέας και λίπος",
         "μαγειρεμένο",
         "σιγομαγειρεμένο",
-        "μοσχάρι"
+        "μοσχάρι",
+        "chuck eye roll",
+        "brisket point end",
+        "άκρο στήθος",
+        "επίπεδο"
       ]
     },
     "usda-173100": {
@@ -100081,7 +100194,7 @@
       ]
     },
     "usda-173103": {
-      "name": "Beef, New Zealand, imported, flat, separable lean and fat, raw",
+      "name": "Beef, New Zealand, imported, flat or oyster blade, separable lean and fat, raw",
       "keywords": [
         "Βόειο κρέας",
         "Νέα Ζηλανδία",
@@ -100090,7 +100203,9 @@
         "άπαχο κρέας και λίπος",
         "ωμό",
         "μοσχάρι",
-        "μοσχαρίσιο κρέας"
+        "μοσχαρίσιο κρέας",
+        "ωμοπλάτη στρειδιού",
+        "διαχωρισμένο άπαχο και λίπος"
       ]
     },
     "usda-173104": {
@@ -100412,7 +100527,7 @@
       ]
     },
     "usda-173621": {
-      "name": "Chicken, broilers or fryers, neck, meat and skin, cooked, fried, flour",
+      "name": "Chicken, broilers or fryers, neck or wing, meat and skin, flour, cooked, fried",
       "keywords": [
         "Κοτόπουλο",
         "κρεατοπαραγωγής",
@@ -100420,7 +100535,10 @@
         "κρέας και πέτσα",
         "μαγειρεμένο",
         "τηγανητό",
-        "αλεύρι"
+        "αλεύρι",
+        "φτερούγες",
+        "μαγειρευτά",
+        "τηγανητά"
       ]
     },
     "usda-173622": {
@@ -100697,7 +100815,9 @@
       "name": "Fish, snapper, mixed species, raw",
       "keywords": [
         "ψάρι snapper",
-        "ωμό"
+        "ωμό",
+        "Σνακ",
+        "ακατέργαστο"
       ]
     },
     "usda-173699": {
@@ -100705,7 +100825,9 @@
       "keywords": [
         "ψάρι snapper",
         "μαγειρεμένο",
-        "μαγείρεμα με ξηρή θερμότητα"
+        "μαγείρεμα με ξηρή θερμότητα",
+        "Σνάκ",
+        "μαγειρευτό"
       ]
     },
     "usda-173700": {
@@ -101281,7 +101403,7 @@
       ]
     },
     "usda-174022": {
-      "name": "Beef, chuck, cooked (200 kcal)",
+      "name": "Beef, chuck, 10% fat, cooked",
       "keywords": [
         "top blade",
         "lean and fat",
@@ -101306,7 +101428,7 @@
       ]
     },
     "usda-174023": {
-      "name": "Beef, chuck, cooked (216 kcal)",
+      "name": "Beef, chuck, 12% fat, cooked",
       "keywords": [
         "clod roast",
         "lean and fat",
@@ -101440,7 +101562,9 @@
         "χέλι",
         "μικτά είδη",
         "μαγειρευτά",
-        "μαγείρεμα με ξηρή θερμότητα"
+        "μαγείρεμα με ξηρή θερμότητα",
+        "roasted/baked",
+        "ψητό ψημένο"
       ]
     },
     "usda-174196": {
@@ -101464,7 +101588,10 @@
         "εγκλεφίνος",
         "haddock",
         "μαγειρεμένο",
-        "μαγείρεμα με ξηρή θερμότητα"
+        "μαγείρεμα με ξηρή θερμότητα",
+        "grilled/pan-fried",
+        "Χάντοκος",
+        "ψητός τηγάνι"
       ]
     },
     "usda-174199": {
@@ -101506,14 +101633,19 @@
       ]
     },
     "usda-174207": {
-      "name": "Crustaceans, crayfish, mixed species, wild, cooked, moist heat",
+      "name": "Crustaceans, crayfish, mixed species, cooked, moist heat",
       "keywords": [
         "Καρκινοειδή",
         "καραβίδες",
         "μικτά είδη",
         "άγρια",
         "μαγειρευτά",
-        "μαγείρεμα με υγρή θερμότητα"
+        "μαγείρεμα με υγρή θερμότητα",
+        "wild",
+        "farmed",
+        "Οστρακόδερμα",
+        "εκτρεφόμενα",
+        "μαγειρεμένα"
       ]
     },
     "usda-174209": {
@@ -101758,7 +101890,10 @@
         "χταπόδι",
         "κοινά",
         "μαγειρευτά",
-        "μαγείρεμα με υγρή θερμότητα"
+        "μαγείρεμα με υγρή θερμότητα",
+        "Χταποδάκι",
+        "κοινό",
+        "μαγειρεμένο"
       ]
     },
     "usda-174250": {
@@ -101873,7 +102008,7 @@
       ]
     },
     "usda-174325": {
-      "name": "Lamb, shoulder, lean and fat, cooked (276 kcal)",
+      "name": "Lamb, shoulder, lean and fat, 20% fat, cooked",
       "keywords": [
         "whole",
         "roasted",
@@ -101904,7 +102039,8 @@
         "ώμος",
         "μπράτσο",
         "blade",
-        "ωμοπλάτη"
+        "ωμοπλάτη",
+        "άπαχο"
       ]
     },
     "usda-174327": {
@@ -101940,7 +102076,7 @@
       ]
     },
     "usda-174341": {
-      "name": "Lamb, New Zealand, imported, fore-shank, separable lean only, cooked, braised",
+      "name": "Lamb, New Zealand, imported, shank, separable lean only, cooked, braised",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
@@ -101948,7 +102084,10 @@
         "μπροστινό κότσι",
         "μόνο άπαχο κρέας",
         "μαγειρεμένο",
-        "σιγομαγειρεμένο"
+        "σιγομαγειρεμένο",
+        "fore-shank",
+        "hind-shank",
+        "οπίσθιο κότσι"
       ]
     },
     "usda-174342": {
@@ -101971,7 +102110,9 @@
         "εγκέφαλος",
         "μαγειρευτό",
         "σιγομαγειρεμένο",
-        "μοσχαρίσιο κρέας"
+        "μοσχαρίσιο κρέας",
+        "calf",
+        "μαγειρεμένο"
       ]
     },
     "usda-174355": {
@@ -102082,7 +102223,7 @@
       ]
     },
     "usda-174387": {
-      "name": "Lamb, foreshank, lean and fat, cooked, braised (258 kcal)",
+      "name": "Lamb, foreshank, lean and fat, 16% fat, cooked, braised",
       "keywords": [
         "frozen",
         "Αρνί",
@@ -102122,7 +102263,7 @@
       ]
     },
     "usda-174390": {
-      "name": "Lamb, shoulder, lean and fat, raw (251 kcal)",
+      "name": "Lamb, shoulder, imported, lean and fat, 20% fat, raw",
       "keywords": [
         "frozen",
         "whole",
@@ -102435,14 +102576,17 @@
       ]
     },
     "usda-174456": {
-      "name": "Lamb, New Zealand, imported, rack - fully frenched, separable lean only, raw",
+      "name": "Lamb, New Zealand, imported, rack, separable lean only, raw",
       "keywords": [
         "Αρνί",
         "Νέα Ζηλανδία",
         "εισαγόμενο",
         "ράφι πλήρως γαλλικό",
         "μόνο άπαχο κρέας",
-        "ακατέργαστο"
+        "ακατέργαστο",
+        "rack - fully frenched",
+        "rack - partly frenched",
+        "ράφι εν μέρει γαλλικό"
       ]
     },
     "usda-174457": {

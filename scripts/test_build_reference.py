@@ -339,6 +339,13 @@ class ReferenceImportTests(unittest.TestCase):
         result = build.curate(foods, {'keepFoods': ['usda-4']})
         self.assertEqual([food[1] for food in result], ['2', '3', '4', '5'])
 
+    def test_salted_rows_stay_gone_when_their_unsalted_twin_is_merged_or_renamed(self):
+        row = lambda food_id, name: ['usda', food_id, name, 'Vegetables', *self.normalize()[4:]]
+        foods = [row('1', 'Corn, white, with salt'), row('2', 'Corn, white, without salt'),
+                 row('3', 'Corn, yellow, with salt'), row('4', 'Corn, yellow, without salt')]
+        rules = {'generics': [{'canonical': 'usda-4', 'name': 'Corn, without salt', 'members': ['usda-2']}]}
+        self.assertEqual([food[1:3] for food in build.curate(foods, rules)], [['4', 'Corn, without salt']])
+
     def test_generic_aliases_join_identity_aliases_on_the_retained_id(self):
         rules = {'identityDuplicates': [{'canonical': 'usda-1', 'aliases': ['Pasta, dry, enriched']}],
                  'generics': [{'canonical': 'usda-1', 'members': [], 'aliases': ['Misko', 'πένες']}]}

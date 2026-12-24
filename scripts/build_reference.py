@@ -444,6 +444,7 @@ def curate(foods, corrections, product_identities=None, nutrition_identities=Non
                 raise ValueError(f"Reviewed nutrient profile no longer matches: {key} {nutrient}")
             row[column] = change["to"]
         rows[key] = row
+    titles = {row[2].casefold() for row in rows.values()}
     for removed, canonical in corrections.get("duplicates", {}).items():
         if removed not in rows:
             continue
@@ -485,7 +486,7 @@ def curate(foods, corrections, product_identities=None, nutrition_identities=Non
         if kept is not None and generic.get("name"):
             kept[2] = generic["name"]
     merge_profiles(rows, corrections.get("profileDuplicates", []), product_identities, nutrition_identities)
-    rows = {key: row for key, row in drop_unused(rows, corrections).items() if key not in excluded_after_merges}
+    rows = {key: row for key, row in drop_unused(rows, corrections, titles).items() if key not in excluded_after_merges}
     for key, exclusion in corrections.get("excludeFoods", {}).items():
         alternative = exclusion.get("unfortifiedAlternative")
         if alternative and key in source_names and (
@@ -497,22 +498,22 @@ def curate(foods, corrections, product_identities=None, nutrition_identities=Non
     return list(rows.values())
 
 
-def drop_unused(rows, corrections):
+def drop_unused(rows, corrections, titles):
     """Cut food groups not eaten here and salted twins of unsalted foods.
 
-    This runs after the merges because a retained row can sit in a cut group.
+    This runs after the merges because a retained row can sit in a cut group. `titles` are the
+    names from before them, so a merged or renamed unsalted food still counts as a twin.
     """
     groups = corrections.get("dropGroups", {})
     kept = {*corrections.get("keepFoods", []),
             *(merge["canonical"] for merge in corrections.get("identityDuplicates", [])),
             *(merge["canonical"] for merge in corrections.get("profileDuplicates", [])),
             *(generic["canonical"] for generic in corrections.get("generics", []))}
-    names = {row[2].casefold() for row in rows.values()}
 
     def unused(key, row):
         name = row[2].casefold()
         return key not in kept and (row[3] in groups.get(row[0], ()) or (
-            "with salt" in name and name.replace("with salt", "without salt") in names))
+            "with salt" in name and name.replace("with salt", "without salt") in titles))
 
     return {key: row for key, row in rows.items() if not unused(key, row)}
 
